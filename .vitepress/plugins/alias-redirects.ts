@@ -115,7 +115,7 @@ export function matchPrefixRedirect(urlPath: string, basePath = '/'): string | n
   return null
 }
 
-function toRoutePath(relativeMdPath: string): string {
+export function toRoutePath(relativeMdPath: string): string {
   const normalizedPath = relativeMdPath.replace(/\\/g, '/')
   if (!normalizedPath.toLowerCase().endsWith('.md')) return '/'
 
@@ -163,7 +163,7 @@ function toRedirectOutputPath(outDir: string, aliasPath: string): string | null 
   return safeJoinOutDir(outDir, ...relativeAliasPath.split('/'), 'index.html')
 }
 
-async function collectMarkdownFiles(rootDir: string): Promise<string[]> {
+export async function collectMarkdownFiles(rootDir: string): Promise<string[]> {
   const results: string[] = []
   const entries = await fs.readdir(rootDir, { withFileTypes: true })
   entries.sort((a, b) => a.name.localeCompare(b.name))
