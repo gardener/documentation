@@ -17,8 +17,6 @@ reviewers:
   - '@etcd-druid-maintainers'
 status: implementable
 title: Immutable etcd Cluster Backups
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

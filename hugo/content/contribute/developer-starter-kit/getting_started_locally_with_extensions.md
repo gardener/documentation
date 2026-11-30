@@ -11,8 +11,6 @@ path_base_for_github_subdir:
   to: getting_started_locally_with_extensions.md
 title: Getting Started Locally With Extensions
 weight: 21
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

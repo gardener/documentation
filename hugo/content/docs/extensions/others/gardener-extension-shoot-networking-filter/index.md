@@ -10,8 +10,6 @@ path_base_for_github_subdir:
   to: README.md
 title: Networking Filter
 weight: 120
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

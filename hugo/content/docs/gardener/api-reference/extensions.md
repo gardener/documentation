@@ -7,8 +7,6 @@ path_base_for_github_subdir:
   from: content/docs/gardener/api-reference/extensions.md
   to: extensions.md
 title: Extensions
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

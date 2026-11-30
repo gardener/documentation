@@ -7,8 +7,6 @@ path_base_for_github_subdir:
   from: content/docs/gardenctl-v2/help/gardenctl_version.md
   to: gardenctl_version.md
 title: Gardenctl Version
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--
@@ -45,9 +43,9 @@ gardenctl version [flags]
 ### Options
 
 ```
-  -h, --help            help for version
-  -o, --output string   One of 'yaml' or 'json'.
-      --short           If true, print just the version number.
+  -h, --help[=true|false]    help for version
+  -o, --output string        One of 'yaml' or 'json'.
+      --short[=true|false]   If true, print just the version number.
 ```
 
 ### Options inherited from parent commands

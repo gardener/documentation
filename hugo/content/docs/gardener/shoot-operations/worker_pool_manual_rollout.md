@@ -10,8 +10,6 @@ path_base_for_github_subdir:
   to: worker_pool_manual_rollout.md
 persona: Users
 title: Worker Pool Manual Rollout
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

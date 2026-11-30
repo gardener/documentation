@@ -8,8 +8,6 @@ path_base_for_github_subdir:
   to: network_policies.md
 persona: Operators
 title: Network Policies
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

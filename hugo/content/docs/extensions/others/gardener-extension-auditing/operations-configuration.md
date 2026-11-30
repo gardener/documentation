@@ -9,8 +9,6 @@ path_base_for_github_subdir:
     content/docs/extensions/others/gardener-extension-auditing/operations-configuration.md
   to: configuration.md
 title: Configuration for Garden Clusters
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

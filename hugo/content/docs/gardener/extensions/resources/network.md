@@ -7,8 +7,6 @@ path_base_for_github_subdir:
   from: content/docs/gardener/extensions/resources/network.md
   to: network.md
 title: Network
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

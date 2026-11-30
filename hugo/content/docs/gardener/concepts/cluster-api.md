@@ -12,8 +12,6 @@ path_base_for_github_subdir:
   from: content/docs/gardener/concepts/cluster-api.md
   to: cluster-api.md
 title: Cluster API
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

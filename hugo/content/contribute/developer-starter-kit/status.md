@@ -8,8 +8,6 @@ path_base_for_github_subdir:
   to: status.md
 title: Status Subresource
 weight: 90
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

@@ -7,8 +7,6 @@ path_base_for_github_subdir:
   from: content/docs/gardener/extensions/project-roles.md
   to: project-roles.md
 title: Project Roles
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

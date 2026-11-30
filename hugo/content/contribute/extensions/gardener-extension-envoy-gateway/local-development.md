@@ -9,8 +9,6 @@ path_base_for_github_subdir:
   to: local-development.md
 persona: Developers
 title: Local Development
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

@@ -9,8 +9,6 @@ path_base_for_github_subdir:
   to: usage.md
 persona: Users
 title: Usage
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

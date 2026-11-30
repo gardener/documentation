@@ -7,8 +7,6 @@ path_base_for_github_subdir:
   from: content/docs/gardener/extensions/heartbeat.md
   to: heartbeat.md
 title: Heartbeat
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

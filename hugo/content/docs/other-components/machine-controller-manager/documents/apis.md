@@ -7,8 +7,6 @@ path_base_for_github_subdir:
   from: content/docs/other-components/machine-controller-manager/documents/apis.md
   to: apis.md
 title: Apis
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

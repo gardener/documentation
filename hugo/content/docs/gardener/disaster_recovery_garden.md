@@ -8,8 +8,6 @@ path_base_for_github_subdir:
   to: disaster_recovery_garden.md
 persona: Operators
 title: Disaster Recovery Garden
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

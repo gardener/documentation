@@ -10,8 +10,6 @@ path_base_for_github_subdir:
   to: shoot_kubernetes_service_host_injection.md
 persona: Users
 title: KUBERNETES_SERVICE_HOST Environment Variable Injection
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

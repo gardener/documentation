@@ -8,8 +8,6 @@ path_base_for_github_subdir:
     content/docs/other-components/etcd-druid/deployment/getting-started-locally/getting-started-locally.md
   to: getting-started-locally.md
 title: Getting Started Locally
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

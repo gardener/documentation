@@ -7,8 +7,6 @@ path_base_for_github_subdir:
   from: content/docs/gardenctl-v2/config/access-restrictions.md
   to: access-restrictions.md
 title: Access Restrictions
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

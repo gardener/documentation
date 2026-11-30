@@ -11,8 +11,6 @@ path_base_for_github_subdir:
   to: shoot_purposes.md
 persona: Users
 title: Shoot Cluster Purposes
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

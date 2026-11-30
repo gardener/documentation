@@ -8,8 +8,6 @@ path_base_for_github_subdir:
   to: new-cloud-provider.md
 persona: Developers
 title: New Cloud Provider
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

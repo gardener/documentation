@@ -13,8 +13,6 @@ publishdate: '2025-09-04'
 scope: operator
 title: Support for IPv6 on GCP
 weight: 20
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

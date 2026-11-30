@@ -9,8 +9,6 @@ path_base_for_github_subdir:
   to: shoot-networking-filter.md
 persona: Users
 title: Shoot Networking Filter
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

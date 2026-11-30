@@ -7,8 +7,6 @@ path_base_for_github_subdir:
   from: content/docs/gardenctl-v2/help/gardenctl_resolve.md
   to: gardenctl_resolve.md
 title: Gardenctl Resolve
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--
@@ -45,7 +43,7 @@ Resolve garden, seed, project or shoot for the current target
 ### Options
 
 ```
-  -h, --help   help for resolve
+  -h, --help[=true|false]   help for resolve
 ```
 
 ### Options inherited from parent commands

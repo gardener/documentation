@@ -7,8 +7,6 @@ path_base_for_github_subdir:
   from: content/docs/gardenctl-v2/help/gardenctl_rc.md
   to: gardenctl_rc.md
 title: Gardenctl Rc
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--
@@ -48,7 +46,7 @@ See each sub-command's help for details on how to use the generated shell startu
 ### Options
 
 ```
-  -h, --help   help for rc
+  -h, --help[=true|false]   help for rc
 ```
 
 ### Options inherited from parent commands

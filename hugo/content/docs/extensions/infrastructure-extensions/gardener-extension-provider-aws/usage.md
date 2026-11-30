@@ -9,8 +9,6 @@ path_base_for_github_subdir:
   to: usage.md
 persona: Users
 title: Usage
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--
@@ -275,7 +273,8 @@ Please make sure that the provided credentials have the correct privileges. You 
         "shield:GetSubscriptionState",
         "shield:DescribeProtection",
         "shield:CreateProtection",
-        "shield:DeleteProtection"
+        "shield:DeleteProtection",
+        "ec2:ValidateSecurityGroupQuotasForInterface"
       ],
       "Resource": "*"
     }

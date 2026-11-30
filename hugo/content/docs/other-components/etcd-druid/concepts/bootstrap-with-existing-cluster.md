@@ -8,8 +8,6 @@ path_base_for_github_subdir:
     content/docs/other-components/etcd-druid/concepts/bootstrap-with-existing-cluster.md
   to: bootstrap-with-existing-cluster.md
 title: Bootstrap With Existing Cluster
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

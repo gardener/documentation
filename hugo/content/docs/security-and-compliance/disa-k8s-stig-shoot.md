@@ -13,8 +13,6 @@ path_base_for_github_subdir:
   to: disa-k8s-stig-shoot.md
 title: Run DISA K8s STIGs Ruleset
 weight: 20
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

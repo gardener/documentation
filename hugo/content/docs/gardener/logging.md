@@ -8,8 +8,6 @@ path_base_for_github_subdir:
   to: logging.md
 persona: Users
 title: Logging
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

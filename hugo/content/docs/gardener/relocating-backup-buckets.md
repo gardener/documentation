@@ -8,8 +8,6 @@ path_base_for_github_subdir:
   to: relocating-backup-buckets.md
 persona: Operators
 title: Relocating Backup Buckets
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

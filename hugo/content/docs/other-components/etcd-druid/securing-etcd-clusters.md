@@ -8,8 +8,6 @@ path_base_for_github_subdir:
   to: securing-etcd-clusters.md
 persona: Users
 title: Securing Etcd Clusters
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

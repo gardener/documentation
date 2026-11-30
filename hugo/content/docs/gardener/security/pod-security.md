@@ -13,8 +13,6 @@ path_base_for_github_subdir:
   to: pod-security.md
 persona: Users
 title: Admission Configuration for the `PodSecurity` Admission Plugin
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

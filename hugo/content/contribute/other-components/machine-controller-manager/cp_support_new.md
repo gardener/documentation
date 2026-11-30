@@ -9,8 +9,6 @@ path_base_for_github_subdir:
   to: cp_support_new.md
 persona: Developers
 title: Adding Support for a Cloud Provider
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

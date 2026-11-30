@@ -8,8 +8,6 @@ path_base_for_github_subdir:
     content/docs/other-components/machine-controller-manager/proposals/initialize-machine.md
   to: initialize-machine.md
 title: Initialize Machine
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

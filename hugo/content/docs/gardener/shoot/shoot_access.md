@@ -10,8 +10,6 @@ path_base_for_github_subdir:
   to: shoot_access.md
 persona: Users
 title: Accessing Shoot Clusters
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

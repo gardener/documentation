@@ -9,8 +9,6 @@ path_base_for_github_subdir:
   to: istio-gateways.md
 persona: Users
 title: Istio Gateways
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

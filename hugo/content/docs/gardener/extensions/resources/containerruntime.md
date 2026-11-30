@@ -7,8 +7,6 @@ path_base_for_github_subdir:
   from: content/docs/gardener/extensions/resources/containerruntime.md
   to: containerruntime.md
 title: ContainerRuntime
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

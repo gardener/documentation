@@ -8,8 +8,6 @@ path_base_for_github_subdir:
   to: deployment.md
 persona: Operators
 title: Deployment
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

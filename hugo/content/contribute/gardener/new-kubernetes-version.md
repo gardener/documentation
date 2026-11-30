@@ -8,8 +8,6 @@ path_base_for_github_subdir:
   to: new-kubernetes-version.md
 persona: Developers
 title: New Kubernetes Version
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

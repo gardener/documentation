@@ -7,8 +7,6 @@ path_base_for_github_subdir:
   from: content/docs/gardenctl-v2/help/gardenctl_resolve_garden.md
   to: gardenctl_resolve_garden.md
 title: Gardenctl Resolve Garden
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--
@@ -45,9 +43,9 @@ gardenctl resolve garden [flags]
 ### Options
 
 ```
-      --garden string   target the given garden cluster
-  -h, --help            help for garden
-  -o, --output string   One of 'yaml' or 'json'. (default "yaml")
+      --garden string       target the given garden cluster
+  -h, --help[=true|false]   help for garden
+  -o, --output string       One of 'yaml' or 'json'. (default "yaml")
 ```
 
 ### Options inherited from parent commands

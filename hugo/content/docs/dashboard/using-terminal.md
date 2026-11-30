@@ -8,8 +8,6 @@ path_base_for_github_subdir:
   to: using-terminal.md
 persona: Users
 title: Using Terminal
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

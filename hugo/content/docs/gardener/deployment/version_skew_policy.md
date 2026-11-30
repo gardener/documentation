@@ -7,8 +7,6 @@ path_base_for_github_subdir:
   from: content/docs/gardener/deployment/version_skew_policy.md
   to: version_skew_policy.md
 title: Version Skew Policy
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

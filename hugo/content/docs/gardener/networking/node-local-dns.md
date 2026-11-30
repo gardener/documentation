@@ -10,8 +10,6 @@ path_base_for_github_subdir:
   to: node-local-dns.md
 persona: Users
 title: NodeLocalDNS Configuration
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

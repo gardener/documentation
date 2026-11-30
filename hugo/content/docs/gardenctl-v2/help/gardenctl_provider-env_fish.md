@@ -7,8 +7,6 @@ path_base_for_github_subdir:
   from: content/docs/gardenctl-v2/help/gardenctl_provider-env_fish.md
   to: gardenctl_provider-env_fish.md
 title: Gardenctl Provider Env Fish
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--
@@ -55,7 +53,7 @@ gardenctl provider-env fish [flags]
 ### Options
 
 ```
-  -h, --help   help for fish
+  -h, --help[=true|false]   help for fish
 ```
 
 ### Options inherited from parent commands
@@ -65,9 +63,9 @@ gardenctl provider-env fish [flags]
       --alsologtostderr                               log to standard error as well as files (no effect when -logtostderr=true)
       --alsologtostderrthreshold severity             logs at or above this threshold go to stderr when -alsologtostderr=true (no effect when -logtostderr=true)
       --config string                                 config file (default is ~/.garden/gardenctl-v2.yaml)
-  -y, --confirm-access-restriction                    Confirm any access restrictions. Set this flag only if you are completely aware of the access restrictions.
-      --control-plane                                 target control plane of shoot, use together with shoot argument
-  -f, --force                                         Deprecated. Use --confirm-access-restriction instead. Generate the script even if there are access restrictions to be confirmed.
+  -y, --confirm-access-restriction[=true|false]       Confirm any access restrictions. Set this flag only if you are completely aware of the access restrictions.
+      --control-plane[=true|false]                    target control plane of shoot, use together with shoot argument
+  -f, --force[=true|false]                            Deprecated. Use --confirm-access-restriction instead. Generate the script even if there are access restrictions to be confirmed.
       --garden string                                 target the given garden cluster
       --legacy-stderr-threshold-behavior              If true, stderrthreshold is ignored when logtostderr=true (legacy behavior). If false, stderrthreshold is honored even when logtostderr=true (default true)
       --log-backtrace-at traceLocation                when logging hits line file:N, emit a stack trace (default :0)
@@ -106,7 +104,7 @@ gardenctl provider-env fish [flags]
                                                       "aud=https://example.com"
                                                       The URI is parsed and host and path are set accordingly. These are merged with defaults and configuration.
       --stderrthreshold severity                      logs at or above this threshold go to stderr when writing to files and stderr (no effect when -logtostderr=true or -alsologtostderr=true unless -legacy_stderr_threshold_behavior=false) (default 2)
-  -u, --unset                                         Generate the script to unset the cloud provider CLI environment variables and logout.
+  -u, --unset[=true|false]                            Generate the script to unset the cloud provider CLI environment variables and logout.
   -v, --v Level                                       number for the log level verbosity
       --vmodule moduleSpec                            comma-separated list of pattern=N settings for file-filtered logging
       --workload-identity-token-expiration duration   Requested expiration for workload identity tokens. The server may enforce a maximum. (default 1h0m0s)

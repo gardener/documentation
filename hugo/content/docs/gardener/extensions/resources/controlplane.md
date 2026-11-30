@@ -7,8 +7,6 @@ path_base_for_github_subdir:
   from: content/docs/gardener/extensions/resources/controlplane.md
   to: controlplane.md
 title: ControlPlane
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

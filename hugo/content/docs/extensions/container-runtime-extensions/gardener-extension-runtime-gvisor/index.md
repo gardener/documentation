@@ -9,8 +9,6 @@ path_base_for_github_subdir:
     content/docs/extensions/container-runtime-extensions/gardener-extension-runtime-gvisor/_index.md
   to: README.md
 title: gVisor
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

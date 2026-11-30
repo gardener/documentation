@@ -10,8 +10,6 @@ path_base_for_github_subdir:
   to: shoot_limits.md
 persona: Users
 title: Shoot Cluster Limits
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

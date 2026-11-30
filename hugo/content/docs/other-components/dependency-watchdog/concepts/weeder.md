@@ -7,8 +7,6 @@ path_base_for_github_subdir:
   from: content/docs/other-components/dependency-watchdog/concepts/weeder.md
   to: weeder.md
 title: Weeder
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

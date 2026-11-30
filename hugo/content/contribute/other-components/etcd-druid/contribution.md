@@ -8,8 +8,6 @@ path_base_for_github_subdir:
   to: contribution.md
 persona: Developers
 title: Contribution
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

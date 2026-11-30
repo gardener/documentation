@@ -7,8 +7,6 @@ path_base_for_github_subdir:
   from: content/docs/gardenctl-v2/help/gardenctl_target.md
   to: gardenctl_target.md
 title: Gardenctl Target
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--
@@ -58,15 +56,15 @@ gardenctl target value/that/matches/pattern --control-plane
 ### Options
 
 ```
-      --access-level string   Override the default kubeconfig access level when targeting shoots or seeds. One of "admin", "viewer", "auto".
-      --admin                 shorthand for --access-level=admin
-      --control-plane         target control plane of shoot, use together with shoot argument
-      --garden string         target the given garden cluster
-  -h, --help                  help for target
-      --project string        target the given project
-      --seed string           target the given seed cluster
-      --shoot string          target the given shoot cluster
-      --viewer                shorthand for --access-level=viewer
+      --access-level string          Override the default kubeconfig access level when targeting shoots or seeds. One of "admin", "viewer", "auto".
+      --admin[=true|false]           shorthand for --access-level=admin
+      --control-plane[=true|false]   target control plane of shoot, use together with shoot argument
+      --garden string                target the given garden cluster
+  -h, --help[=true|false]            help for target
+      --project string               target the given project
+      --seed string                  target the given seed cluster
+      --shoot string                 target the given shoot cluster
+      --viewer[=true|false]          shorthand for --access-level=viewer
 ```
 
 ### Options inherited from parent commands

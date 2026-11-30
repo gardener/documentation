@@ -8,8 +8,6 @@ path_base_for_github_subdir:
   to: high-availability-of-components.md
 persona: Developers
 title: High Availability Of Components
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

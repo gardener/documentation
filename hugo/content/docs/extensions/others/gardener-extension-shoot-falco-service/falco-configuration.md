@@ -8,8 +8,6 @@ path_base_for_github_subdir:
     content/docs/extensions/others/gardener-extension-shoot-falco-service/falco-configuration.md
   to: falco-configuration.md
 title: Falco Configuration
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

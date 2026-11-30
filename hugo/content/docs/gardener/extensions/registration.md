@@ -7,8 +7,6 @@ path_base_for_github_subdir:
   from: content/docs/gardener/extensions/registration.md
   to: registration.md
 title: Registering Extension Controllers
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

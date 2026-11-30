@@ -7,8 +7,6 @@ path_base_for_github_subdir:
   from: content/docs/gardenctl-v2/help/gardenctl_kubectl-env_fish.md
   to: gardenctl_kubectl-env_fish.md
 title: Gardenctl Kubectl Env Fish
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--
@@ -54,7 +52,7 @@ gardenctl kubectl-env fish [flags]
 ### Options
 
 ```
-  -h, --help   help for fish
+  -h, --help[=true|false]   help for fish
 ```
 
 ### Options inherited from parent commands
@@ -62,7 +60,7 @@ gardenctl kubectl-env fish [flags]
 ```
       --access-level string                 Override the default kubeconfig access level when targeting shoots or seeds. One of "admin", "viewer", "auto".
       --add-dir-header                      If true, adds the file directory to the header of the log messages
-      --admin                               shorthand for --access-level=admin
+      --admin[=true|false]                  shorthand for --access-level=admin
       --alsologtostderr                     log to standard error as well as files (no effect when -logtostderr=true)
       --alsologtostderrthreshold severity   logs at or above this threshold go to stderr when -alsologtostderr=true (no effect when -logtostderr=true)
       --config string                       config file (default is ~/.garden/gardenctl-v2.yaml)
@@ -76,9 +74,9 @@ gardenctl kubectl-env fish [flags]
       --skip-headers                        If true, avoid header prefixes in the log messages
       --skip-log-headers                    If true, avoid headers when opening log files (no effect when -logtostderr=true)
       --stderrthreshold severity            logs at or above this threshold go to stderr when writing to files and stderr (no effect when -logtostderr=true or -alsologtostderr=true unless -legacy_stderr_threshold_behavior=false) (default 2)
-  -u, --unset                               Generate the script to unset the KUBECONFIG environment variable for 
+  -u, --unset[=true|false]                  Generate the script to unset the KUBECONFIG environment variable for 
   -v, --v Level                             number for the log level verbosity
-      --viewer                              shorthand for --access-level=viewer
+      --viewer[=true|false]                 shorthand for --access-level=viewer
       --vmodule moduleSpec                  comma-separated list of pattern=N settings for file-filtered logging
 ```
 

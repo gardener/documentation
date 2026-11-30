@@ -10,8 +10,6 @@ path_base_for_github_subdir:
   to: shoot_operations.md
 persona: Users
 title: Trigger Shoot Operations Through Annotations
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

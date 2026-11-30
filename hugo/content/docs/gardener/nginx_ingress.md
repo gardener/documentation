@@ -11,8 +11,6 @@ path_base_for_github_subdir:
   to: nginx_ingress.md
 persona: Operators
 title: Nginx Ingress Retirement and Migration Guide
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

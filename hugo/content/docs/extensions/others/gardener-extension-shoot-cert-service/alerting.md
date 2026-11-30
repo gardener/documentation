@@ -16,8 +16,6 @@ scope: operator
 tags:
   - task
 title: Changing alerting settings
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

@@ -8,8 +8,6 @@ path_base_for_github_subdir:
   to: webterminals.md
 persona: Operators
 title: Webterminals
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

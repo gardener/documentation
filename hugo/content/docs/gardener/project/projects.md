@@ -11,8 +11,6 @@ path_base_for_github_subdir:
   to: projects.md
 persona: Users
 title: Projects
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

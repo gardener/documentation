@@ -7,8 +7,6 @@ path_base_for_github_subdir:
   from: content/docs/other-components/etcd-druid/deployment/feature-gates.md
   to: feature-gates.md
 title: Feature Gates in Etcd-Druid
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

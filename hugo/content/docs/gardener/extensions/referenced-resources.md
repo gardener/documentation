@@ -7,8 +7,6 @@ path_base_for_github_subdir:
   from: content/docs/gardener/extensions/referenced-resources.md
   to: referenced-resources.md
 title: Referenced Resources
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

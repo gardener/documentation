@@ -16,8 +16,6 @@ publishdate: '2023-11-16'
 scope: operator
 title: Enable IPv4/IPv6 (dual-stack) Ingress on AWS
 weight: 10
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

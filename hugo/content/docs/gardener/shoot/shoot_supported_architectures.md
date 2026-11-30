@@ -10,8 +10,6 @@ path_base_for_github_subdir:
   to: shoot_supported_architectures.md
 persona: Users
 title: Shoot Supported Architectures
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

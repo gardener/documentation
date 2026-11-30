@@ -8,8 +8,6 @@ path_base_for_github_subdir:
     content/docs/other-components/etcd-druid/proposals/01-multi-node-etcd-clusters.md
   to: 01-multi-node-etcd-clusters.md
 title: 01 Multi Node Etcd Clusters
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

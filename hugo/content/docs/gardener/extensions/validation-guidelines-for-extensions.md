@@ -7,8 +7,6 @@ path_base_for_github_subdir:
   from: content/docs/gardener/extensions/validation-guidelines-for-extensions.md
   to: validation-guidelines-for-extensions.md
 title: Validation Guidelines For Extensions
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

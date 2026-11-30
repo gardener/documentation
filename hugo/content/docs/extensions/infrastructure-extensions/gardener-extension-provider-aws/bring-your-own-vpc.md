@@ -9,8 +9,6 @@ path_base_for_github_subdir:
   to: bring-your-own-vpc.md
 persona: Users
 title: Bring Your Own Vpc
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

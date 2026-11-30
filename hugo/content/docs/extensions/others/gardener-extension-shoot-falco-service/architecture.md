@@ -8,8 +8,6 @@ path_base_for_github_subdir:
     content/docs/extensions/others/gardener-extension-shoot-falco-service/architecture.md
   to: architecture.md
 title: Architecture
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

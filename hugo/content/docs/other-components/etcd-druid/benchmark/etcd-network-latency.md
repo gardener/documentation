@@ -7,8 +7,6 @@ path_base_for_github_subdir:
   from: content/docs/other-components/etcd-druid/benchmark/etcd-network-latency.md
   to: etcd-network-latency.md
 title: etcd Network Latency
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

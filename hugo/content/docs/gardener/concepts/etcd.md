@@ -8,8 +8,6 @@ path_base_for_github_subdir:
   from: content/docs/gardener/concepts/etcd.md
   to: etcd.md
 title: etcd
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

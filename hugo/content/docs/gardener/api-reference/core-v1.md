@@ -7,8 +7,6 @@ path_base_for_github_subdir:
   from: content/docs/gardener/api-reference/core-v1.md
   to: core-v1.md
 title: Core V1
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

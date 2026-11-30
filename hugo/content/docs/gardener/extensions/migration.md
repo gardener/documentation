@@ -7,8 +7,6 @@ path_base_for_github_subdir:
   from: content/docs/gardener/extensions/migration.md
   to: migration.md
 title: Migration
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

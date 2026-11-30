@@ -10,8 +10,6 @@ path_base_for_github_subdir:
   to: shoot_versions.md
 persona: Users
 title: Shoot Kubernetes and Operating System Versioning in Gardener
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

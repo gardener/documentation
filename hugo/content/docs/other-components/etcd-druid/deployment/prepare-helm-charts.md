@@ -7,8 +7,6 @@ path_base_for_github_subdir:
   from: content/docs/other-components/etcd-druid/deployment/prepare-helm-charts.md
   to: prepare-helm-charts.md
 title: Prepare Helm Charts
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

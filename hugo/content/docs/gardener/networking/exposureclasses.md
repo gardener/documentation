@@ -10,8 +10,6 @@ path_base_for_github_subdir:
   to: exposureclasses.md
 persona: Users
 title: ExposureClasses
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

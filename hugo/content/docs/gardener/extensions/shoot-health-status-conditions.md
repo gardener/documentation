@@ -7,8 +7,6 @@ path_base_for_github_subdir:
   from: content/docs/gardener/extensions/shoot-health-status-conditions.md
   to: shoot-health-status-conditions.md
 title: Shoot Health Status Conditions
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

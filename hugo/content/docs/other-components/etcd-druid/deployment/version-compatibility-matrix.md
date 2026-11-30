@@ -8,8 +8,6 @@ path_base_for_github_subdir:
     content/docs/other-components/etcd-druid/deployment/version-compatibility-matrix.md
   to: version-compatibility-matrix.md
 title: Version Compatibility Matrix
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

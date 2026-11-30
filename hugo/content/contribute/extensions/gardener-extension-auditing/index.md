@@ -9,8 +9,6 @@ path_base_for_github_subdir:
   to: README.md
 title: Auditing
 weight: 20
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

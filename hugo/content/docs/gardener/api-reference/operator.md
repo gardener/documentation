@@ -7,8 +7,6 @@ path_base_for_github_subdir:
   from: content/docs/gardener/api-reference/operator.md
   to: operator.md
 title: Operator
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

@@ -2,8 +2,6 @@
 description: Gardener extensions for the supported container runtime interfaces
 title: Container Runtime
 weight: 40
-prev: false
-next: false
 editLink: false
 ---
 <!-- BANNER:MANAGED -->

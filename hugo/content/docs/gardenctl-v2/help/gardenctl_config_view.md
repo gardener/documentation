@@ -7,8 +7,6 @@ path_base_for_github_subdir:
   from: content/docs/gardenctl-v2/help/gardenctl_config_view.md
   to: gardenctl_config_view.md
 title: Gardenctl Config View
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--
@@ -52,8 +50,8 @@ gardenctl config view
 ### Options
 
 ```
-  -h, --help            help for view
-  -o, --output string   One of 'yaml' or 'json'.
+  -h, --help[=true|false]   help for view
+  -o, --output string       One of 'yaml' or 'json'.
 ```
 
 ### Options inherited from parent commands

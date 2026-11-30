@@ -8,8 +8,6 @@ path_base_for_github_subdir:
   to: configmap.md
 persona: Operators
 title: Configmap
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

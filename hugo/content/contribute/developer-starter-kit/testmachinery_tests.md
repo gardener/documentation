@@ -8,8 +8,6 @@ path_base_for_github_subdir:
   to: testmachinery_tests.md
 title: Testmachinery Tests
 weight: 50
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

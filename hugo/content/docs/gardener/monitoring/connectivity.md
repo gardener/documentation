@@ -9,8 +9,6 @@ path_base_for_github_subdir:
   from: content/docs/gardener/monitoring/connectivity.md
   to: connectivity.md
 title: Connectivity
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

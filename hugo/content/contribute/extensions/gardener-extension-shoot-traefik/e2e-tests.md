@@ -8,8 +8,6 @@ path_base_for_github_subdir:
   to: e2e-tests.md
 persona: Developers
 title: E2e Tests
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

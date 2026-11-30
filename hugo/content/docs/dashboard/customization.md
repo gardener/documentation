@@ -8,8 +8,6 @@ path_base_for_github_subdir:
   to: customization.md
 persona: Operators
 title: Customization
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

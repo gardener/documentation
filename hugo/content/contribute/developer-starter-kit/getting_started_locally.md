@@ -8,8 +8,6 @@ path_base_for_github_subdir:
   to: getting_started_locally.md
 title: Getting Started Locally
 weight: 20
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

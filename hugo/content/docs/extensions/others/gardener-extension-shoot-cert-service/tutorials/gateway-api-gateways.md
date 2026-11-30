@@ -8,8 +8,6 @@ path_base_for_github_subdir:
     content/docs/extensions/others/gardener-extension-shoot-cert-service/tutorials/gateway-api-gateways.md
   to: gateway-api-gateways.md
 title: Gateway Api Gateways
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

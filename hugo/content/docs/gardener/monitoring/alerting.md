@@ -7,8 +7,6 @@ path_base_for_github_subdir:
   from: content/docs/gardener/monitoring/alerting.md
   to: alerting.md
 title: Alerting
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--
@@ -168,4 +166,4 @@ inhibit_rules:
 
 Below is a graph visualizing the inhibition rules:
 
-![inhibitionGraph](/contribute/gardener/content/alertinhibitiongraph.png)
+![inhibitionGraph](/contribute/gardener/content/alert-inhibition-graph.png)

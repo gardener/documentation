@@ -8,8 +8,6 @@ path_base_for_github_subdir:
   to: autoscaling-specifics-for-components.md
 persona: Developers
 title: Autoscaling Specifics for Components
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

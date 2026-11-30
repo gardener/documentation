@@ -16,8 +16,6 @@ reviewers:
   - '@acumino'
 status: implemented
 title: Scaling-in a multi-node etcd cluster
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

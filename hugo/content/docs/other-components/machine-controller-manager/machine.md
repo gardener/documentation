@@ -8,8 +8,6 @@ path_base_for_github_subdir:
   to: machine.md
 persona: Operators
 title: Machine
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

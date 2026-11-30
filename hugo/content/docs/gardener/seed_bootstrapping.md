@@ -8,8 +8,6 @@ path_base_for_github_subdir:
   to: seed_bootstrapping.md
 persona: Operators
 title: Seed Bootstrapping
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

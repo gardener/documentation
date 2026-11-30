@@ -7,8 +7,6 @@ path_base_for_github_subdir:
   from: content/docs/gardener/extensions/logging-and-monitoring.md
   to: logging-and-monitoring.md
 title: Logging And Monitoring
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

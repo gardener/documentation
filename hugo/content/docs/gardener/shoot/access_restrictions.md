@@ -10,8 +10,6 @@ path_base_for_github_subdir:
   to: access_restrictions.md
 persona: Users
 title: Access Restrictions
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

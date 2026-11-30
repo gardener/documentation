@@ -9,8 +9,6 @@ path_base_for_github_subdir:
     content/docs/extensions/others/gardener-extension-auditing/operations-event-format.md
   to: event-format.md
 title: Event Format for Garden Clusters
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

@@ -9,8 +9,6 @@ path_base_for_github_subdir:
   to: dns_providers.md
 persona: Users
 title: DNS Providers
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

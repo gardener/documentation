@@ -13,8 +13,6 @@ path_base_for_github_subdir:
 publishdate: '2023-03-17'
 scope: app-developer
 title: Chaos Engineering
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

@@ -16,8 +16,6 @@ reviewers:
   - etcd-druid-maintainers
 status: implementable
 title: operator out-of-band tasks
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

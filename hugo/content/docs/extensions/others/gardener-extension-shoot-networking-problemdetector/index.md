@@ -11,8 +11,6 @@ path_base_for_github_subdir:
   to: README.md
 title: Networking Problem Detector
 weight: 130
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

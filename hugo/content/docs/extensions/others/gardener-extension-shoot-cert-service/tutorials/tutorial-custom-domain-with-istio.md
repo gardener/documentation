@@ -12,8 +12,6 @@ path_base_for_github_subdir:
   to: tutorial-custom-domain-with-istio.md
 scope: app-developer
 title: 'Gardener yourself a Shoot with Istio, custom Domains, and Certificates'
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

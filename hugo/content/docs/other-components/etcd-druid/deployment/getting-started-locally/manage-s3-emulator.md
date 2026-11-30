@@ -8,8 +8,6 @@ path_base_for_github_subdir:
     content/docs/other-components/etcd-druid/deployment/getting-started-locally/manage-s3-emulator.md
   to: manage-s3-emulator.md
 title: Manage S3 Emulator
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

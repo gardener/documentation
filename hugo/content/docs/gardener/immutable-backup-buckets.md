@@ -8,8 +8,6 @@ path_base_for_github_subdir:
   to: immutable-backup-buckets.md
 persona: Operators
 title: Immutable Backup Buckets
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

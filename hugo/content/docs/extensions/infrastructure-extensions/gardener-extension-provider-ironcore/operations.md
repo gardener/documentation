@@ -9,8 +9,6 @@ path_base_for_github_subdir:
   to: operations.md
 persona: Operators
 title: Operations
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

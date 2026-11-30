@@ -9,8 +9,6 @@ path_base_for_github_subdir:
   to: ca_injector.md
 persona: Users
 title: Ca Injector
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

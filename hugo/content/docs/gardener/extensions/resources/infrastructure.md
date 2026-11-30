@@ -7,8 +7,6 @@ path_base_for_github_subdir:
   from: content/docs/gardener/extensions/resources/infrastructure.md
   to: infrastructure.md
 title: Infrastructure
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

@@ -7,8 +7,6 @@ path_base_for_github_subdir:
   from: content/docs/gardener/deployment/configuring_logging.md
   to: configuring_logging.md
 title: Configuring Logging
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

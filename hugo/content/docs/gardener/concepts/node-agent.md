@@ -10,8 +10,6 @@ path_base_for_github_subdir:
   from: content/docs/gardener/concepts/node-agent.md
   to: node-agent.md
 title: Gardener Node Agent
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

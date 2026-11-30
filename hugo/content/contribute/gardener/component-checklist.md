@@ -8,8 +8,6 @@ path_base_for_github_subdir:
   to: component-checklist.md
 persona: Developers
 title: Component Checklist
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

@@ -12,8 +12,6 @@ path_base_for_github_subdir:
   to: configuration.md
 persona: Users
 title: Configuring the Registry Mirror Extension
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

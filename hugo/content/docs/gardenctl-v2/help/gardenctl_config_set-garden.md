@@ -7,8 +7,6 @@ path_base_for_github_subdir:
   from: content/docs/gardenctl-v2/help/gardenctl_config_set-garden.md
   to: gardenctl_config_set-garden.md
 title: Gardenctl Config Set Garden
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--
@@ -73,7 +71,7 @@ gardenctl config set-garden prd-garden --default-shoot-access-level viewer
       --context string                      override the current-context of the garden cluster kubeconfig
       --default-seed-access-level string    default kubeconfig access level when targeting seeds in this garden (and shoots that back a managed seed, since they physically are the seed cluster). One of "admin", "viewer", "auto". Pass an empty value to unset and delegate to gardenlogin's default.
       --default-shoot-access-level string   default kubeconfig access level when targeting shoots in this garden. One of "admin", "viewer", "auto". Pass an empty value to unset and delegate to gardenlogin's default.
-  -h, --help                                help for set-garden
+  -h, --help[=true|false]                   help for set-garden
       --kubeconfig string                   path to kubeconfig file for this garden cluster
       --pattern stringArray                 define regex match patterns for this garden for custom input formats for targeting.
                                             Use named capturing groups to match target values.

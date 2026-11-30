@@ -7,8 +7,6 @@ path_base_for_github_subdir:
   from: content/docs/other-components/etcd-druid/monitoring/metrics.md
   to: metrics.md
 title: Metrics
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

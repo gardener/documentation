@@ -10,8 +10,6 @@ path_base_for_github_subdir:
   from: content/docs/gardener/concepts/resource-manager.md
   to: resource-manager.md
 title: Gardener Resource Manager
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

@@ -8,8 +8,6 @@ path_base_for_github_subdir:
   to: dependency-management.md
 persona: Developers
 title: Dependency Management
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

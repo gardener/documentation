@@ -8,8 +8,6 @@ path_base_for_github_subdir:
     content/docs/other-components/etcd-druid/concepts/externally-managed-members.md
   to: externally-managed-members.md
 title: Externally Managed Members
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

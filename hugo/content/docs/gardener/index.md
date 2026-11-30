@@ -11,8 +11,6 @@ path_base_for_github_subdir:
   to: README.md
 title: Gardener
 weight: 30
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

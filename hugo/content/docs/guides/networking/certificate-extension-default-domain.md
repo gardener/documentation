@@ -20,8 +20,6 @@ tags:
   - task
 title: Manage Certificates with Gardener for Default Domain
 weight: 40
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

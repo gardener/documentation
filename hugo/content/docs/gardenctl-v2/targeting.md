@@ -8,8 +8,6 @@ path_base_for_github_subdir:
   to: targeting.md
 persona: Users
 title: Targeting
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

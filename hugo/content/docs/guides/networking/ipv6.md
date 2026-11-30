@@ -13,8 +13,6 @@ publishdate: '2024-12-11'
 scope: operator
 title: Support for IPv6 on AWS
 weight: 20
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

@@ -13,8 +13,6 @@ path_base_for_github_subdir:
   to: shoot_hibernate.md
 persona: Users
 title: Shoot Hibernation
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

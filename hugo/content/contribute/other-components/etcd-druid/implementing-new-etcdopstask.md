@@ -9,8 +9,6 @@ path_base_for_github_subdir:
   to: implementing-new-etcdopstask.md
 persona: Developers
 title: Implementing New Etcdopstask
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

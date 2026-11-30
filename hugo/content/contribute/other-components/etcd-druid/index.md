@@ -8,8 +8,6 @@ path_base_for_github_subdir:
   from: content/contribute/other-components/etcd-druid/_index.md
   to: README.md
 title: etcd-druid
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

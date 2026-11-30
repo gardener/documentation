@@ -8,8 +8,6 @@ path_base_for_github_subdir:
   to: profile.md
 persona: Developers
 title: Profile
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

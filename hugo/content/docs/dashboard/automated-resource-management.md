@@ -10,8 +10,6 @@ path_base_for_github_subdir:
   to: automated-resource-management.md
 persona: Users
 title: Automating Project Resource Management
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

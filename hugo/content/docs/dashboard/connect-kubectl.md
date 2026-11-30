@@ -8,8 +8,6 @@ path_base_for_github_subdir:
   to: connect-kubectl.md
 persona: Users
 title: Connect Kubectl
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

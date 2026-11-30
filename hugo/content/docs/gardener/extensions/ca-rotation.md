@@ -7,8 +7,6 @@ path_base_for_github_subdir:
   from: content/docs/gardener/extensions/ca-rotation.md
   to: ca-rotation.md
 title: CA Rotation
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

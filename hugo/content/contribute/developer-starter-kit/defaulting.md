@@ -8,8 +8,6 @@ path_base_for_github_subdir:
   to: defaulting.md
 title: Defaulting
 weight: 100
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

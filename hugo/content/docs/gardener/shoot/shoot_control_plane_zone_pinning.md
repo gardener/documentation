@@ -11,8 +11,6 @@ path_base_for_github_subdir:
   to: shoot_control_plane_zone_pinning.md
 persona: Users
 title: Control Plane Zone Pinning
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

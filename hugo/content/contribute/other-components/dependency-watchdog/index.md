@@ -8,8 +8,6 @@ path_base_for_github_subdir:
   from: content/contribute/other-components/dependency-watchdog/_index.md
   to: README.md
 title: Dependency Watchdog
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

@@ -10,8 +10,6 @@ path_base_for_github_subdir:
   to: worker_pool_k8s_versions.md
 persona: Users
 title: Controlling the Kubernetes Versions for Specific Worker Pools
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

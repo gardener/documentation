@@ -9,8 +9,6 @@ path_base_for_github_subdir:
   to: troubleshooting.md
 persona: Users
 title: Troubleshooting
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

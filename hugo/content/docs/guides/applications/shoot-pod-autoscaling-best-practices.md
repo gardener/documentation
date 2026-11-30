@@ -10,8 +10,6 @@ path_base_for_github_subdir:
   to: shoot_pod_autoscaling_best_practices.md
 publishdate: '2024-07-24'
 title: Shoot Pod Autoscaling Best Practices
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

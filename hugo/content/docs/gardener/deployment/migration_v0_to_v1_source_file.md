@@ -9,8 +9,6 @@ path_base_for_github_subdir:
   from: content/docs/gardener/deployment/migration_v0_to_v1_source_file.md
   to: migration_v0_to_v1.md
 title: Migration from Gardener v0 to v1
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

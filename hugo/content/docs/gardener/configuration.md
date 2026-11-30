@@ -8,8 +8,6 @@ path_base_for_github_subdir:
   to: configuration.md
 persona: Operators
 title: Configuration
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

@@ -8,8 +8,6 @@ path_base_for_github_subdir:
   to: provider-env.md
 persona: Users
 title: Provider Env
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

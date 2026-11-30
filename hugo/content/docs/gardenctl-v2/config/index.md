@@ -1,7 +1,5 @@
 ---
 title: Config
-prev: false
-next: false
 editLink: false
 ---
 <!-- BANNER:MANAGED -->

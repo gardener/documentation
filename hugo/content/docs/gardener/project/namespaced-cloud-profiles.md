@@ -10,8 +10,6 @@ path_base_for_github_subdir:
   to: namespaced-cloud-profiles.md
 persona: Users
 title: NamespacedCloudProfiles
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

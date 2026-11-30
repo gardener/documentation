@@ -11,8 +11,6 @@ path_base_for_github_subdir:
   to: SECURITY.md
 title: Security and Compliance
 weight: 36
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

@@ -7,8 +7,6 @@ path_base_for_github_subdir:
   from: content/docs/gardener/extensions/force-deletion.md
   to: force-deletion.md
 title: Force Deletion
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

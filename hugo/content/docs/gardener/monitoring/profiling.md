@@ -7,8 +7,6 @@ path_base_for_github_subdir:
   from: content/docs/gardener/monitoring/profiling.md
   to: profiling.md
 title: Profiling
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

@@ -13,8 +13,6 @@ path_base_for_github_subdir:
   to: default_seccomp_profile.md
 persona: Users
 title: Default Seccomp Profile
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

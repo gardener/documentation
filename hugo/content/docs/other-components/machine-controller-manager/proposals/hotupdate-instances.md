@@ -8,8 +8,6 @@ path_base_for_github_subdir:
     content/docs/other-components/machine-controller-manager/proposals/hotupdate-instances.md
   to: hotupdate-instances.md
 title: Hotupdate Instances
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

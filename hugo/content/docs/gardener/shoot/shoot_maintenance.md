@@ -14,8 +14,6 @@ path_base_for_github_subdir:
   to: shoot_maintenance.md
 persona: Users
 title: Shoot Maintenance
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

@@ -9,8 +9,6 @@ path_base_for_github_subdir:
   to: azure-resource-tagging.md
 persona: Users
 title: Azure Resource Tagging
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

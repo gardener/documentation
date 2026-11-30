@@ -8,8 +8,6 @@ path_base_for_github_subdir:
     content/docs/extensions/others/gardener-extension-shoot-traefik/api-reference/traefik.extensions.gardener.cloud.md
   to: traefik.extensions.gardener.cloud.md
 title: Traefik.extensions.gardener.cloud
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

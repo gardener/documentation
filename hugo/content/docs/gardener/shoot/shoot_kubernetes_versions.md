@@ -13,8 +13,6 @@ path_base_for_github_subdir:
   to: shoot_kubernetes_versions.md
 persona: Users
 title: Shoot cluster supported Kubernetes versions and specifics
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

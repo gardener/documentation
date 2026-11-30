@@ -8,8 +8,6 @@ path_base_for_github_subdir:
   to: log_parsers.md
 persona: Developers
 title: Log Parsers
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

@@ -12,8 +12,6 @@ path_base_for_github_subdir:
   to: getting-started-remotely.md
 persona: Developers
 title: Deploying Registry Cache Extension in Gardener's Remote Setup
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

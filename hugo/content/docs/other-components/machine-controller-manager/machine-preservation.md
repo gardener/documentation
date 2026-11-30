@@ -9,8 +9,6 @@ path_base_for_github_subdir:
   to: machine-preservation.md
 persona: Users
 title: Machine Preservation
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

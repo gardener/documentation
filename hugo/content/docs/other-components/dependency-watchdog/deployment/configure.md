@@ -7,8 +7,6 @@ path_base_for_github_subdir:
   from: content/docs/other-components/dependency-watchdog/deployment/configure.md
   to: configure.md
 title: Configure
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

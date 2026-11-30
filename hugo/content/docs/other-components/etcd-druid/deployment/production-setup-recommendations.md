@@ -8,8 +8,6 @@ path_base_for_github_subdir:
     content/docs/other-components/etcd-druid/deployment/production-setup-recommendations.md
   to: production-setup-recommendations.md
 title: Production Setup Recommendations
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

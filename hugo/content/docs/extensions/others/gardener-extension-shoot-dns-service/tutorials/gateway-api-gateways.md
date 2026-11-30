@@ -9,8 +9,6 @@ path_base_for_github_subdir:
   to: gateway-api-gateways.md
 persona: Users
 title: Gateway Api Gateways
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

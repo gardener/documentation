@@ -9,8 +9,6 @@ path_base_for_github_subdir:
   to: add-new-etcd-cluster-component.md
 persona: Developers
 title: Add New Etcd Cluster Component
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

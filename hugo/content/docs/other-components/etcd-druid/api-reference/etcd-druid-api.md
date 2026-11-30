@@ -7,8 +7,6 @@ path_base_for_github_subdir:
   from: content/docs/other-components/etcd-druid/api-reference/etcd-druid-api.md
   to: etcd-druid-api.md
 title: Etcd Druid Api
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

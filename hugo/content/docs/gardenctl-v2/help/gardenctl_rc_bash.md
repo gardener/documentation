@@ -7,8 +7,6 @@ path_base_for_github_subdir:
   from: content/docs/gardenctl-v2/help/gardenctl_rc_bash.md
   to: gardenctl_rc_bash.md
 title: Gardenctl Rc Bash
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--
@@ -58,10 +56,10 @@ gardenctl rc bash [flags]
 ### Options
 
 ```
-  -h, --help            help for bash
-      --no-completion   The startup script should not setup completion
-      --no-kubeconfig   The startup script should not modify the KUBECONFIG environment variable
-  -p, --prefix string   The prefix used for aliases and functions (default "g")
+  -h, --help[=true|false]            help for bash
+      --no-completion[=true|false]   The startup script should not setup completion
+      --no-kubeconfig[=true|false]   The startup script should not modify the KUBECONFIG environment variable
+  -p, --prefix string                The prefix used for aliases and functions (default "g")
 ```
 
 ### Options inherited from parent commands

@@ -9,8 +9,6 @@ path_base_for_github_subdir:
   to: dwd-using-local-garden.md
 persona: Developers
 title: Dwd Using Local Garden
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

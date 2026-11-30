@@ -8,8 +8,6 @@ path_base_for_github_subdir:
   to: remove-support-for-kubernetes-version.md
 persona: Developers
 title: Remove Support For Kubernetes Version
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

@@ -9,8 +9,6 @@ path_base_for_github_subdir:
   to: openidconnects.md
 persona: Users
 title: Openidconnects
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

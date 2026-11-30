@@ -10,8 +10,6 @@ path_base_for_github_subdir:
   to: extension-registry-cache.md
 persona: Developers
 title: Developer Docs for Gardener Extension Registry Cache
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

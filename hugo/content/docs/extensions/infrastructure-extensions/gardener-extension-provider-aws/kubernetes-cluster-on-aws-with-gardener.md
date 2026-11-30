@@ -12,8 +12,6 @@ path_base_for_github_subdir:
 persona: Users
 scope: app-developer
 title: Create a Kubernetes Cluster on AWS with Gardener
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

@@ -10,8 +10,6 @@ path_base_for_github_subdir:
   to: shoot_cleanup.md
 persona: Users
 title: Cleanup of Shoot Clusters in Deletion
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

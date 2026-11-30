@@ -9,8 +9,6 @@ path_base_for_github_subdir:
   to: integration_tests.md
 persona: Developers
 title: Integration Tests
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

@@ -8,8 +8,6 @@ path_base_for_github_subdir:
   to: logging-stack.md
 persona: Developers
 title: Logging Stack
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

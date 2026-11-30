@@ -10,8 +10,6 @@ path_base_for_github_subdir:
   to: shoot_info_configmap.md
 persona: Users
 title: Shoot Info Configmap
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

@@ -7,8 +7,6 @@ path_base_for_github_subdir:
   from: content/docs/gardener/deployment/deploy_gardenlet_via_operator.md
   to: deploy_gardenlet_via_operator.md
 title: Deploy Gardenlet Via Operator
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

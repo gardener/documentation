@@ -10,8 +10,6 @@ path_base_for_github_subdir:
   to: getting-started-locally.md
 persona: Developers
 title: Deploying Auditing Extension Locally
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

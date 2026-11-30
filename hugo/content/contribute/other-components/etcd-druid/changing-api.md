@@ -8,8 +8,6 @@ path_base_for_github_subdir:
   to: changing-api.md
 persona: Developers
 title: Changing Api
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

@@ -7,8 +7,6 @@ path_base_for_github_subdir:
   from: content/docs/gardener/deployment/secret_binding_provider_controller.md
   to: secret_binding_provider_controller.md
 title: Secret Binding Provider Controller
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

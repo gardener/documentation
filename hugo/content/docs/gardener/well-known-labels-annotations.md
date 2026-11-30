@@ -8,8 +8,6 @@ path_base_for_github_subdir:
   to: well-known-labels-annotations.md
 persona: Operators
 title: Well Known Labels Annotations
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

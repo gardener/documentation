@@ -21,8 +21,6 @@ tags:
   - task
 title: Manage Certificates with Gardener
 weight: 30
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

@@ -7,8 +7,6 @@ path_base_for_github_subdir:
   from: content/docs/gardenctl-v2/help/gardenctl_resolve_seed.md
   to: gardenctl_resolve_seed.md
 title: Gardenctl Resolve Seed
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--
@@ -45,12 +43,12 @@ gardenctl resolve seed [flags]
 ### Options
 
 ```
-      --garden string    target the given garden cluster
-  -h, --help             help for seed
-  -o, --output string    One of 'yaml' or 'json'. (default "yaml")
-      --project string   target the given project
-      --seed string      target the given seed cluster
-      --shoot string     target the given shoot cluster
+      --garden string       target the given garden cluster
+  -h, --help[=true|false]   help for seed
+  -o, --output string       One of 'yaml' or 'json'. (default "yaml")
+      --project string      target the given project
+      --seed string         target the given seed cluster
+      --shoot string        target the given shoot cluster
 ```
 
 ### Options inherited from parent commands

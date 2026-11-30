@@ -8,8 +8,6 @@ path_base_for_github_subdir:
   to: raising-a-pr.md
 persona: Developers
 title: Raising A Pr
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

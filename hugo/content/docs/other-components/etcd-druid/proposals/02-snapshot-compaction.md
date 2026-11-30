@@ -7,8 +7,6 @@ path_base_for_github_subdir:
   from: content/docs/other-components/etcd-druid/proposals/02-snapshot-compaction.md
   to: 02-snapshot-compaction.md
 title: 02 Snapshot Compaction
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

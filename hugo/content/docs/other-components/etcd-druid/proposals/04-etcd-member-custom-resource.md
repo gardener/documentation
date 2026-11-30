@@ -16,8 +16,6 @@ reviewers:
   - '@etcd-druid-maintainers'
 status: implementable
 title: EtcdMember Custom Resource
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

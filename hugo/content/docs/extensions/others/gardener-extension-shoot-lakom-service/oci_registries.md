@@ -8,8 +8,6 @@ path_base_for_github_subdir:
     content/docs/extensions/others/gardener-extension-shoot-lakom-service/oci_registries.md
   to: oci_registries.md
 title: Oci Registries
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

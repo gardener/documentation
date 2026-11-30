@@ -10,8 +10,6 @@ path_base_for_github_subdir:
   to: control-plane-endpoints-and-ports.md
 persona: Users
 title: Control Plane Endpoints And Ports
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

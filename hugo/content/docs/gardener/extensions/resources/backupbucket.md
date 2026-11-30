@@ -7,8 +7,6 @@ path_base_for_github_subdir:
   from: content/docs/gardener/extensions/resources/backupbucket.md
   to: backupbucket.md
 title: BackupBucket
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

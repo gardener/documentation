@@ -8,8 +8,6 @@ path_base_for_github_subdir:
   to: access-restrictions.md
 persona: Operators
 title: Access Restrictions
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--
