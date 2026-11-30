@@ -36,7 +36,7 @@ test('record handles a file with no frontmatter (unreadable path)', () => {
 });
 
 test('record resolves repo from the file frontmatter when data is omitted', () => {
-  record('fixNetworkProblemDetectorDoc', 'hugo/content/docs/other-components/network-problem-detector/index.md', 'not-found');
+  record('someFn', 'hugo/content/docs/other-components/network-problem-detector/index.md', 'not-found');
   const e = getEntries().at(-1);
   assert.equal(e.repo, 'https://github.com/gardener/network-problem-detector');
 });

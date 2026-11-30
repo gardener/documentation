@@ -111,7 +111,7 @@ local-preview:
 
 .PHONY: post-processing-part-1
 post-processing-part-1:
-	node post-processing/part-1.js --add-h1-title --fix-network-doc
+	node post-processing/part-1.js --add-h1-title
 
 .PHONY: post-processing-part-index
 post-processing-part-index:

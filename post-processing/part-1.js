@@ -16,20 +16,11 @@ async function main() {
     try {
         if (process.argv.includes('--add-h1-title') || process.argv.includes('-m')) {
             await addH1ToMarkdownFiles(BASE_PATH);
-        }
-
-        if (process.argv.includes('--fix-network-doc')) {
-            await fixNetworkProblemDetectorDoc();
-        }
-
-        if (!process.argv.includes('--add-h1-title') &&
-            !process.argv.includes('-m') &&
-            !process.argv.includes('--fix-network-doc')) {
+        } else {
             // If no specific action is specified, show usage
             console.log('Available commands:');
             console.log('--add-h1-title, -m       : Add H1 headings to markdown files');
-            console.log('--fix-network-doc        : Patch the network-problem-detector table row');
-            console.log(`\nExample: node post-processing/part-1.js --add-h1-title --fix-network-doc`);
+            console.log(`\nExample: node post-processing/part-1.js --add-h1-title`);
         }
     } catch (err) {
         console.error('Error:', err);
@@ -184,47 +175,5 @@ async function addH1ToMarkdownFiles(basePath){
 
         const modifiedCount = results.filter(r => r.modified).length;
         console.log(`\nSummary: Added H1 headings to ${modifiedCount} of ${markdownFiles.length} files.`);
-    }
-}
-
-async function fixNetworkProblemDetectorDoc() {
-    const filePath = 'hugo/content/docs/other-components/network-problem-detector/_index.md';
-    
-    try {
-        let content = await fs.readFile(filePath, 'utf-8');
-
-        const lineToDelete = `| The job IDs of the default configuration on the host (=node) network are using the naming convention \`<jobtype-shortcut>-n[2<destination>][-(int | ext | ipv6)]\`. |`;
-        const lineToAdd = `The job IDs of the default configuration on the host (=node) network are using the naming convention \`<jobtype-shortcut>-n[2<destination>][-(int | ext | ipv6)]\`.`;
-
-        if (content.includes(lineToDelete)) {
-            // Replace the line with a newline followed by the new line
-            content = content.replace(lineToDelete, `\n${lineToAdd}`);
-            await fs.writeFile(filePath, content, 'utf-8');
-            record('fixNetworkProblemDetectorDoc', filePath, 'replaced table row with plain text line');
-            console.log(`Successfully updated ${filePath}`);
-            console.log(`- Deleted table row and added new line`);
-            return {
-                file: filePath,
-                modified: true,
-                action: 'Replaced table row with plain text line'
-            };
-        } else {
-            console.log(`Line to delete not found in ${filePath}. No changes made.`);
-            record('fixNetworkProblemDetectorDoc', filePath, 'not-found');
-            return {
-                file: filePath,
-                modified: false,
-                reason: 'Target line not found'
-            };
-        }
-    } catch (err) {
-        console.error(`Error processing ${filePath}: ${err.message}`);
-        // The target file missing entirely also means the patch is obsolete.
-        if (err.code === 'ENOENT') record('fixNetworkProblemDetectorDoc', filePath, 'not-found');
-        return {
-            file: filePath,
-            modified: false,
-            reason: err.message
-        };
     }
 }
