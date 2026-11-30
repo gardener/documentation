@@ -9,8 +9,6 @@ path_base_for_github_subdir:
   to: machine_error_codes.md
 persona: Developers
 title: Machine Error Codes
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

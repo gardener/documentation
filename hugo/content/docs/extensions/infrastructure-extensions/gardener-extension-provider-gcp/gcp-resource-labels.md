@@ -9,8 +9,6 @@ path_base_for_github_subdir:
   to: gcp-resource-labels.md
 persona: Users
 title: Gcp Resource Labels
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

@@ -8,8 +8,6 @@ path_base_for_github_subdir:
   to: working-with-projects.md
 persona: Users
 title: Working With Projects
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

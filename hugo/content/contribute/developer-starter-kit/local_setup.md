@@ -8,8 +8,6 @@ path_base_for_github_subdir:
   to: local_setup.md
 title: Local Setup
 weight: 10
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

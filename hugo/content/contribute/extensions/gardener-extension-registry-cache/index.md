@@ -9,8 +9,6 @@ path_base_for_github_subdir:
   to: README.md
 title: Registry Cache
 weight: 50
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

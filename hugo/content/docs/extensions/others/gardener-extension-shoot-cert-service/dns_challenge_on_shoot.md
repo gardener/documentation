@@ -9,8 +9,6 @@ path_base_for_github_subdir:
   to: dns_challenge_on_shoot.md
 persona: Users
 title: Dns Challenge On Shoot
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

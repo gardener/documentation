@@ -7,8 +7,6 @@ path_base_for_github_subdir:
   from: content/docs/other-components/gardener-discovery-server/api.md
   to: api.md
 title: Api
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

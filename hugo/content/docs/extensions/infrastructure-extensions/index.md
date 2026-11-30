@@ -2,8 +2,6 @@
 description: Gardener extension controllers for the different infrastructures
 title: Infrastructure
 weight: 10
-prev: false
-next: false
 editLink: false
 ---
 <!-- BANNER:MANAGED -->

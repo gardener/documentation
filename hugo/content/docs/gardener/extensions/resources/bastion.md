@@ -7,8 +7,6 @@ path_base_for_github_subdir:
   from: content/docs/gardener/extensions/resources/bastion.md
   to: bastion.md
 title: Bastion
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

@@ -7,8 +7,6 @@ path_base_for_github_subdir:
   from: content/docs/gardenctl-v2/concepts/cli_interaction.md
   to: cli_interaction.md
 title: Cli Interaction
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

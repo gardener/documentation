@@ -9,8 +9,6 @@ path_base_for_github_subdir:
   to: migration-nextgeneration.md
 persona: Developers
 title: Migration Nextgeneration
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

@@ -9,8 +9,6 @@ path_base_for_github_subdir:
   to: user-managed-egress.md
 persona: Users
 title: User-managed egress via BYO subnet
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

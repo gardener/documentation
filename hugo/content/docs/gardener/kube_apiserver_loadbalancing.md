@@ -8,8 +8,6 @@ path_base_for_github_subdir:
   to: kube_apiserver_loadbalancing.md
 persona: Operators
 title: Kube Apiserver Loadbalancing
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

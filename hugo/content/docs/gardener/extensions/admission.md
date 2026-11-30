@@ -7,8 +7,6 @@ path_base_for_github_subdir:
   from: content/docs/gardener/extensions/admission.md
   to: admission.md
 title: Resource Admission in the Garden Cluster
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

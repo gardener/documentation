@@ -14,8 +14,6 @@ reviewers:
   - '@TBD'
 status: implementable
 title: Flexible Network Configuration (BYOI)
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

@@ -13,8 +13,6 @@ path_base_for_github_subdir:
   to: node-readiness.md
 persona: Users
 title: Readiness of Shoot Worker Nodes
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

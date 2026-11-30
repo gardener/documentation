@@ -8,8 +8,6 @@ path_base_for_github_subdir:
   to: custom-fields.md
 persona: Users
 title: Custom Fields
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

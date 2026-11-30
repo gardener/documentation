@@ -8,8 +8,6 @@ path_base_for_github_subdir:
     content/docs/extensions/others/gardener-extension-csi-driver-lvm/migration.md
   to: migration.md
 title: Migration
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

@@ -7,8 +7,6 @@ path_base_for_github_subdir:
   from: content/docs/gardenctl-v2/help/gardenctl_config.md
   to: gardenctl_config.md
 title: Gardenctl Config
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--
@@ -50,7 +48,7 @@ The loading order follows these rules:
 ### Options
 
 ```
-  -h, --help   help for config
+  -h, --help[=true|false]   help for config
 ```
 
 ### Options inherited from parent commands
@@ -77,6 +75,7 @@ The loading order follows these rules:
 ### SEE ALSO
 
 * [gardenctl](/docs/gardenctl-v2/help/gardenctl/)	 - Gardenctl is a utility to interact with Gardener installations
+* [gardenctl config add-seed-key](/docs/gardenctl-v2/help/gardenctl_config_add-seed-key/)	 - Add a trusted seed kubeconfig signing key for a Garden
 * [gardenctl config delete-garden](/docs/gardenctl-v2/help/gardenctl_config_delete-garden/)	 - Delete the specified garden from the gardenctl configuration
 * [gardenctl config set-garden](/docs/gardenctl-v2/help/gardenctl_config_set-garden/)	 - Modify or add a garden to the gardenctl configuration
 * [gardenctl config set-openstack-authurl](/docs/gardenctl-v2/help/gardenctl_config_set-openstack-authurl/)	 - Configure allowed OpenStack auth URLs

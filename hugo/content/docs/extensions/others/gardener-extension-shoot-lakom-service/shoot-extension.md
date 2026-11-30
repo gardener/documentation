@@ -9,8 +9,6 @@ path_base_for_github_subdir:
   to: shoot-extension.md
 persona: Users
 title: Shoot Extension
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

@@ -14,8 +14,6 @@ path_base_for_github_subdir:
   to: in-place-resource-updates.md
 persona: Users
 title: In-Place Resource Updates
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

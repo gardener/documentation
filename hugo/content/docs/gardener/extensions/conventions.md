@@ -7,8 +7,6 @@ path_base_for_github_subdir:
   from: content/docs/gardener/extensions/conventions.md
   to: conventions.md
 title: Conventions
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

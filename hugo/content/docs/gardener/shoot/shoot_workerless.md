@@ -11,8 +11,6 @@ path_base_for_github_subdir:
   to: shoot_workerless.md
 persona: Users
 title: Workerless `Shoot`s
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

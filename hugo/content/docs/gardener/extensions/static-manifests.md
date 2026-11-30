@@ -7,8 +7,6 @@ path_base_for_github_subdir:
   from: content/docs/gardener/extensions/static-manifests.md
   to: static-manifests.md
 title: Static Manifests
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

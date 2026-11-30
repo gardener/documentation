@@ -11,8 +11,6 @@ path_base_for_github_subdir:
   to: getting_started_locally_with_gardenadm.md
 title: Getting Started Locally with gardenadm
 weight: 22
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

@@ -13,8 +13,6 @@ path_base_for_github_subdir:
   to: etcd_encryption_config.md
 persona: Users
 title: ETCD Encryption Config
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

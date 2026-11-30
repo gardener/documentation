@@ -10,8 +10,6 @@ path_base_for_github_subdir:
   to: shoot_updates.md
 persona: Users
 title: Shoot Updates and Upgrades
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

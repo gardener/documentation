@@ -10,8 +10,6 @@ path_base_for_github_subdir:
   from: content/docs/gardener/concepts/gardenlet.md
   to: gardenlet.md
 title: gardenlet
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

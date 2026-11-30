@@ -8,8 +8,6 @@ path_base_for_github_subdir:
   to: trusted-tls-for-control-planes.md
 persona: Operators
 title: Trusted Tls For Control Planes
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

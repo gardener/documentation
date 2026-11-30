@@ -10,8 +10,6 @@ path_base_for_github_subdir:
   to: dns-autoscaling.md
 persona: Users
 title: DNS Autoscaling
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

@@ -8,8 +8,6 @@ path_base_for_github_subdir:
   to: project-operations.md
 persona: Users
 title: Project Operations
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

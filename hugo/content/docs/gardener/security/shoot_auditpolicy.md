@@ -13,8 +13,6 @@ path_base_for_github_subdir:
   to: shoot_auditpolicy.md
 persona: Users
 title: Audit a Kubernetes Cluster
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

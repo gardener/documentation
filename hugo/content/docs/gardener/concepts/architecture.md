@@ -10,8 +10,6 @@ path_base_for_github_subdir:
   from: content/docs/gardener/concepts/architecture.md
   to: architecture.md
 title: Architecture
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

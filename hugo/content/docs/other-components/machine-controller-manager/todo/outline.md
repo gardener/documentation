@@ -7,8 +7,6 @@ path_base_for_github_subdir:
   from: content/docs/other-components/machine-controller-manager/todo/outline.md
   to: outline.md
 title: Outline
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

@@ -7,8 +7,6 @@ path_base_for_github_subdir:
   from: content/docs/gardener/extensions/shoot-webhooks.md
   to: shoot-webhooks.md
 title: Shoot Webhooks
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

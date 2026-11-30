@@ -8,8 +8,6 @@ path_base_for_github_subdir:
   to: using-additional-advertised-urls.md
 persona: Users
 title: Using Additional Advertised Urls
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

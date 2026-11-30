@@ -8,8 +8,6 @@ path_base_for_github_subdir:
   to: controllers.md
 persona: Developers
 title: Controllers
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

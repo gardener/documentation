@@ -7,8 +7,6 @@ path_base_for_github_subdir:
   from: content/docs/gardener/deployment/setup_gardener.md
   to: setup_gardener.md
 title: Setup Gardener
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

@@ -7,8 +7,6 @@ path_base_for_github_subdir:
   from: content/docs/gardener/extensions/garden-api-access.md
   to: garden-api-access.md
 title: Access to the Garden Cluster for Extensions
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

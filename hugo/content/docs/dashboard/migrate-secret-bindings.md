@@ -8,8 +8,6 @@ path_base_for_github_subdir:
   to: migrate-secret-bindings.md
 persona: Users
 title: Migrate Secret Bindings
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

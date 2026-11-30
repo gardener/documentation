@@ -16,8 +16,6 @@ reviewers:
   - '@main-reviewer-2'
 status: implementable|implemented
 title: DEP Title
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

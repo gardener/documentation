@@ -9,8 +9,6 @@ path_base_for_github_subdir:
   to: openstack-resource-tagging.md
 persona: Users
 title: Openstack Resource Tagging
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

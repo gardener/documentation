@@ -8,8 +8,6 @@ path_base_for_github_subdir:
   to: local-setup.md
 persona: Developers
 title: Local Setup
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

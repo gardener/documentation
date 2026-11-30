@@ -7,8 +7,6 @@ path_base_for_github_subdir:
   from: content/docs/gardenctl-v2/help/gardenctl_config_delete-garden.md
   to: gardenctl_config_delete-garden.md
 title: Gardenctl Config Delete Garden
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--
@@ -52,7 +50,7 @@ gardenctl config delete-garden my-garden
 ### Options
 
 ```
-  -h, --help   help for delete-garden
+  -h, --help[=true|false]   help for delete-garden
 ```
 
 ### Options inherited from parent commands

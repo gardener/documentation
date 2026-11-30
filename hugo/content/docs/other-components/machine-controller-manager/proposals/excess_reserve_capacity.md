@@ -8,8 +8,6 @@ path_base_for_github_subdir:
     content/docs/other-components/machine-controller-manager/proposals/excess_reserve_capacity.md
   to: excess_reserve_capacity.md
 title: Excess Reserve Capacity
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

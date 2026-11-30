@@ -8,8 +8,6 @@ path_base_for_github_subdir:
   from: content/docs/gardener/concepts/controller-manager.md
   to: controller-manager.md
 title: Gardener Controller Manager
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

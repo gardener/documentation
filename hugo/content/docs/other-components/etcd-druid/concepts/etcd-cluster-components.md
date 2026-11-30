@@ -7,8 +7,6 @@ path_base_for_github_subdir:
   from: content/docs/other-components/etcd-druid/concepts/etcd-cluster-components.md
   to: etcd-cluster-components.md
 title: Etcd Cluster Components
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

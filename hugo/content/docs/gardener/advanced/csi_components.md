@@ -10,8 +10,6 @@ path_base_for_github_subdir:
   to: csi_components.md
 persona: Users
 title: Necessary Labeling for Custom CSI Components
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

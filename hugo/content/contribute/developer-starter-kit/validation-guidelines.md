@@ -8,8 +8,6 @@ path_base_for_github_subdir:
   to: validation-guidelines.md
 title: Validation Guidelines
 weight: 110
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

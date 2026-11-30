@@ -8,8 +8,6 @@ path_base_for_github_subdir:
   to: logging-guidelines.md
 title: Logging Guidelines
 weight: 70
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

@@ -11,8 +11,6 @@ path_base_for_github_subdir:
   to: service-account-manager.md
 persona: Users
 title: Service Account Manager
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

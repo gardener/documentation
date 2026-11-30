@@ -9,8 +9,6 @@ path_base_for_github_subdir:
   to: upstream-credentials.md
 persona: Users
 title: How to provide credentials for upstream registry?
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

@@ -15,8 +15,6 @@ reviewers:
   - etcd-druid-maintainers
 status: implementable
 title: StatefulSet Quorum-Aware Updates with OnDelete Strategy
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--
@@ -202,7 +200,7 @@ Delete the selected pod and requeue.
 The following diagram summarizes the OnDelete update procedure:
 
 <div align="center">
-<img src="/docs/other-components/etcd-druid/proposals/assets/07-ondelete-statediagram.png" alt="OnDelete state diagram showing the simplified pod update procedure" width="700">
+<img src="/docs/other-components/etcd-druid/proposals/assets/07-ondelete-state-diagram.png" alt="OnDelete state diagram showing the simplified pod update procedure" width="700">
 </div>
 
 ### Pod Deletion Method

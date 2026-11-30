@@ -8,8 +8,6 @@ path_base_for_github_subdir:
     content/docs/extensions/others/gardener-extension-shoot-cert-service/tutorials/istio-gateways.md
   to: istio-gateways.md
 title: Istio Gateways
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

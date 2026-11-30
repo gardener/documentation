@@ -13,8 +13,6 @@ path_base_for_github_subdir:
   to: shoot_machine_preservation.md
 persona: Users
 title: Shoot Machine Preservation
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

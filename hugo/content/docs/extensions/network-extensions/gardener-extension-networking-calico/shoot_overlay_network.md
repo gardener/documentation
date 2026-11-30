@@ -9,8 +9,6 @@ path_base_for_github_subdir:
   to: shoot_overlay_network.md
 persona: Users
 title: Shoot Overlay Network
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

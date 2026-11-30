@@ -15,8 +15,6 @@ reviewers:
   - '@TBD'
 status: implementable
 title: Flexible Network Configuration (BYO Subnet)
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

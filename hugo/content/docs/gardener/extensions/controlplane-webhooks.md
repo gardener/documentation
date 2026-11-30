@@ -7,8 +7,6 @@ path_base_for_github_subdir:
   from: content/docs/gardener/extensions/controlplane-webhooks.md
   to: controlplane-webhooks.md
 title: ControlPlane Webhooks
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

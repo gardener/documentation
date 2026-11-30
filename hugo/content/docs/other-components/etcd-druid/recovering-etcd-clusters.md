@@ -8,8 +8,6 @@ path_base_for_github_subdir:
   to: recovering-etcd-clusters.md
 persona: Users
 title: Recovering Etcd Clusters
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

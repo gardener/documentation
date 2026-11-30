@@ -8,8 +8,6 @@ path_base_for_github_subdir:
   to: topology_aware_routing.md
 persona: Operators
 title: Topology Aware Routing
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

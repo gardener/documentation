@@ -7,8 +7,6 @@ path_base_for_github_subdir:
   from: content/docs/gardener/deployment/authentication_gardener_control_plane.md
   to: authentication_gardener_control_plane.md
 title: Authentication Gardener Control Plane
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

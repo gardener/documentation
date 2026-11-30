@@ -9,8 +9,6 @@ path_base_for_github_subdir:
   to: remote-setup.md
 persona: Developers
 title: Remote Setup
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

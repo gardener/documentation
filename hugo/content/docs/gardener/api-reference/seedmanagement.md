@@ -7,8 +7,6 @@ path_base_for_github_subdir:
   from: content/docs/gardener/api-reference/seedmanagement.md
   to: seedmanagement.md
 title: Seedmanagement
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

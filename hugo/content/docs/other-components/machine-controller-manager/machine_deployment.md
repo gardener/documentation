@@ -9,8 +9,6 @@ path_base_for_github_subdir:
   to: machine_deployment.md
 persona: Operators
 title: Machine Deployment
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

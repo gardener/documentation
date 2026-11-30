@@ -4,8 +4,6 @@ aliases:
 persona: Users
 title: Autoscaling
 weight: 20
-prev: false
-next: false
 editLink: false
 ---
 <!-- BANNER:MANAGED -->

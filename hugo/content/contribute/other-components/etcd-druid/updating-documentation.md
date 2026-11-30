@@ -8,8 +8,6 @@ path_base_for_github_subdir:
   to: updating-documentation.md
 persona: Developers
 title: Updating Documentation
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

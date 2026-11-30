@@ -10,8 +10,6 @@ path_base_for_github_subdir:
   to: shoot_serviceaccounts.md
 persona: Users
 title: Shoot Serviceaccounts
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

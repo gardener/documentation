@@ -9,8 +9,6 @@ path_base_for_github_subdir:
 persona: Operators
 title: Monitoring
 weight: 50
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

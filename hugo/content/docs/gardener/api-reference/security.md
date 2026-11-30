@@ -7,8 +7,6 @@ path_base_for_github_subdir:
   from: content/docs/gardener/api-reference/security.md
   to: security.md
 title: Security
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

@@ -8,8 +8,6 @@ path_base_for_github_subdir:
   to: overlapping-network-ranges.md
 persona: Operators
 title: Overlapping Network Ranges
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

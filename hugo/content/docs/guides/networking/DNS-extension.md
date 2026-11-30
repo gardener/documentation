@@ -17,8 +17,6 @@ publishdate: '2022-07-19'
 scope: operator
 title: Managing DNS with Gardener
 weight: 50
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

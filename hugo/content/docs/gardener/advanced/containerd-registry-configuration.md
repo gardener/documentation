@@ -10,8 +10,6 @@ path_base_for_github_subdir:
   to: containerd-registry-configuration.md
 persona: Users
 title: containerd Registry Configuration
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

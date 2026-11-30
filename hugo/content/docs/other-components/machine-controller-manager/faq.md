@@ -10,8 +10,6 @@ path_base_for_github_subdir:
 persona: Operators
 title: FAQ
 weight: 5
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

@@ -9,8 +9,6 @@ path_base_for_github_subdir:
   to: observability.md
 persona: Users
 title: Observability
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

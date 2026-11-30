@@ -11,8 +11,6 @@ path_base_for_github_subdir:
   to: shoot_scheduling_profiles.md
 persona: Users
 title: Shoot Scheduling Profiles
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

@@ -7,8 +7,6 @@ path_base_for_github_subdir:
   from: content/docs/other-components/etcd-druid/deployment/configure-etcd-druid.md
   to: configure-etcd-druid.md
 title: Configure Etcd Druid
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

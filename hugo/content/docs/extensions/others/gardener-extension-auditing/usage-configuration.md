@@ -9,8 +9,6 @@ path_base_for_github_subdir:
     content/docs/extensions/others/gardener-extension-auditing/usage-configuration.md
   to: configuration.md
 title: Configuration for Shoot Clusters
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

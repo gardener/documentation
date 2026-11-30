@@ -8,8 +8,6 @@ path_base_for_github_subdir:
     content/docs/extensions/os-extensions/gardener-extension-os-suse-chost/systemd-units.md
   to: systemd-units.md
 title: Systemd Units
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

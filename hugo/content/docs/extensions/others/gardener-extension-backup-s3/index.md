@@ -9,8 +9,6 @@ path_base_for_github_subdir:
   to: README.md
 title: S3 Compatible Storage
 weight: 190
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

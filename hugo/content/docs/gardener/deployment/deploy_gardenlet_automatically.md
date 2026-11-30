@@ -7,8 +7,6 @@ path_base_for_github_subdir:
   from: content/docs/gardener/deployment/deploy_gardenlet_automatically.md
   to: deploy_gardenlet_automatically.md
 title: Deploy Gardenlet Automatically
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

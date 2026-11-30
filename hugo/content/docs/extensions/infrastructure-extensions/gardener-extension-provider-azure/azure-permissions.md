@@ -9,8 +9,6 @@ path_base_for_github_subdir:
   to: azure-permissions.md
 persona: Users
 title: Azure Permissions
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

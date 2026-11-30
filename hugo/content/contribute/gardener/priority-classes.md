@@ -8,8 +8,6 @@ path_base_for_github_subdir:
   to: priority-classes.md
 persona: Developers
 title: Priority Classes
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

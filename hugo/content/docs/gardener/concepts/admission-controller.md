@@ -8,8 +8,6 @@ path_base_for_github_subdir:
   from: content/docs/gardener/concepts/admission-controller.md
   to: admission-controller.md
 title: Gardener Admission Controller
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

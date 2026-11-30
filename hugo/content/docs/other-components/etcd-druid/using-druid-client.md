@@ -8,8 +8,6 @@ path_base_for_github_subdir:
   to: using-druid-client.md
 persona: Users
 title: Using Druid Client
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

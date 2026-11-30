@@ -8,8 +8,6 @@ path_base_for_github_subdir:
   to: secrets_management.md
 persona: Developers
 title: Secrets Management
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

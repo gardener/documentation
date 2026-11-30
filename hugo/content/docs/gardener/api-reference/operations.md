@@ -7,8 +7,6 @@ path_base_for_github_subdir:
   from: content/docs/gardener/api-reference/operations.md
   to: operations.md
 title: Operations
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

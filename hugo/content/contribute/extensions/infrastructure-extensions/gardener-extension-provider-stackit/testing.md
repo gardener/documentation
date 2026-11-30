@@ -9,8 +9,6 @@ path_base_for_github_subdir:
   to: testing.md
 persona: Developers
 title: Testing
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

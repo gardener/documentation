@@ -9,8 +9,6 @@ path_base_for_github_subdir:
 persona: Developers
 title: Concepts
 weight: 2
-prev: false
-next: false
 editLink: false
 ---
 <!-- BANNER:MANAGED -->

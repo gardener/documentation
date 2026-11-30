@@ -8,8 +8,6 @@ path_base_for_github_subdir:
   to: kubernetes-clients.md
 title: Kubernetes Clients
 weight: 60
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

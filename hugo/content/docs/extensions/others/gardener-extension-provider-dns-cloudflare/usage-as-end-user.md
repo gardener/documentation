@@ -8,8 +8,6 @@ path_base_for_github_subdir:
     content/docs/extensions/others/gardener-extension-provider-dns-cloudflare/usage-as-end-user.md
   to: usage-as-end-user.md
 title: Usage As End User
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

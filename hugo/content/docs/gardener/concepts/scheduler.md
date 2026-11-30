@@ -10,8 +10,6 @@ path_base_for_github_subdir:
   from: content/docs/gardener/concepts/scheduler.md
   to: scheduler.md
 title: Gardener Scheduler
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

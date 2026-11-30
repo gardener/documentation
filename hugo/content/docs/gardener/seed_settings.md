@@ -8,8 +8,6 @@ path_base_for_github_subdir:
   to: seed_settings.md
 persona: Operators
 title: Seed Settings
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

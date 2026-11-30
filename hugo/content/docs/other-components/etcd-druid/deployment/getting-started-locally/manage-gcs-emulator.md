@@ -8,8 +8,6 @@ path_base_for_github_subdir:
     content/docs/other-components/etcd-druid/deployment/getting-started-locally/manage-gcs-emulator.md
   to: manage-gcs-emulator.md
 title: Manage Gcs Emulator
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

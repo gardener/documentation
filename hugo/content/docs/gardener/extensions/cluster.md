@@ -7,8 +7,6 @@ path_base_for_github_subdir:
   from: content/docs/gardener/extensions/cluster.md
   to: cluster.md
 title: Cluster
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

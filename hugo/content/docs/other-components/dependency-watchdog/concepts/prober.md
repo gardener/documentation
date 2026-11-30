@@ -7,8 +7,6 @@ path_base_for_github_subdir:
   from: content/docs/other-components/dependency-watchdog/concepts/prober.md
   to: prober.md
 title: Prober
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

@@ -8,8 +8,6 @@ path_base_for_github_subdir:
   to: trusted-tls-for-garden-runtime.md
 persona: Operators
 title: Trusted Tls For Garden Runtime
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

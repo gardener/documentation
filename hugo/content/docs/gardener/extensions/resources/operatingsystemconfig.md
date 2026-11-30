@@ -7,8 +7,6 @@ path_base_for_github_subdir:
   from: content/docs/gardener/extensions/resources/operatingsystemconfig.md
   to: operatingsystemconfig.md
 title: OperatingSystemConfig
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

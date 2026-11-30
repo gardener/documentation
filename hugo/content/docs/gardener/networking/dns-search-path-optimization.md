@@ -10,8 +10,6 @@ path_base_for_github_subdir:
   to: dns-search-path-optimization.md
 persona: Users
 title: DNS Search Path Optimization
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

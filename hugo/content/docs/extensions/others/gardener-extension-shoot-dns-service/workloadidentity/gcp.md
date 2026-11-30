@@ -9,8 +9,6 @@ path_base_for_github_subdir:
   to: gcp.md
 persona: Users
 title: Gcp
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

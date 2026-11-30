@@ -7,8 +7,6 @@ path_base_for_github_subdir:
   from: content/docs/gardener/extensions/resources/worker.md
   to: worker.md
 title: Worker
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

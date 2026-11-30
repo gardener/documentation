@@ -8,8 +8,6 @@ path_base_for_github_subdir:
   from: content/docs/gardener/concepts/gardenadm.md
   to: gardenadm.md
 title: gardenadm
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

@@ -8,8 +8,6 @@ path_base_for_github_subdir:
   to: prepare-dev-environment.md
 persona: Developers
 title: Prepare Dev Environment
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

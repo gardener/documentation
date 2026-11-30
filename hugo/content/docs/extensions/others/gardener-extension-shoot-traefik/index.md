@@ -11,8 +11,6 @@ path_base_for_github_subdir:
   to: README.md
 title: Traefik
 weight: 200
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

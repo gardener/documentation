@@ -11,8 +11,6 @@ path_base_for_github_subdir:
   to: shoot_workers_settings.md
 persona: Users
 title: Shoot Worker Nodes Settings
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

@@ -8,8 +8,6 @@ path_base_for_github_subdir:
   to: terminal-shortcuts.md
 persona: Users
 title: Terminal Shortcuts
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

@@ -8,8 +8,6 @@ path_base_for_github_subdir:
     content/docs/other-components/machine-controller-manager/proposals/machine-preservation.md
   to: machine-preservation.md
 title: Machine Preservation
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

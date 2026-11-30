@@ -9,8 +9,6 @@ path_base_for_github_subdir:
   to: releases.md
 persona: Developers
 title: Releases
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

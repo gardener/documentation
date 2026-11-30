@@ -7,8 +7,6 @@ path_base_for_github_subdir:
   from: content/docs/gardener/extensions/healthcheck-library.md
   to: healthcheck-library.md
 title: Healthcheck Library
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

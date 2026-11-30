@@ -9,8 +9,6 @@ path_base_for_github_subdir:
   to: ca-bundle-for-private-mirror.md
 persona: Users
 title: How to provide a certificate authority bundle for a private mirror?
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

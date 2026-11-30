@@ -10,8 +10,6 @@ path_base_for_github_subdir:
   to: custom-containerd-config.md
 persona: Users
 title: Custom containerd Configuration
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

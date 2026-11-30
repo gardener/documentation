@@ -11,8 +11,6 @@ path_base_for_github_subdir:
   to: shoot_autoscaling.md
 persona: Users
 title: Shoot Autoscaling
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

@@ -8,8 +8,6 @@ path_base_for_github_subdir:
     content/docs/other-components/etcd-druid/concepts/etcd-cluster-resource-protection.md
   to: etcd-cluster-resource-protection.md
 title: Etcd Cluster Resource Protection
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

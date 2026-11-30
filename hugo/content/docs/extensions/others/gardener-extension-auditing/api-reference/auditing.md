@@ -8,8 +8,6 @@ path_base_for_github_subdir:
     content/docs/extensions/others/gardener-extension-auditing/api-reference/auditing.md
   to: auditing.md
 title: Auditing
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

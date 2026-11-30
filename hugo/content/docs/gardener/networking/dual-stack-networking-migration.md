@@ -11,8 +11,6 @@ path_base_for_github_subdir:
   to: dual-stack-networking-migration.md
 persona: Users
 title: Dual-stack network migration
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

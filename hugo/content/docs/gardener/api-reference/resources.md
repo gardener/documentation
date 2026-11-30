@@ -7,8 +7,6 @@ path_base_for_github_subdir:
   from: content/docs/gardener/api-reference/resources.md
   to: resources.md
 title: Resources
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

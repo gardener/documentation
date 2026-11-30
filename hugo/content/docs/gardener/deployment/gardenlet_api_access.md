@@ -7,8 +7,6 @@ path_base_for_github_subdir:
   from: content/docs/gardener/deployment/gardenlet_api_access.md
   to: gardenlet_api_access.md
 title: Scoped API Access for gardenlets and Extensions
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

@@ -8,8 +8,6 @@ path_base_for_github_subdir:
     content/docs/extensions/infrastructure-extensions/gardener-extension-provider-gcp/proposals/flexible-network-configuration-spec.md
   to: flexible-network-configuration-spec.md
 title: Flexible Network Configuration Spec
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

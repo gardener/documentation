@@ -11,8 +11,6 @@ path_base_for_github_subdir:
   to: secretbinding-to-credentialsbinding-migration.md
 persona: Users
 title: SecretBinding to CredentialsBinding Migration
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

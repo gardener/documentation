@@ -8,8 +8,6 @@ path_base_for_github_subdir:
   to: control_plane_migration.md
 persona: Operators
 title: Control Plane Migration
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

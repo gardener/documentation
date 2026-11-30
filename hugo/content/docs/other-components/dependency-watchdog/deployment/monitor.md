@@ -7,8 +7,6 @@ path_base_for_github_subdir:
   from: content/docs/other-components/dependency-watchdog/deployment/monitor.md
   to: monitor.md
 title: Monitor
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

@@ -9,8 +9,6 @@ path_base_for_github_subdir:
   to: bootstrapping-with-existing-cluster.md
 persona: Users
 title: Bootstrapping With Existing Cluster
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

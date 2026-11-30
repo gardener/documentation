@@ -10,8 +10,6 @@ path_base_for_github_subdir:
   to: extension-profiles.md
 persona: Users
 title: ExtensionProfiles
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

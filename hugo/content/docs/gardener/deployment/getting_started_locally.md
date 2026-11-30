@@ -7,8 +7,6 @@ path_base_for_github_subdir:
   from: content/docs/gardener/deployment/getting_started_locally.md
   to: getting_started_locally.md
 title: Getting Started Locally
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

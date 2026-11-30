@@ -7,8 +7,6 @@ path_base_for_github_subdir:
   from: content/docs/gardener/extensions/reconcile-trigger.md
   to: reconcile-trigger.md
 title: Reconcile Trigger
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

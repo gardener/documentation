@@ -10,8 +10,6 @@ path_base_for_github_subdir:
   from: content/docs/gardener/concepts/backup-restore.md
   to: backup-restore.md
 title: Backup and Restore
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

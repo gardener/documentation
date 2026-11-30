@@ -7,8 +7,6 @@ path_base_for_github_subdir:
   from: content/docs/gardener/deployment/image_vector.md
   to: image_vector.md
 title: Image Vector
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

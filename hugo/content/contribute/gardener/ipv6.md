@@ -7,8 +7,6 @@ path_base_for_github_subdir:
   from: content/contribute/gardener/ipv6.md
   to: ipv6.md
 title: IPv6
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

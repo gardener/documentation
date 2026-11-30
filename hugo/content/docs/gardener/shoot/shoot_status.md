@@ -11,8 +11,6 @@ path_base_for_github_subdir:
   to: shoot_status.md
 persona: Users
 title: Shoot Status
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

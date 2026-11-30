@@ -7,8 +7,6 @@ path_base_for_github_subdir:
   from: content/docs/gardener/api-reference/provider-local.md
   to: provider-local.md
 title: Provider Local
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

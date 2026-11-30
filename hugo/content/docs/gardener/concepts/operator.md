@@ -10,8 +10,6 @@ path_base_for_github_subdir:
   from: content/docs/gardener/concepts/operator.md
   to: operator.md
 title: Gardener Operator
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

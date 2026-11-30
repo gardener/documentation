@@ -9,8 +9,6 @@ path_base_for_github_subdir:
     content/contribute/extensions/infrastructure-extensions/gardener-extension-provider-ironcore/_index.md
   to: README.md
 title: IronCore
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

@@ -8,8 +8,6 @@ path_base_for_github_subdir:
     content/docs/other-components/etcd-druid/proposals/03-scaling-up-an-etcd-cluster.md
   to: 03-scaling-up-an-etcd-cluster.md
 title: 03 Scaling Up An Etcd Cluster
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--
@@ -71,7 +69,7 @@ After peer URL TLS enablement for single node etcd cluster, now etcd-druid adds 
 ## Providing the correct etcd config
 As backup-restore detects that it's a scale-up scenario, backup-restore sets `initial-cluster-state` to `existing` as this member will join an existing cluster and it calculates the rest of the config from the updated config-map provided by etcd-druid.
 
-![Sequence diagram](/docs/other-components/etcd-druid/proposals/assets/03-scale-up-sequencediagram.png)
+![Sequence diagram](/docs/other-components/etcd-druid/proposals/assets/03-scale-up-sequence-diagram.png)
 
 ## Future improvements:
 The need of restarting etcd pods twice will change in the future. please refer: https://github.com/gardener/etcd-backup-restore/issues/538

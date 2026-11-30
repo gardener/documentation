@@ -8,8 +8,6 @@ path_base_for_github_subdir:
   to: istio.md
 persona: Operators
 title: Istio
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

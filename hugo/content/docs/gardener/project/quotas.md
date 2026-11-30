@@ -11,8 +11,6 @@ path_base_for_github_subdir:
   to: quotas.md
 persona: Users
 title: Quotas
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

@@ -8,8 +8,6 @@ path_base_for_github_subdir:
     content/docs/extensions/others/gardener-extension-auditing/api-reference/README.md
   to: README.md
 title: Api Reference
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

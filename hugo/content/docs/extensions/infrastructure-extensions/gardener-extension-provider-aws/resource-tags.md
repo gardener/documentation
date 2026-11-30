@@ -9,8 +9,6 @@ path_base_for_github_subdir:
   to: resource-tags.md
 persona: Users
 title: Resource Tags
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

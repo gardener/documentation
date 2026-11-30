@@ -11,8 +11,6 @@ path_base_for_github_subdir:
 persona: Developers
 title: Architecture
 weight: 1
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

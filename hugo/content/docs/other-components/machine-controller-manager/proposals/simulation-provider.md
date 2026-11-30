@@ -8,8 +8,6 @@ path_base_for_github_subdir:
     content/docs/other-components/machine-controller-manager/proposals/simulation-provider.md
   to: simulation-provider.md
 title: Simulation Provider
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

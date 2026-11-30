@@ -9,8 +9,6 @@ path_base_for_github_subdir:
   to: shoot-rsyslog-relp.md
 persona: Developers
 title: Shoot Rsyslog Relp
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

@@ -10,8 +10,6 @@ path_base_for_github_subdir:
   to: custom-dns-config.md
 persona: Users
 title: Custom DNS Configuration
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

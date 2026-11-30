@@ -8,8 +8,6 @@ path_base_for_github_subdir:
     content/docs/other-components/machine-controller-manager/proposals/external_providers_grpc.md
   to: external_providers_grpc.md
 title: GRPC Based Implementation of Cloud Providers
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

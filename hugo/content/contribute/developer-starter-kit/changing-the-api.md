@@ -8,8 +8,6 @@ path_base_for_github_subdir:
   to: changing-the-api.md
 title: Changing the API
 weight: 80
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

@@ -9,8 +9,6 @@ path_base_for_github_subdir:
   to: azure.md
 persona: Users
 title: Azure
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

@@ -8,8 +8,6 @@ path_base_for_github_subdir:
   from: content/docs/other-components/machine-controller-manager/_index.md
   to: README.md
 title: Machine Controller Manager
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

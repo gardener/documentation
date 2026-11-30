@@ -8,8 +8,6 @@ path_base_for_github_subdir:
   from: content/docs/other-components/gardener-discovery-server/_index.md
   to: README.md
 title: Gardener Discovery Server
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

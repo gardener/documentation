@@ -10,8 +10,6 @@ path_base_for_github_subdir:
   to: tolerations.md
 persona: Users
 title: Taints and Tolerations for Seeds and Shoots
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

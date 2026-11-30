@@ -10,8 +10,6 @@ path_base_for_github_subdir:
   to: supported_k8s_versions.md
 persona: Users
 title: Supported Kubernetes Versions
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

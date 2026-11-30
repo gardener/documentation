@@ -1,7 +1,5 @@
 ---
 title: Concepts
-prev: false
-next: false
 editLink: false
 ---
 <!-- BANNER:MANAGED -->

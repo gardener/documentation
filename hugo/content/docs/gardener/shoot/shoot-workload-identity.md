@@ -13,8 +13,6 @@ path_base_for_github_subdir:
   to: shoot-workload-identity.md
 persona: Users
 title: Shoot Workload Identity
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

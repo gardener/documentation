@@ -9,8 +9,6 @@ path_base_for_github_subdir:
   to: README.md
 title: PowerDNS
 weight: 160
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

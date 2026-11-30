@@ -11,8 +11,6 @@ path_base_for_github_subdir:
   to: README.md
 title: CoreOS/FlatCar
 weight: 10
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

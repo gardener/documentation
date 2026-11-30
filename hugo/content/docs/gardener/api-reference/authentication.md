@@ -7,8 +7,6 @@ path_base_for_github_subdir:
   from: content/docs/gardener/api-reference/authentication.md
   to: authentication.md
 title: Authentication
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

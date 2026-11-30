@@ -8,8 +8,6 @@ path_base_for_github_subdir:
   to: validating-etcd-clusters.md
 persona: Users
 title: Validating Etcd Clusters
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

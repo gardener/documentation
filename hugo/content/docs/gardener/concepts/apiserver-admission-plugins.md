@@ -10,8 +10,6 @@ path_base_for_github_subdir:
   from: content/docs/gardener/concepts/apiserver-admission-plugins.md
   to: apiserver-admission-plugins.md
 title: APIServer Admission Plugins
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

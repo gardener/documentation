@@ -8,8 +8,6 @@ path_base_for_github_subdir:
   to: prerequisite.md
 persona: Operators
 title: Prerequisite
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--

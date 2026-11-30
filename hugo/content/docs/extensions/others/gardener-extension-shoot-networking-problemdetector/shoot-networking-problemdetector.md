@@ -10,8 +10,6 @@ path_base_for_github_subdir:
   to: shoot-networking-problemdetector.md
 persona: Users
 title: Shoot Networking Problemdetector
-prev: false
-next: false
 ---
 <!-- BANNER:MANAGED -->
 <!--
