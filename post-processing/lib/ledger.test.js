@@ -29,7 +29,7 @@ test('record appends a line resolving repo and upstream url', () => {
 });
 
 test('record handles a file with no frontmatter (unreadable path)', () => {
-  record('migrateHugoAlertsToGitHub', 'hugo/content/docs/local/page.md', 'alert migrated', {});
+  record('someFn', 'hugo/content/docs/local/page.md', 'change recorded', {});
   const e = getEntries().at(-1);
   assert.equal(e.repo, null);
   assert.equal(e.upstream, null);

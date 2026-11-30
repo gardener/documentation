@@ -111,11 +111,7 @@ local-preview:
 
 .PHONY: post-processing-part-1
 post-processing-part-1:
-	node post-processing/part-1.js --rename-images --add-h1-title --fix-network-doc
-
-.PHONY: post-processing-part-2
-post-processing-part-2:
-	node post-processing/part-2.js --migrate-alerts --clean-layouts
+	node post-processing/part-1.js --add-h1-title --fix-network-doc
 
 .PHONY: post-processing-part-index
 post-processing-part-index:
@@ -136,7 +132,6 @@ post-process: ## Run post-processing scripts and emit post-processing-report.jso
 	export POST_PROCESSING_LEDGER=$$LEDGER; \
 	set -e; \
 	$(MAKE) post-processing-part-1; \
-	$(MAKE) post-processing-part-2; \
 	$(MAKE) post-processing-part-index; \
 	$(MAKE) post-processing-part-banner; \
 	$(MAKE) post-processing-part-3; \

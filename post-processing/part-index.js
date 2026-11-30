@@ -13,9 +13,8 @@ function generateTitleFromDirName(dirName) {
 // Creates an index.md stub in directories that hold more than one entry but no
 // own index page. docforge only emits _index.md, so a directory that already
 // has either index.md or _index.md owns its route and is left untouched.
-// The stub carries its final frontmatter inline: prev/next false (this step runs
-// after part-2's addNavigationFrontmatter, so the stub would otherwise miss it)
-// and editLink false (empty body, no source to edit, same as markEmptyAggregator).
+// The stub carries its final frontmatter inline: prev/next false and editLink
+// false (empty body, no source to edit, same as markEmptyAggregator).
 function addMissingIndexFiles(docsDir) {
   let created = 0;
 
