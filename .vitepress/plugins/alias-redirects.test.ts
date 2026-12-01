@@ -4,13 +4,22 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import {
   collectAliasEntries,
+  collectMarkdownFiles,
   matchPrefixRedirect,
   normalizeTargetUrl,
   buildNetlifyRedirects,
+  toRoutePath,
 } from './alias-redirects.ts'
+import { STATIC_REDIRECTS } from './redirects.ts'
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const srcDir = path.join(repoRoot, 'hugo/content')
+
+// Same route derivation the build uses, via the plugin's own exports (no re-implementation).
+async function liveRoutes(): Promise<Set<string>> {
+  const files = await collectMarkdownFiles(srcDir)
+  return new Set(files.map((f) => toRoutePath(path.relative(srcDir, f)).toLowerCase()))
+}
 
 test('normalizeTargetUrl keeps external targets and adds base + trailing slash to internal ones', () => {
   assert.equal(
@@ -52,4 +61,34 @@ test('buildNetlifyRedirects emits forced 301s for aliases and prefix rules', () 
   assert.match(body, /^\/about\/ \/ 301!$/m)
   assert.match(body, /^\/docs\/proposals\/\* https:\/\/github\.com\/gardener\/enhancements\/tree\/main\/geps 301!$/m)
   assert.match(body, /^\/documentation\/\* \/docs\/:splat 301!$/m)
+})
+
+test('every STATIC_REDIRECTS target resolves to a live route (no redirect-to-404)', async () => {
+  const routes = await liveRoutes()
+
+  const isLiveTarget = (target: string): boolean => {
+    // External and the root page are always valid.
+    if (/^https?:\/\//i.test(target) || target === '/') return true
+    // Static report files live in dist/, not as markdown routes; trust them.
+    if (target.toLowerCase().endsWith('.html')) return true
+    // A chained target that is itself a prefix redirect is fine.
+    if (matchPrefixRedirect(target)) return true
+    return routes.has(target.toLowerCase())
+  }
+
+  const broken = Object.entries(STATIC_REDIRECTS).filter(([, target]) => !isLiveTarget(target))
+  assert.deepEqual(
+    broken,
+    [],
+    `STATIC_REDIRECTS targets without a matching page: ${broken.map(([from, to]) => `${from} -> ${to}`).join(', ')}`,
+  )
+})
+
+test('no STATIC_REDIRECTS source is itself a live page (would shadow real content)', async () => {
+  const routes = await liveRoutes()
+
+  const shadowing = Object.keys(STATIC_REDIRECTS).filter(
+    (from) => !from.toLowerCase().endsWith('.html') && routes.has(from.toLowerCase()),
+  )
+  assert.deepEqual(shadowing, [], `STATIC_REDIRECTS sources that shadow real pages: ${shadowing.join(', ')}`)
 })
