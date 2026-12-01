@@ -136,7 +136,7 @@ For more information on the currently used tags, see [Blog Tags Reference](/cont
 
 ### Alerts
 
-If you want to add a note, tip or a warning to your topic, use the templates provides in the [Shortcodes](/contribute/documentation/shortcodes/#alerts) documentation.
+If you want to add a note, tip, or warning to your topic, use GitHub-style alert blockquotes (`> [!NOTE]`, `> [!TIP]`, `> [!WARNING]`).
 
 ### Images
 
@@ -174,5 +174,4 @@ If you want to add an image to your topic, it is recommended to follow the guide
 
 - [Formatting Guide](/contribute/documentation/formatting-guide/)
 - [Contributors Guide](/contribute/)
-- [Shortcodes](/contribute/documentation/shortcodes/)
 - [Images](/contribute/documentation/images/)

@@ -31,6 +31,7 @@ These are guidelines, not rules. Use your best judgment, and feel free to propos
 * [Headings](#headings)
 * [Calls to Action](#calls-to-action)
 * [Code Snippet Formatting](#code-snippet-formatting)
+* [Diagrams](#diagrams)
 * [Related Links](#related-links)
 
 ## Formatting of Inline Elements
@@ -131,7 +132,7 @@ Use descriptive link text that tells the reader where the link goes. Use relativ
 | When linking to **content in the same repository**, use **relative links**: `[Style Guide](../style-guide/_index.md)` | Use absolute links when linking to content in the same repository: `[Style Guide](https://github.com/gardener/documentation/blob/master/website/documentation/contribute/documentation/style-guide/_index.md)` |
 | When linking to **content pulled from a different repository**, use **GitHub links**: `[Gardener API Server](https://github.com/gardener/gardener/blob/master/docs/usage/shoot_access.md)` | Use website links for documentation content: `[Gardener API Server](https://gardener.cloud/docs/gardener/usage/shoot_access/)` |
 
-Another thing to keep in mind is that markdown links do not work in certain [shortcodes](/contribute/documentation/shortcodes/) (e.g., mermaid). To circumvent this problem, you can use HTML links.
+Another thing to keep in mind is that markdown links do not work inside [Mermaid diagrams](#diagrams). To circumvent this problem, you can use HTML links.
 
 ## Headings
 
@@ -198,6 +199,32 @@ kubectl describe pod <pod-name>
 ### Versioning Kubernetes Examples
 
 Make code examples and configuration examples that include version information consistent with the accompanying text. Identify the Kubernetes version in the **Prerequisites** section.
+
+## Diagrams
+
+Use [Mermaid](https://mermaid.js.org/) for diagrams, written with the GitHub [fenced code block](https://github.blog/2022-02-14-include-diagrams-markdown-files-mermaid/) syntax:
+
+~~~
+```mermaid
+graph LR;
+    A[Hard edge] -->|Link text| B(Round edge)
+    B --> C{Decision}
+    C -->|One| D[Result one]
+    C -->|Two| E[Result two]
+```
+~~~
+
+which produces:
+
+```mermaid
+graph LR;
+    A[Hard edge] -->|Link text| B(Round edge)
+    B --> C{Decision}
+    C -->|One| D[Result one]
+    C -->|Two| E[Result two]
+```
+
+Override the default theme with an `%%{init}%%` header at the start of the definition (see the [theming documentation](https://mermaid.js.org/config/theming.html#themes-at-the-local-or-current-level)), for example `%%{init: {'theme': 'neutral'}}%%`.
 
 ## Related Links
 
