@@ -32,7 +32,6 @@ These are guidelines, not rules. Use your best judgment, and feel free to propos
   - [Topic Structure](#topic-structure)
   - [Front Matter](#front-matter)
     - [Blogs](#blogs)
-  - [Alerts](#alerts)
   - [Images](#images)
   - [General Tips](#general-tips)
 - [Language and Grammar](#language-and-grammar)
@@ -133,10 +132,6 @@ tags:
 ```
 
 For more information on the currently used tags, see [Blog Tags Reference](/contribute/documentation/blog-tags/).
-
-### Alerts
-
-If you want to add a note, tip, or warning to your topic, use GitHub-style alert blockquotes (`> [!NOTE]`, `> [!TIP]`, `> [!WARNING]`).
 
 ### Images
 

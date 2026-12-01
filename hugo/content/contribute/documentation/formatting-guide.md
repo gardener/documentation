@@ -32,6 +32,7 @@ These are guidelines, not rules. Use your best judgment, and feel free to propos
 * [Calls to Action](#calls-to-action)
 * [Code Snippet Formatting](#code-snippet-formatting)
 * [Diagrams](#diagrams)
+* [Alerts](#alerts)
 * [Related Links](#related-links)
 
 ## Formatting of Inline Elements
@@ -225,6 +226,44 @@ graph LR;
 ```
 
 Override the default theme with an `%%{init}%%` header at the start of the definition (see the [theming documentation](https://mermaid.js.org/config/theming.html#themes-at-the-local-or-current-level)), for example `%%{init: {'theme': 'neutral'}}%%`.
+
+## Alerts
+
+Use GitHub-style alert blockquotes to call out notes, tips, and warnings. Start a blockquote with `> [!TYPE]`, where `TYPE` is one of `NOTE`, `TIP`, `IMPORTANT`, `WARNING`, or `CAUTION`:
+
+~~~
+> [!NOTE]
+> Highlights information that users should take into account, even when skimming.
+
+> [!TIP]
+> Optional information to help a user be more successful.
+
+> [!IMPORTANT]
+> Key information users need to know to achieve their goal.
+
+> [!WARNING]
+> Urgent info that needs immediate user attention to avoid problems.
+
+> [!CAUTION]
+> Advises about risks or negative outcomes of certain actions.
+~~~
+
+which produces:
+
+> [!NOTE]
+> Highlights information that users should take into account, even when skimming.
+
+> [!TIP]
+> Optional information to help a user be more successful.
+
+> [!IMPORTANT]
+> Key information users need to know to achieve their goal.
+
+> [!WARNING]
+> Urgent info that needs immediate user attention to avoid problems.
+
+> [!CAUTION]
+> Advises about risks or negative outcomes of certain actions.
 
 ## Related Links
 
