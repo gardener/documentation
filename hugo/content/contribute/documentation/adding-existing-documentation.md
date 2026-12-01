@@ -32,7 +32,7 @@ Sample codeblock:
 ```yaml
 - dir: machine-controller-manager
   structure:
-  - file: _index.md
+  - file: index.md
     frontmatter:
       title: Machine Controller Manager
       weight: 1
@@ -45,7 +45,7 @@ This short code snippet adds a whole repository worth of content and contains ex
 
 - `- dir: <dir-name>` - the name of the directory in the navigation path
 - `structure:` - required after using `dir`; shows that the following lines contain a file structure
-- `- file: _index.md` - the content will be a single file; also creates an index file
+- `- file: index.md` - the content will be a single file; also creates an index file
 - `frontmatter:` - allows for manual setting/overwriting of the various properties a file can have
 - `source: <link>` - where the content for the `file` element is located
 - `- fileTree: <link>` - the content will be a whole folder; also gives the location of the content
@@ -80,7 +80,7 @@ You can add a single topic to the website by providing a link to it in the manif
 ```yaml
 - dir: dashboard
   structure:
-  - file: _index.md
+  - file: index.md
     frontmatter:
       title: Dashboard
       description: The web UI for managing your projects and clusters
@@ -94,10 +94,10 @@ You can add a single topic to the website by providing a link to it in the manif
 You can also add multiple topics to the website at once, either through linking a whole folder or a manifest than contains the documentation structure.
 
 > [!NOTE]
-> If the content you want to add does not have an `_index.md` file in it, it won't show up as a single section on the website. You can fix this by adding the following after the `structure:` element:
+> If the content you want to add does not have an `index.md` file in it, it won't show up as a single section on the website. You can fix this by adding the following after the `structure:` element:
 
 ```yaml
-- file: _index.md
+- file: index.md
   frontmatter:
     title: <topic-name>
     description: <topic-description>

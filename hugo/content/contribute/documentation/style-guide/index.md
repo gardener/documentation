@@ -64,7 +64,7 @@ By default, this will also be the title of your topic in the website.
 
 For example, a `new-topic-title.md` filename will generate the topic's title as "New Topic Title". You can customize the title by adding [front matter](#front-matter) to the top of your Markdown file.
 
-If you would like to have a newly added folder appear in the website navigation, you need to add an `_index.md` file to it. As folders are hidden by default, this file will hold its title, description, weight, and other possible properties. For more information, see the [Front Matter](#front-matter) section.
+If you would like to have a newly added folder appear in the website navigation, you need to add an `index.md` file to it. As folders are hidden by default, the index file sets the title, description, weight, and other possible properties of the section. For more information, see the [Front Matter](#front-matter) section.
 
 ### Topic Structure
 
