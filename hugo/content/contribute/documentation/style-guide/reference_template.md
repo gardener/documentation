@@ -1,6 +1,5 @@
 ---
-Description: Describes the contents of a reference topic
-Title: Reference Topic Structure
+description: Learn about the structure of a reference topic
 aliases:
   - /docs/contribute/documentation/style-guide/reference_template/
 title: Reference Template

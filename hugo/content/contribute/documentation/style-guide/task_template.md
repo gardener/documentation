@@ -1,6 +1,5 @@
 ---
-Description: Describes the contents of a task topic
-Title: Task Topic Structure
+description: Learn about the structure of a task topic
 aliases:
   - /docs/contribute/documentation/style-guide/task_template/
 title: Task Template
