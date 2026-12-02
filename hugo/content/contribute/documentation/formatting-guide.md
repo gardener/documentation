@@ -27,7 +27,7 @@ This page gives writing formatting guidelines for the Gardener documentation. Fo
 
 These are guidelines, not rules. Use your best judgment, and feel free to propose changes to this document in a pull request.
 
-* [Formatting of Inline Elements](#formatting-of-inline-elements)
+* [Formatting of Inline Elements](#inline-elements)
 * [Headings](#headings)
 * [Calls to Action](#calls-to-action)
 * [Code Snippet Formatting](#code-snippet-formatting)
@@ -35,7 +35,7 @@ These are guidelines, not rules. Use your best judgment, and feel free to propos
 * [Alerts](#alerts)
 * [Related Links](#related-links)
 
-## Formatting of Inline Elements
+## Inline Elements
 
 | Type of Text | Formatting | Markdown Syntax |
 | :-- | :-- | :-- |
@@ -164,8 +164,7 @@ Use sentence case for call-to-action buttons and links (such as "Learn more", "E
 
 ### Separate Commands from Output
 
-<code>
-
+````markdown
 Verify that the pod is running on your chosen node:
 
 ```
@@ -178,15 +177,14 @@ The output is similar to:
 NAME     READY     STATUS    RESTARTS   AGE    IP           NODE
 nginx    1/1       Running   0          13s    10.200.0.4   worker0
 ```
-</code>
+````
 
 ### Placeholders
 
-Use angle brackets for placeholders. Tell the reader what a placeholder
-represents, for example:
+Use angle brackets for placeholders.
+Tell the reader what a placeholder represents, for example:
 
-<code>
-
+````markdown
 Display information about a pod:
 
 ```
@@ -195,7 +193,7 @@ kubectl describe pod <pod-name>
 
 `<pod-name>` is the name of one of your pods.
 
-</code>
+````
 
 ### Versioning Kubernetes Examples
 
@@ -215,7 +213,7 @@ graph LR;
 ```
 ~~~
 
-which produces:
+This renders as:
 
 ```mermaid
 graph LR;
@@ -233,37 +231,37 @@ Use GitHub-style alert blockquotes to call out notes, tips, and warnings. Start 
 
 ~~~
 > [!NOTE]
-> Highlights information that users should take into account, even when skimming.
+> Helpful context the reader should keep in mind
 
 > [!TIP]
-> Optional information to help a user be more successful.
+> An optional suggestion that makes a task easier
 
 > [!IMPORTANT]
-> Key information users need to know to achieve their goal.
+> Something the reader must not overlook to succeed
 
 > [!WARNING]
-> Urgent info that needs immediate user attention to avoid problems.
+> A risk that can cause failures or data loss if ignored
 
 > [!CAUTION]
-> Advises about risks or negative outcomes of certain actions.
+> A consequence to weigh before going ahead with an action
 ~~~
 
-which produces:
+This renders as:
 
 > [!NOTE]
-> Highlights information that users should take into account, even when skimming.
+> Helpful context the reader should keep in mind
 
 > [!TIP]
-> Optional information to help a user be more successful.
+> An optional suggestion that makes a task easier
 
 > [!IMPORTANT]
-> Key information users need to know to achieve their goal.
+> Something the reader must not overlook to succeed
 
 > [!WARNING]
-> Urgent info that needs immediate user attention to avoid problems.
+> A risk that can cause failures or data loss if ignored
 
 > [!CAUTION]
-> Advises about risks or negative outcomes of certain actions.
+> A consequence to weigh before going ahead with an action
 
 ## Related Links
 
