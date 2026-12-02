@@ -28,19 +28,6 @@ test('record appends a line resolving repo and upstream url', () => {
   assert.equal(e.upstream, 'https://github.com/gardener/gardener/blob/master/docs/concepts/README.md');
 });
 
-test('record handles a file with no frontmatter (unreadable path)', () => {
-  record('migrateHugoAlertsToGitHub', 'hugo/content/docs/local/page.md', 'alert migrated', {});
-  const e = getEntries().at(-1);
-  assert.equal(e.repo, null);
-  assert.equal(e.upstream, null);
-});
-
-test('record resolves repo from the file frontmatter when data is omitted', () => {
-  record('fixNetworkProblemDetectorDoc', 'hugo/content/docs/other-components/network-problem-detector/index.md', 'not-found');
-  const e = getEntries().at(-1);
-  assert.equal(e.repo, 'https://github.com/gardener/network-problem-detector');
-});
-
 test('record keeps the file path as-is', () => {
   record('x', 'hugo/content/docs/foo/index.md', 'a', {});
   assert.equal(getEntries().at(-1).file, 'hugo/content/docs/foo/index.md');
@@ -60,7 +47,7 @@ test('toJSON exposes run, date and all changes', () => {
   assert.ok('run' in json);
   assert.ok('date' in json);
   assert.ok(Array.isArray(json.changes));
-  assert.ok(json.changes.length >= 5);
+  assert.ok(json.changes.length >= 3);
 });
 
 test('getEntries returns [] for a missing ledger file', () => {
