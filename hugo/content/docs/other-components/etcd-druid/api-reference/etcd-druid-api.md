@@ -617,6 +617,20 @@ CrossVersionObjectReference contains enough information to let you identify the 
 | `name` *string* | Name of the referent |  | Required: \{\} <br /> |
 | `apiVersion` *string* | API version of the referent |  | Optional: \{\} <br /> |
 
+#### EndpointsDiscoveryConfig
+
+EndpointsDiscoveryConfig configures etcd endpoint discovery via an ENDPOINTS file.
+When configured, etcd-backup-restore reads client endpoints from the file instead of static ConfigMap entries.
+
+*Appears in:*
+- [ExternallyManagedMembersConfig](#externallymanagedmembersconfig)
+
+| Field | Description | Default | Validation |
+| --- | --- | --- | --- |
+| `endpointsFilePath` *string* | EndpointsFilePath is the path to the ENDPOINTS file on the host node.<br />Its parent directory is mounted into the backup-restore container. |  | MinLength: 1 <br />Optional: \{\} <br /> |
+| `refreshEnabled` *boolean* | RefreshEnabled enables the periodic refresh of the ENDPOINTS file from the live etcd member list. |  | Optional: \{\} <br /> |
+| `refreshInterval` *[Duration](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.29/#duration-v1-meta)* | RefreshInterval is the interval at which the ENDPOINTS file is refreshed.<br />If omitted, etcd-backup-restore uses its default of 30s.<br />When specified, must be > 0 when RefreshEnabled is true. |  | Pattern: `^([0-9]+(\.[0-9]+)?(ns\|us\|µs\|ms\|s\|m\|h))+$` <br />Type: string <br />Optional: \{\} <br /> |
+
 #### Etcd
 
 Etcd is the Schema for the etcds API
@@ -638,6 +652,7 @@ EtcdConfig defines the configuration for the etcd cluster to be deployed.
 
 | Field | Description | Default | Validation |
 | --- | --- | --- | --- |
+| `externallyManagedMembers` *[ExternallyManagedMembersConfig](#externallymanagedmembersconfig)* | ExternallyManagedMembers configures externally managed etcd members. |  | Optional: \{\} <br /> |
 | `quota` *[Quantity](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.29/#quantity-resource-api)* | Quota defines the etcd DB quota. |  | Optional: \{\} <br /> |
 | `snapshotCount` *integer* | SnapshotCount defines the number of applied Raft entries to hold in-memory before compaction.<br />More info: https://etcd.io/docs/v3.5/op-guide/maintenance/#raft-log-retention |  | Optional: \{\} <br /> |
 | `enableGRPCGateway` *boolean* | EnableGRPCGateway enables the gRPC-Gateway proxy for etcd. |  | Optional: \{\} <br /> |
@@ -650,7 +665,7 @@ EtcdConfig defines the configuration for the etcd cluster to be deployed.
 | `metrics` *[MetricsLevel](#metricslevel)* | Metrics defines the level of detail for exported metrics of etcd, specify 'extensive' to include histogram metrics. |  | Enum: [basic extensive] <br />Optional: \{\} <br /> |
 | `resources` *[ResourceRequirements](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.29/#resourcerequirements-v1-core)* | Resources defines the compute Resources required by etcd container.<br />More info: https://kubernetes.io/docs/concepts/configuration/manage-compute-resources-container/ |  | Optional: \{\} <br /> |
 | `clientUrlTls` *[TLSConfig](#tlsconfig)* | ClientUrlTLS contains the ca, server TLS and client TLS secrets for client communication to ETCD cluster |  | Optional: \{\} <br /> |
-| `additionalAdvertisedURLs` *[AdditionalAdvertiseURLsSpec](#additionaladvertiseurlsspec)* | AdditionalAdvertisedURLs contains extra per-member URLs for client and peer<br />advertisement. ClientURLs and PeerURLs are configured independently via AdditionalURLsSpec.<br />Has no effect on externally managed members<br />(spec.externallyManagedMemberAddresses). |  | Optional: \{\} <br /> |
+| `additionalAdvertisedURLs` *[AdditionalAdvertiseURLsSpec](#additionaladvertiseurlsspec)* | AdditionalAdvertisedURLs contains extra per-member URLs for client and peer<br />advertisement. ClientURLs and PeerURLs are configured independently via AdditionalURLsSpec.<br />Has no effect on externally managed members<br />(spec.etcd.externallyManagedMembers.addresses). |  | Optional: \{\} <br /> |
 | `peerUrlTls` *[PeerTLSConfig](#peertlsconfig)* | PeerUrlTLS contains the ca and server TLS secrets for peer communication within ETCD cluster.<br />Currently, PeerUrlTLS does not require client TLS secrets for gardener implementation of ETCD cluster.<br />In addition to the base TLSConfig fields it also exposes the peer-only<br />SkipClientSANVerification knob (see PeerTLSConfig). |  | Optional: \{\} <br /> |
 | `etcdDefragTimeout` *[Duration](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.29/#duration-v1-meta)* | EtcdDefragTimeout defines the timeout duration for etcd defrag call |  | Pattern: `^([0-9]+(\.[0-9]+)?(ns\|us\|µs\|ms\|s\|m\|h))+$` <br />Type: string <br />Optional: \{\} <br /> |
 | `heartbeatDuration` *[Duration](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.29/#duration-v1-meta)* | HeartbeatDuration defines the duration for members to send heartbeats. The default value is 10s. |  | Pattern: `^([0-9]+(\.[0-9]+)?(ns\|us\|µs\|ms\|s\|m\|h))+$` <br />Type: string <br />Optional: \{\} <br /> |
@@ -826,7 +841,7 @@ EtcdSpec defines the desired state of Etcd
 | `storageCapacity` *[Quantity](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.29/#quantity-resource-api)* | StorageCapacity defines the size of persistent volume. |  | Optional: \{\} <br /> |
 | `volumeClaimTemplate` *string* | VolumeClaimTemplate defines the volume claim template to be created |  | Optional: \{\} <br /> |
 | `runAsRoot` *boolean* | RunAsRoot defines whether the securityContext of the pod specification should indicate that the containers shall<br />run as root. By default, they run as non-root with user 'nobody'. |  | Optional: \{\} <br /> |
-| `externallyManagedMemberAddresses` *string array* | ExternallyManagedMemberAddresses defines the list of addresses of externally managed etcd members. Specifying this<br />will disable components that are involved in management of etcd members like Pods, Services and PDBs.<br />Allowed values include: IPv4/IPv6 addresses and hostnames. Protocol or port shall not be specified. |  | Optional: \{\} <br /> |
+| `externallyManagedMemberAddresses` *string array* | ExternallyManagedMemberAddresses defines the list of addresses of externally managed etcd members. Specifying this<br />will disable components that are involved in management of etcd members like Pods, Services and PDBs.<br />Allowed values include: IPv4/IPv6 addresses and hostnames. Protocol or port shall not be specified.<br />Deprecated: use spec.etcd.externallyManagedMembers.addresses instead. |  | Optional: \{\} <br /> |
 | `volumes` *[Volume](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.29/#volume-v1-core) array* | Volumes specifies additional volumes for the pod.<br />These are appended after controller-managed volumes; duplicate names are not allowed.<br />Example (used together with spec.backup.volumeMounts and spec.backup.env):<br />  - name: host-volume<br />    hostPath:<br />      path: /var/host |  | MaxItems: 5 <br />Optional: \{\} <br /> |
 
 #### EtcdStatus
@@ -852,6 +867,18 @@ EtcdStatus defines the observed state of Etcd.
 | `peerUrlTLSEnabled` *boolean* | PeerUrlTLSEnabled captures the state of peer url TLS being enabled for the etcd member(s) |  | Optional: \{\} <br /> |
 | `selector` *string* | Selector is a label query over pods that should match the replica count.<br />It must match the pod template's labels. |  | Optional: \{\} <br /> |
 | `bootstrapWithExistingCluster` *[BootstrapWithExistingClusterStatus](#bootstrapwithexistingclusterstatus)* | BootstrapWithExistingCluster is the snapshot of the source cluster the<br />target joined. It is set once when the BootstrappedWithExistingCluster<br />condition first transitions to True, and is not updated thereafter. |  | Optional: \{\} <br /> |
+
+#### ExternallyManagedMembersConfig
+
+ExternallyManagedMembersConfig configures externally managed etcd members and their endpoint discovery.
+
+*Appears in:*
+- [EtcdConfig](#etcdconfig)
+
+| Field | Description | Default | Validation |
+| --- | --- | --- | --- |
+| `addresses` *string array* | Addresses defines the addresses of externally managed etcd members.<br />Specifying addresses disables management of member Pods, Services and PDBs.<br />Allowed values include IPv4/IPv6 addresses and hostnames, without a protocol or port. |  | Optional: \{\} <br /> |
+| `endpointsDiscovery` *[EndpointsDiscoveryConfig](#endpointsdiscoveryconfig)* | EndpointsDiscovery configures endpoint discovery for etcd-backup-restore via an ENDPOINTS file. |  | Optional: \{\} <br /> |
 
 #### GarbageCollectionPolicy
 
