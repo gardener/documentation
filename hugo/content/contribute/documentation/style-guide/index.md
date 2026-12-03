@@ -1,5 +1,4 @@
 ---
-Title: Style Guide
 aliases:
   - /docs/contribute/documentation/style-guide/
 title: Style Guide
@@ -21,6 +20,7 @@ next: false
    └────────────────────────────────────────────────┘
 -->
 
+# Style Guide
 
 This page gives writing style guidelines for the Gardener documentation. For formatting guidelines, see the [Formatting Guide](/contribute/documentation/formatting-guide/).
 

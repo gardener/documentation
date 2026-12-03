@@ -1,6 +1,5 @@
 ---
-Description: Describes the contents of a concept topic
-Title: Concept Topic Structure
+description: Learn about the structure of a concept topic
 aliases:
   - /docs/contribute/documentation/style-guide/concept_template/
 title: Concept Template
