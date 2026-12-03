@@ -32,7 +32,6 @@ These are guidelines, not rules. Use your best judgment, and feel free to propos
   - [Topic Structure](#topic-structure)
   - [Front Matter](#front-matter)
     - [Blogs](#blogs)
-  - [Alerts](#alerts)
   - [Images](#images)
   - [General Tips](#general-tips)
 - [Language and Grammar](#language-and-grammar)
@@ -65,7 +64,7 @@ By default, this will also be the title of your topic in the website.
 
 For example, a `new-topic-title.md` filename will generate the topic's title as "New Topic Title". You can customize the title by adding [front matter](#front-matter) to the top of your Markdown file.
 
-If you would like to have a newly added folder appear in the website navigation, you need to add an `_index.md` file to it. As folders are hidden by default, this file will hold its title, description, weight, and other possible properties. For more information, see the [Front Matter](#front-matter) section.
+If you would like to have a newly added folder appear in the website navigation, you need to add an `index.md` file to it. As folders are hidden by default, the index file sets the title, description, weight, and other possible properties of the section. For more information, see the [Front Matter](#front-matter) section.
 
 ### Topic Structure
 
@@ -83,7 +82,9 @@ You can use the provided content description files as a template for your own to
 
 ### Front Matter
 
-[Front matter](https://gohugo.io/content-management/front-matter) is metadata applied at the head of each content Markdown file. It is used to instruct the static site generator build process. The format is YAML and it must be enclosed in leading and trailing comment dashes (`---`).
+Front matter is metadata placed at the top of a Markdown file.
+It is written as YAML and enclosed in leading and trailing triple-dashes (`---`).
+VitePress reads it to configure the page.
 
 Sample codeblock:
 
@@ -98,23 +99,14 @@ aliases: ["/docs/old-getting-started-url"]
 <topic-content>
 ```
 
-There are a number of [predefined](https://gohugo.io/content-management/front-matter#predefined) front matter properties, but not all of them are considered by the layouts developed for the website. The most essential ones to consider are:
+The most essential properties to consider are:
 
-- `title` the content title that will be used as page title and in navigation structures. If not set, the title of the topic will be file name in uppercase (e.g., `new-topic-title.md` will be rendered as "New Topic Title").
-- `description` describes the content. For some content types such as documentation guides, it may be rendered in the UI.
-- `weight` a positive integer number that controls the ordering of the content in navigation structures. The lower it is, the higher the topic will be on the page. Topics with no set weight are sorted in alphabetical order, with any weighted topics appearing above them.
-- `url` if specified, it will override the default url constructed from the file path to the content. Make sure the url you specify is consistent and meaningful. Prefer short paths. Do not provide redundant URLs!
-- `persona` specifies the type of user the topic is aimed towards. Use only a single persona per topic.
-  
-  ```yaml
-  persona: Users / Operators / Developers
-  ```
+- `title` overrides the title shown in the browser tab and the page's label in the sidebar. By default both are derived from the page's first H1 heading, so you only need `title` when you want them to differ from that heading. It does not render a heading on the page — write a `# Heading` in the body for that.
+- `description` describes the content. It is used as the page's meta description and may be rendered in the UI.
+- `weight` a positive integer that controls the ordering of the content in navigation structures. The lower it is, the higher the topic appears. Topics with no weight are sorted alphabetically, below any weighted topics. (`weight` is specific to this project's sidebar generation, not a built-in VitePress field.)
+- `aliases` an array of old paths for the topic. These are turned into redirects, so existing bookmarks keep working after you rename or move a topic. (`aliases` is specific to this project, not a built-in VitePress field.)
 
-- `aliases` is an array of strings that contain the old paths to the topic. Useful in case you need to rename or change the location of a topic, but want to keep any existing bookmarks.
-
-While this section will be automatically generated if your topic has a title heading, adding more detailed information helps other users, developers, and technical writers better sort, classify and understand the topic.
-
-By using a metadata section you can also skip adding a title heading or overwrite it in the navigation section.
+For the full list of fields supported by VitePress, refer to [VitePress front matter reference](https://vitepress.dev/reference/frontmatter-config).
 
 #### Blogs
 
@@ -133,10 +125,6 @@ tags:
 ```
 
 For more information on the currently used tags, see [Blog Tags Reference](/contribute/documentation/blog-tags/).
-
-### Alerts
-
-If you want to add a note, tip or a warning to your topic, use the templates provides in the [Shortcodes](/contribute/documentation/shortcodes/#alerts) documentation.
 
 ### Images
 
@@ -174,5 +162,4 @@ If you want to add an image to your topic, it is recommended to follow the guide
 
 - [Formatting Guide](/contribute/documentation/formatting-guide/)
 - [Contributors Guide](/contribute/)
-- [Shortcodes](/contribute/documentation/shortcodes/)
 - [Images](/contribute/documentation/images/)

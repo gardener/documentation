@@ -27,13 +27,15 @@ This page gives writing formatting guidelines for the Gardener documentation. Fo
 
 These are guidelines, not rules. Use your best judgment, and feel free to propose changes to this document in a pull request.
 
-* [Formatting of Inline Elements](#formatting-of-inline-elements)
+* [Formatting of Inline Elements](#inline-elements)
 * [Headings](#headings)
 * [Calls to Action](#calls-to-action)
 * [Code Snippet Formatting](#code-snippet-formatting)
+* [Diagrams](#diagrams)
+* [Alerts](#alerts)
 * [Related Links](#related-links)
 
-## Formatting of Inline Elements
+## Inline Elements
 
 | Type of Text | Formatting | Markdown Syntax |
 | :-- | :-- | :-- |
@@ -128,10 +130,10 @@ Use descriptive link text that tells the reader where the link goes. Use relativ
 | Do | Don't |
 | :-- | :-- |
 | Use a descriptor of the link's destination: "For more information, visit [Gardener's website](#links-and-references)." | Use a generic placeholder: "For more information, go [here](#links-and-references)." |
-| When linking to **content in the same repository**, use **relative links**: `[Style Guide](../style-guide/_index.md)` | Use absolute links when linking to content in the same repository: `[Style Guide](https://github.com/gardener/documentation/blob/master/website/documentation/contribute/documentation/style-guide/_index.md)` |
+| When linking to **content in the same repository**, use **relative links**: `[Style Guide](../style-guide/index.md)` | Use absolute links when linking to content in the same repository: `[Style Guide](https://github.com/gardener/documentation/blob/master/hugo/content/contribute/documentation/style-guide/index.md)` |
 | When linking to **content pulled from a different repository**, use **GitHub links**: `[Gardener API Server](https://github.com/gardener/gardener/blob/master/docs/usage/shoot_access.md)` | Use website links for documentation content: `[Gardener API Server](https://gardener.cloud/docs/gardener/usage/shoot_access/)` |
 
-Another thing to keep in mind is that markdown links do not work in certain [shortcodes](/contribute/documentation/shortcodes/) (e.g., mermaid). To circumvent this problem, you can use HTML links.
+Another thing to keep in mind is that markdown links do not work inside [Mermaid diagrams](#diagrams). To circumvent this problem, you can use HTML links.
 
 ## Headings
 
@@ -162,8 +164,7 @@ Use sentence case for call-to-action buttons and links (such as "Learn more", "E
 
 ### Separate Commands from Output
 
-<code>
-
+````markdown
 Verify that the pod is running on your chosen node:
 
 ```
@@ -176,15 +177,14 @@ The output is similar to:
 NAME     READY     STATUS    RESTARTS   AGE    IP           NODE
 nginx    1/1       Running   0          13s    10.200.0.4   worker0
 ```
-</code>
+````
 
 ### Placeholders
 
-Use angle brackets for placeholders. Tell the reader what a placeholder
-represents, for example:
+Use angle brackets for placeholders.
+Tell the reader what a placeholder represents, for example:
 
-<code>
-
+````markdown
 Display information about a pod:
 
 ```
@@ -193,11 +193,75 @@ kubectl describe pod <pod-name>
 
 `<pod-name>` is the name of one of your pods.
 
-</code>
+````
 
 ### Versioning Kubernetes Examples
 
 Make code examples and configuration examples that include version information consistent with the accompanying text. Identify the Kubernetes version in the **Prerequisites** section.
+
+## Diagrams
+
+Use [Mermaid](https://mermaid.js.org/) for diagrams, written with the GitHub [fenced code block](https://github.blog/2022-02-14-include-diagrams-markdown-files-mermaid/) syntax:
+
+~~~
+```mermaid
+graph LR;
+    A[Hard edge] -->|Link text| B(Round edge)
+    B --> C{Decision}
+    C -->|One| D[Result one]
+    C -->|Two| E[Result two]
+```
+~~~
+
+This renders as:
+
+```mermaid
+graph LR;
+    A[Hard edge] -->|Link text| B(Round edge)
+    B --> C{Decision}
+    C -->|One| D[Result one]
+    C -->|Two| E[Result two]
+```
+
+Override the default theme with an `%%{init}%%` header at the start of the definition (see the [theming documentation](https://mermaid.js.org/config/theming.html#themes-at-the-local-or-current-level)), for example `%%{init: {'theme': 'neutral'}}%%`.
+
+## Alerts
+
+Use GitHub-style alert blockquotes to call out notes, tips, and warnings. Start a blockquote with `> [!TYPE]`, where `TYPE` is one of `NOTE`, `TIP`, `IMPORTANT`, `WARNING`, or `CAUTION`:
+
+~~~
+> [!NOTE]
+> Helpful context the reader should keep in mind
+
+> [!TIP]
+> An optional suggestion that makes a task easier
+
+> [!IMPORTANT]
+> Something the reader must not overlook to succeed
+
+> [!WARNING]
+> A risk that can cause failures or data loss if ignored
+
+> [!CAUTION]
+> A consequence to weigh before going ahead with an action
+~~~
+
+This renders as:
+
+> [!NOTE]
+> Helpful context the reader should keep in mind
+
+> [!TIP]
+> An optional suggestion that makes a task easier
+
+> [!IMPORTANT]
+> Something the reader must not overlook to succeed
+
+> [!WARNING]
+> A risk that can cause failures or data loss if ignored
+
+> [!CAUTION]
+> A consequence to weigh before going ahead with an action
 
 ## Related Links
 
