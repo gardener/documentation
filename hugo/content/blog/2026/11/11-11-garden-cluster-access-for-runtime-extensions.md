@@ -36,11 +36,11 @@ Alongside the move, the access `Secret`s were renamed from `shoot-access-<compon
 
 Existing setups are migrated without manual intervention. On startup, the Gardener Operator reconciles the new `garden-access-<component>` `Secret`s and cleans up the stale `shoot-access-<component>` ones.
 
-The token's class label transitions in two steps. In `v1.155` it uses an intermediate `garden-transitioner` class to keep the migration safe; a future release switches it to the final `garden` class. The old `TokenRequestor` in the Gardener Resource Manager — which honors the deprecated `shoot` class — keeps running for nine more Gardener releases before it is removed, giving extension maintainers a generous window to adopt the new `garden` class as part of the extension contract.
+The token's class label transitions in two steps. In `v1.155` it uses an intermediate `garden-transitional` class to keep the migration safe; a future release switches it to the final `garden` class. The old `TokenRequestor` in the Gardener Resource Manager — which honors the deprecated `shoot` class — keeps running for nine more Gardener releases before it is removed, giving extension maintainers a generous window to adopt the new `garden` class as part of the extension contract.
 
 ## What's Next
 
-The change in `v1.155` is the prerequisite. The feature it unlocks — injecting a Garden cluster kubeconfig into extensions running in the runtime cluster via a simple `injectGardenKubeconfig` configuration — is expected to land in the next Gardener release. Once available, enabling it is a single configuration switch, after which the Operator takes care of provisioning the access `Secret`, the kubeconfig, and the corresponding volume mounts automatically.
+The change in `v1.155` is the prerequisite. The feature it unlocks — injecting a Garden cluster kubeconfig into extensions running in the runtime cluster via a simple `injectGardenKubeconfig` configuration ([gardener/gardener#16002](https://github.com/gardener/gardener/pull/16002)) — is expected to land in the next Gardener release. Once available, enabling it is a single configuration switch, after which the Operator takes care of provisioning the access `Secret`, the kubeconfig, and the corresponding volume mounts automatically.
 
 ## Learn More
 
