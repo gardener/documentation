@@ -1,7 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import { read, write, stringify } from './lib/frontmatter.js';
-import { recordSummary } from './lib/ledger.js';
+import { record } from './lib/ledger.js';
 
 const IGNORE_DIRS = ['node_modules', '.git', 'dist', 'build', 'images', 'assets', 'content', 'logo', 'blog', 'public', 'about'];
 
@@ -44,6 +44,7 @@ function addMissingIndexFiles(docsDir) {
         try {
           fs.writeFileSync(indexPath, content, 'utf-8');
           created += 1;
+          record('addMissingIndexFiles', indexPath, `created index stub (${entries.length} entries)`);
           console.log(`Created ${indexPath} (${entries.length} entries) - Title: "${title}"`);
         } catch (err) {
           console.error(`Error creating index.md in ${directory}: ${err.message}`);
@@ -102,7 +103,9 @@ function markEmptyAggregator(indexFile) {
   if (!bodyEmpty) return false;
   if (parsed.data.editLink === false) return false;
   parsed.data.editLink = false;
-  return write(indexFile, parsed.content, parsed.data);
+  const written = write(indexFile, parsed.content, parsed.data);
+  if (written) record('markEmptyAggregator', indexFile, 'marked editLink:false', parsed.data);
+  return written;
 }
 
 function main() {
@@ -140,10 +143,12 @@ function main() {
       if (fs.existsSync(destinationFile)) {
         fs.rmSync(file);
         removed += 1;
+        record('renameIndexFiles', file, 'removed _index.md (index.md present)');
         console.log(`Removed ${file} (index.md already present)`);
       } else {
         fs.renameSync(file, destinationFile);
         renamed += 1;
+        record('renameIndexFiles', destinationFile, 'renamed _index.md to index.md');
         console.log(`Renamed ${file} to ${destinationFile}`);
       }
 
@@ -154,10 +159,6 @@ function main() {
 
     console.log(`Created ${createdStubs} index stubs`);
     console.log(`Processed ${indexFiles.length} files (${renamed} renamed, ${removed} removed, ${editLinkMarked} marked editLink:false)`);
-    if (createdStubs > 0) recordSummary('addMissingIndexFiles', 'created index stub', createdStubs);
-    if (renamed > 0) recordSummary('renameIndexFiles', 'renamed _index.md to index.md', renamed);
-    if (removed > 0) recordSummary('renameIndexFiles', 'removed _index.md (index.md present)', removed);
-    if (editLinkMarked > 0) recordSummary('markEmptyAggregator', 'marked editLink:false', editLinkMarked);
   } catch (error) {
     console.error('Error:', error.message);
     process.exit(1);
