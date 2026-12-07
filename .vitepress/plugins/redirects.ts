@@ -92,6 +92,21 @@ export const STATIC_REDIRECTS: Record<string, string> = {
   '/docs/extensions/others/gardener-extension-shoot-dns-service/docs/usage/dns_providers/': '/docs/extensions/others/gardener-extension-shoot-dns-service/dns_providers/',
   '/docs/other-components/machine-controller-manager/docs/faq/': '/docs/other-components/machine-controller-manager/faq/',
 
+  // Concept/dev docs moved out of /docs/gardener/* when aggregated (observed 404s, 7d Plausible).
+  '/docs/concepts/': '/docs/gardener/concepts/',
+  '/docs/gardener/concepts/gardener/': '/docs/gardener/concepts/',
+  '/docs/gardener/concepts/managed-seed/': '/docs/gardener/managed_seed/',
+  '/docs/gardener/concepts/worker/': '/docs/gardener/extensions/resources/worker/',
+  '/docs/gardener/defaulting/': '/contribute/developer-starter-kit/defaulting/',
+  '/docs/gardener/kubernetes-clients/': '/contribute/developer-starter-kit/kubernetes-clients/',
+  '/docs/gardener/storage/': '/docs/gardener/advanced/csi_components/',
+  '/docs/dashboard/architecture/': '/contribute/dashboard/architecture/',
+  '/docs/gardener/autoscaling/shoot_pod_autoscaling_best_practices/': '/docs/guides/applications/shoot-pod-autoscaling-best-practices/',
+
+  // Pre-VitePress paths with no 1:1 successor; land on the nearest live section.
+  '/using-gardener/administrator/': '/docs/getting-started/',
+  '/community/community-bio/': '/community/',
+
   // Hugo /docs/gardener/{usage,operations,...}/* were flattened or moved under /shoot/.
   '/docs/gardener/observability/logging/': '/docs/gardener/logging/',
   '/docs/gardener/operations/configuration/': '/docs/gardener/configuration/',
@@ -115,4 +130,8 @@ export type PrefixRedirect = {
 export const PREFIX_REDIRECTS: PrefixRedirect[] = [
   { from: '/docs/proposals/*', to: 'https://github.com/gardener/enhancements/tree/main/geps' },
   { from: '/documentation/*', to: '/docs/:splat' },
+  // Old top-level API reference path gained a /docs/gardener/ prefix when aggregated.
+  { from: '/api-reference/*', to: '/docs/gardener/api-reference/:splat' },
+  // Retired Hugo tutorial tree with no 1:1 successor; land on the guides section.
+  { from: '/050-tutorials/*', to: '/docs/guides/' },
 ]
