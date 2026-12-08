@@ -10,7 +10,7 @@ import {
   buildNetlifyRedirects,
   toRoutePath,
 } from './alias-redirects.ts'
-import { STATIC_REDIRECTS } from './redirects.ts'
+import { STATIC_REDIRECTS, PREFIX_REDIRECTS } from './redirects.ts'
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const srcDir = path.join(repoRoot, 'hugo/content')
@@ -91,4 +91,22 @@ test('no STATIC_REDIRECTS source is itself a live page (would shadow real conten
     (from) => !from.toLowerCase().endsWith('.html') && routes.has(from.toLowerCase()),
   )
   assert.deepEqual(shadowing, [], `STATIC_REDIRECTS sources that shadow real pages: ${shadowing.join(', ')}`)
+})
+
+test('every PREFIX_REDIRECTS base target resolves to a live route (no redirect-to-404)', async () => {
+  const routes = await liveRoutes()
+
+  // Resolve the prefix against its own `from` so `:splat` collapses to the base section target.
+  const broken = PREFIX_REDIRECTS.filter((rule) => {
+    const target = matchPrefixRedirect(rule.from.replace(/\*$/, ''))
+    if (!target) return true
+    if (/^https?:\/\//i.test(target) || target === '/') return false
+    return !routes.has(target.toLowerCase())
+  })
+
+  assert.deepEqual(
+    broken,
+    [],
+    `PREFIX_REDIRECTS base targets without a matching page: ${broken.map((r) => `${r.from} -> ${r.to}`).join(', ')}`,
+  )
 })
