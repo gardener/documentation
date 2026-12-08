@@ -11,7 +11,7 @@
   "dependencies": {
     "@braintree/sanitize-url": "7.1.2",
     "@plausible-analytics/tracker": "0.4.6",
-    "cytoscape": "3.33.4",
+    "cytoscape": "3.35.0",
     "cytoscape-cose-bilkent": "4.1.0",
     "dayjs": "1.11.23",
     "debug": "4.4.3",
