@@ -31,6 +31,30 @@ Check back regularly for updates and upcoming topics!
 
 ## Reviews
 
+### 2026/12/09 - [v1.156](https://github.com/gardener/gardener/releases/tag/v1.156.0) Release
+
+[📽️ Recording]()
+
+#### Demo Agenda 📋
+
+| Presenter(s)  | Duration | Topic                                                        | Reference(s)                                                     |
+| ----------- | -------- | ------------------------------------------------------------ | ------------------------------------------------------- |
+| [@fhardt](https://github.com/fhardt) | `5m` | 💪 Forceful Deletion of Stuck `ManagedResource`s | [#15972](https://github.com/gardener/gardener/pull/15972) |
+| [@rfranzke](https://github.com/rfranzke) | `10m` | 🛠️ Keeping To-Be-Rolled `Node`s Functional | [#16188](https://github.com/gardener/gardener/pull/16188) |
+| [@iypetrov](https://github.com/iypetrov) | `5m` | 📊 Structured Access Log Parsing for Istio | [#16047](https://github.com/gardener/gardener/pull/16047) |
+| [@jan-meis](https://github.com/jan-meis) | `10m` | 🌱 Relocating ETCD Backup Buckets | [#16127](https://github.com/gardener/gardener/pull/16127) |
+| [@oliver-goetz](https://github.com/oliver-goetz) | `5m` | 🌐 Istio Updates | [#16316](https://github.com/gardener/gardener/pull/16316), [#16343](https://github.com/gardener/gardener/pull/16343) |
+| [@domdom82](https://github.com/domdom82) | `10m` | 🚏 VPN2 Policy-Based Multipath Routing | [vpn2#355](https://github.com/gardener/vpn2/pull/355) |
+
+#### No Demo, But Still Worth Celebrating 🎉
+
+- 🪓 [DEPENDENCY] All major provider extensions have migrated to flow/SDK-based infrastructure reconciliation, so the `extensions/pkg/terraformer` package has been removed. [#16307](https://github.com/gardener/gardener/pull/16307)
+- 🪓 [OPERATOR] The managed service principal feature has been removed. Operator-provisioned per-tenant Azure service principal secrets (labeled `azure.provider.extensions.gardener.cloud/purpose=tenant-service-principal-secret`) are no longer read or injected by the cloudprovider webhook. [gardener-extension-provider-azure#1651](https://github.com/gardener/gardener-extension-provider-azure/pull/1651)
+- ❗️ [OPERATOR] The settings for the brotli compression in `ManagedResources` are optimized which causes all compressed secrets to be re-created once during the update. [#16324](https://github.com/gardener/gardener/pull/16324)
+- 🐛 [USER] Fixed an issue where pending manual in-place worker pools were not correctly updated in the Shoot status. [#16396](https://github.com/gardener/gardener/pull/16396)
+
+<hr />
+
 ### 2026/11/18 - [Hack The Garden](https://gardener.cloud/community/hackathons/2026-11/) Wrap Up
 
 [📽️ Recording](https://youtu.be/4uUhZaSlYdE)
