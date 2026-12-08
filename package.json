@@ -28,7 +28,7 @@
     "@types/markdown-it": "12.2.3",
     "@types/node": "20.11.27",
     "node-addon-api": "8.9.2",
-    "node-gyp": "13.0.0",
+    "node-gyp": "13.1.0",
     "sharp": "0.35.5"
   }
 }
