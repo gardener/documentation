@@ -26,7 +26,7 @@
   "devDependencies": {
     "@types/js-yaml": "4.0.9",
     "@types/markdown-it": "14.2.0",
-    "@types/node": "20.11.27",
+    "@types/node": "26.6.11",
     "node-addon-api": "8.9.2",
     "node-gyp": "13.1.0",
     "sharp": "0.35.6"
