@@ -16,7 +16,7 @@
     "dayjs": "1.11.23",
     "debug": "4.4.3",
     "gray-matter": "4.0.3",
-    "js-yaml": "4.3.2",
+    "js-yaml": "5.5.0",
     "mermaid": "11.16.1",
     "vitepress": "1.6.4",
     "vitepress-plugin-mermaid": "2.0.17",
