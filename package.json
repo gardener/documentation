@@ -13,7 +13,7 @@
     "@plausible-analytics/tracker": "0.4.6",
     "cytoscape": "3.33.4",
     "cytoscape-cose-bilkent": "4.1.0",
-    "dayjs": "1.11.21",
+    "dayjs": "1.11.23",
     "debug": "4.4.3",
     "gray-matter": "4.0.3",
     "js-yaml": "4.3.2",
