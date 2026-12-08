@@ -1,18 +1,36 @@
 ---
-title: "Garden Cluster Access for Runtime Extensions"
-linkTitle: "Garden Cluster Access for Runtime Extensions"
-newsSubtitle: November 11, 2026
-publishdate: 2026-11-11
+title: Garden Cluster Access for Runtime Extensions
+linkTitle: Garden Cluster Access for Runtime Extensions
+newsSubtitle: 'November 11, 2026'
+publishdate: 2026-11-11T00:00:00.000Z
 authors:
-- avatar: https://avatars.githubusercontent.com/timuthy
-  login: timuthy
-  name: Tim Usner
+  - avatar: 'https://avatars.githubusercontent.com/timuthy'
+    login: timuthy
+    name: Tim Usner
 tags:
-- feature-announcement
-- security
-- technical-deep-dive
-aliases: ["/blog/2026/11/11/garden-cluster-access-for-runtime-extensions"]
+  - feature-announcement
+  - security
+  - technical-deep-dive
+aliases:
+  - /blog/2026/11/11/garden-cluster-access-for-runtime-extensions
 ---
+<!-- BANNER:LOCAL -->
+<!--
+   █▀█ █▄▀
+   █ █ █▀▄
+   ▀▀▀ ▀ ▀
+
+   ┌────────────────────────────────────────────────┐
+   │  LOCAL FILE — maintained in gardener/          │
+   │  documentation                                 │
+   │                                                │
+   │  Go ahead and edit this file directly.         │
+   │  Changes here are the source of truth.         │
+   └────────────────────────────────────────────────┘
+-->
+
+
+# Garden Cluster Access for Runtime Extensions
 
 Gardener extensions frequently need to talk to the Garden cluster's API server — to read and write resources that drive their reconciliation. Until now, only a subset of components could obtain such access automatically. With Gardener `v1.155`, we laid the groundwork to close that gap and let extensions running in the runtime cluster request a Garden cluster kubeconfig just like everyone else.
 

@@ -214,3 +214,7 @@ In special cases where this is not enough it is possible to set `providerConfig.
    - Image pull of `eu.gcr.io/gardener-project/gardener/ops-toolbelt:0.18.0` from the upstream takes ~10s while image pull of the same image with invalid registry cache cluster IP takes ~3m.10s.
 
 1. Amazon Elastic Container Registry is currently not supported. For details see [distribution/distribution#4383](https://github.com/distribution/distribution/issues/4383).
+
+1. Upstreams that use Bearer token authentication (also for anonymous image pulls) are supported only if the token service (the `realm` in the `WWW-Authenticate` challenge) is served over HTTPS under the same hostname and port as the upstream. Docker Hub (`docker.io`) is an exception and is supported. Upstreams without authentication or with Basic authentication are not affected. For details see the [Distribution v3.1.3 release notes](https://github.com/distribution/distribution/releases/tag/v3.1.3). Examples of unsupported upstreams:
+   - `registry.gitlab.com` is not supported because its token service is served under a different hostname (`https://gitlab.com/jwt/auth`).
+   - An upstream with an `http://` remote URL (e.g. `http://my-registry.io:5000`) that uses Bearer token authentication is not supported because the token service is not served over HTTPS.
