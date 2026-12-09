@@ -12,9 +12,12 @@ next: false
 
 This section is for platform operators who deploy and maintain a Gardener landscape. If you want to create a Shoot in an existing landscape, follow [Get Started in the Cloud](/docs/getting-started/cloud/) instead.
 
+> [!TIP]
+> New to Gardener? Follow the end-to-end [Get Started journey](/docs/getting-started/) — it installs Gardener with the [Operator runbook](/docs/getting-started/install/operator/), walks through the first [Seed](/docs/getting-started/seed/), and takes you to your first [Shoot](/docs/getting-started/first-shoot/). This section is the deeper operator reference.
+
 ## Set up a landscape
 
-Start with [Set Up a Gardener Landscape](/docs/deploy/operator-reference/setup_gardener/). It describes the building blocks and prerequisites; it is **not a complete installation runbook**.
+Start with [Set Up a Gardener Landscape](/docs/deploy/operator-reference/setup_gardener/). It describes the building blocks and prerequisites in depth; the [Operator runbook](/docs/getting-started/install/operator/) is the step-by-step version.
 
 ## Deploy and configure components
 

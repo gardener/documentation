@@ -10,7 +10,7 @@ next: false
 
 # Get Started Locally
 
-The local path runs Gardener on a local Kubernetes-in-Docker cluster. It is intended for developers and evaluation—not for a quick end-user trial or a production landscape.
+The local path runs Gardener on a local Kubernetes-in-Docker cluster. It is the zero-cloud way to try Gardener end to end, and the base for working on Gardener itself — not for a production landscape.
 
 ## What you need
 

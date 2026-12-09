@@ -51,17 +51,41 @@ test('upstream articles are relocated under their new audience sections', () => 
   assert.deepEqual(deploy?.items?.map(item => item.text), ['Deployment & Configuration', 'Gardener Reference'])
   assert.ok(byText('Gardener Reference')?.items?.some(item => item.link === 'deploy/gardener-reference/managed_seed/index.md'))
 
-  // New users learn the concepts as part of the Get Started journey.
+  // New users start with the concepts, then follow the journey to run their
+  // own Gardener: install -> seed -> operate -> create a shoot -> manage it.
   const getStarted = root.items.find((item: TaxonomySidebarItem) => item.text === 'Get Started')
+  assert.deepEqual(
+    getStarted?.items?.map(item => item.text),
+    [
+      'Gardener Concepts', 'Install Gardener', 'Set Up Your First Seed',
+      'Operate Your Garden', 'Create Your First Shoot', 'Manage Your Shoot',
+      'Use a Gardener Landscape',
+    ],
+  )
+  assert.equal(getStarted?.items?.[0]?.link, 'getting-started/introduction/index.md')
+  assert.deepEqual(
+    getStarted?.items?.find(item => item.text === 'Install Gardener')?.items?.map(item => item.text),
+    ['Install with the Gardener Operator', 'Run Gardener Locally'],
+  )
+  assert.deepEqual(
+    getStarted?.items?.find(item => item.text === 'Set Up Your First Seed')?.items?.map(item => item.text),
+    ['A Seed on AWS', 'A Seed on GCP', 'A Seed on OpenStack', 'A Seed on Azure'],
+  )
+  assert.deepEqual(
+    getStarted?.items?.find(item => item.text === 'Operate Your Garden')?.items?.map(item => item.text),
+    ['Gardenctl', 'Gardener Dashboard'],
+  )
+
+  // Using an existing landscape remains the alternative path, collapsed.
   const cloud = getStarted?.items?.find((item: TaxonomySidebarItem) => item.text === 'Use a Gardener Landscape')
   assert.deepEqual(
     cloud?.items?.map(item => item.text),
     [
-      'Gardener Concepts', 'Gardener Projects', 'Create a Shoot',
-      'Get the kubeconfig', 'Shoot configuration options', 'Podrick and the Infinite Garden',
+      'Gardener Projects', 'Create a Shoot', 'Get the kubeconfig',
+      'Shoot configuration options', 'Podrick and the Infinite Garden',
     ],
   )
-  assert.equal(cloud?.items?.[0]?.link, 'getting-started/introduction/index.md')
+  assert.equal(cloud?.items?.[0]?.link, 'getting-started/cloud/project/index.md')
   assert.ok(!cloud?.items?.some((item: TaxonomySidebarItem) => item.text === 'Dashboard'))
 
   // The developer section no longer carries the operator reference.

@@ -1,5 +1,5 @@
 ---
-description: Create and connect to your first Kubernetes cluster on an existing Gardener landscape.
+description: Install Gardener on your own infrastructure, register a Seed, and create and manage your first Shoot.
 persona: Users
 title: Get Started
 weight: 10
@@ -7,29 +7,46 @@ prev: false
 next: false
 ---
 <!-- BANNER:LOCAL -->
+<!--
+   █▀█ █▄▀
+   █ █ █▀▄
+   ▀▀▀ ▀ ▀
+
+   ┌────────────────────────────────────────────────┐
+   │  LOCAL FILE — maintained in gardener/            │
+   │  documentation.                                  │
+   │                                                  │
+   │  Go ahead and edit this file directly.           │
+   │  Changes here are the source of truth.           │
+   └────────────────────────────────────────────────┘
+-->
 
 # Get Started
 
-There are two ways to get going: use an existing Gardener landscape (best for end users who create clusters), or run Gardener locally (best for development and evaluation).
+Gardener is a Kubernetes-native platform for creating and operating Kubernetes clusters — called **Shoots** — on any supported infrastructure. This path takes you from an empty Kubernetes cluster to a running landscape where you create and manage clusters.
 
-## Before you start
+![Gardener setup](/docs/gardener/deployment/content/gardener-setup.png)
 
-- [Gardener concepts](/docs/getting-started/introduction/): why Gardener exists and how Garden, Seed, and Shoot work together.
-- [Podrick and the Infinite Garden](/docs/getting-started/podrick-and-the-infinite-garden/): an illustrated walkthrough of how Gardener works.
+## The journey
 
-## Option 1: Use a Gardener landscape
+| Step | What you do | You end up with |
+| --- | --- | --- |
+| 1. [Gardener concepts](/docs/getting-started/introduction/) | Learn the Garden, Seed, and Shoot model | ~10 minutes of context, no setup needed |
+| 2. [Install Gardener](/docs/getting-started/install/) | Deploy the Gardener Operator into your own cluster — or run everything locally | A virtual Garden cluster (the management plane) |
+| 3. [Set up your first Seed](/docs/getting-started/seed/) | Register a cluster as a Seed on AWS, GCP, OpenStack, or Azure | A landscape that can host control planes |
+| 4. [Operate your Garden](/docs/getting-started/garden/) | Work with gardenctl, the Dashboard, and the Garden API | Day-to-day control over the landscape |
+| 5. [Create your first Shoot](/docs/getting-started/first-shoot/) | Define a cluster, create it, connect to it | Your first Kubernetes cluster |
+| 6. [Manage your Shoot](/docs/getting-started/manage/) | Updates, scaling, maintenance, troubleshooting | A cluster that keeps working |
 
-You need access to your organization's Gardener landscape to create a Kubernetes cluster, called a **Shoot**. If you need access, ask your landscape operator for the Garden API endpoint, a kubeconfig, and permission to use a project.
+## Alternative: use an existing landscape
 
-1. Check the [quickstart prerequisites](/docs/getting-started/cloud/) for access, infrastructure credentials, and tools.
-2. [Set up your project](/docs/getting-started/cloud/project/) or use one your organization has already assigned to you.
-3. [Create a Shoot cluster](/docs/getting-started/cloud/create-shoot/) using your project's infrastructure settings.
-4. [Get the Shoot kubeconfig](/docs/getting-started/cloud/get-kubeconfig/) and connect with `kubectl`.
+If you don't want to operate Gardener yourself, someone in your organization may already run a landscape. In that case, skip straight to [using a Gardener landscape](/docs/getting-started/cloud/): you get a Garden kubeconfig and access to a project, and you create clusters there without running any of Gardener's components.
 
-You can also work with projects and clusters in the [Gardener Dashboard](/docs/dashboard/). For ongoing tasks, see [Manage and troubleshoot clusters](/docs/guides/).
+## What you need
 
-## Option 2: Run Gardener locally
+- A Kubernetes cluster to run Gardener on (the *runtime cluster*) — or a machine with Docker for the [local setup](/docs/getting-started/local/).
+- A DNS zone you (or your operator) can manage.
+- An object-storage account (S3, GCS, Swift, Blob, ...) for control-plane backups.
+- A cloud account on the infrastructure where your clusters should run.
 
-Prefer to try Gardener on your own machine? [Get started locally](/docs/getting-started/local/) runs Gardener on a local Kubernetes-in-Docker cluster for development and evaluation. It requires the Gardener source code, Docker, and a machine with at least 8 CPUs, 16 GiB memory, and 120 GiB disk.
-
-If you are responsible for running a shared landscape, see [Deploy Gardener](/docs/deploy/). For work on Gardener's source code, see the [Developer Starter Kit](/contribute/developer-starter-kit/).
+Each step above lists its own detailed prerequisites.

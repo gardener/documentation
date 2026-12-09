@@ -92,30 +92,61 @@ export function generateEnhancedDocsSidebar(): Record<string, any> {
     link: 'index.md',
   }
 
+  // The Get Started section is the end-user journey: concepts -> install ->
+  // seed -> operate the garden -> create a shoot -> manage it. Using someone
+  // else's existing landscape stays available as the alternative path.
   const getStarted: TaxonomySidebarItem = {
     text: 'Get Started',
     link: 'getting-started/index.md',
     items: [
+      { ...relocateItem(requirePath(sourceItems, 'getting-started/introduction')), text: 'Gardener Concepts' },
+      {
+        text: 'Install Gardener',
+        link: 'getting-started/install/index.md',
+        items: [
+          { text: 'Install with the Gardener Operator', link: 'getting-started/install/operator/index.md' },
+          {
+            text: 'Run Gardener Locally',
+            link: 'getting-started/local/index.md',
+            items: [{ text: 'Deploy Gardener Locally', link: 'getting-started/local/setup/index.md' }],
+          },
+        ],
+        collapsed: false,
+      },
+      {
+        text: 'Set Up Your First Seed',
+        link: 'getting-started/seed/index.md',
+        items: [
+          { text: 'A Seed on AWS', link: 'getting-started/seed/aws/index.md' },
+          { text: 'A Seed on GCP', link: 'getting-started/seed/gcp/index.md' },
+          { text: 'A Seed on OpenStack', link: 'getting-started/seed/openstack/index.md' },
+          { text: 'A Seed on Azure', link: 'getting-started/seed/azure/index.md' },
+        ],
+        collapsed: false,
+      },
+      {
+        text: 'Operate Your Garden',
+        link: 'getting-started/garden/index.md',
+        items: [
+          relocateItem(gardenctl),
+          { ...relocateItem(dashboard), text: 'Gardener Dashboard' },
+        ],
+        collapsed: false,
+      },
+      { text: 'Create Your First Shoot', link: 'getting-started/first-shoot/index.md' },
+      { text: 'Manage Your Shoot', link: 'getting-started/manage/index.md' },
       {
         text: 'Use a Gardener Landscape',
         link: 'getting-started/cloud/index.md',
         items: [
-          { ...relocateItem(requirePath(sourceItems, 'getting-started/introduction')), text: 'Gardener Concepts' },
           relocateItem(requirePath(sourceItems, 'getting-started/project')),
           { text: 'Create a Shoot', link: 'getting-started/cloud/create-shoot/index.md' },
           { text: 'Get the kubeconfig', link: 'getting-started/cloud/get-kubeconfig/index.md' },
           { text: 'Shoot configuration options', link: 'getting-started/cloud/shoot-options/index.md' },
           relocateItem(requirePath(sourceItems, 'getting-started/podrick-and-the-infinite-garden')),
         ],
-        collapsed: false,
+        collapsed: true,
       },
-      {
-        text: 'Get Started Locally',
-        link: 'getting-started/local/index.md',
-        items: [{ text: 'Deploy Gardener Locally', link: 'getting-started/local/setup/index.md' }],
-        collapsed: false,
-      },
-      { text: 'Dashboard Documentation', link: 'dashboard/index.md' },
     ],
     collapsed: false,
   }
@@ -180,14 +211,14 @@ export function generateEnhancedDocsSidebar(): Record<string, any> {
       relocateItem(faq),
       relocateItem({ text: 'Common Pitfalls', link: 'getting-started/common-pitfalls.md' }),
       // Core day-2 operations, then advanced topics, then reference/optional.
+      // (Dashboard and gardenctl live under Get Started -> Operate Your Garden,
+      // so every page has a single home in the sidebar.)
       relocateItem(requirePath(guides.items, 'guides/administer-shoots/')),
       relocateItem(requirePath(guides.items, 'guides/client-tools/')),
       relocateItem(requirePath(guides.items, 'guides/networking/')),
       relocateItem(requirePath(guides.items, 'guides/monitoring-and-troubleshooting/')),
       relocateItem(requirePath(guides.items, 'guides/high-availability/')),
       relocateItem(requirePath(guides.items, 'guides/applications/')),
-      { ...relocateItem(dashboard), text: 'Dashboard Guides' },
-      relocateItem(gardenctl),
       ...(glossary ? [relocateItem(glossary)] : []),
       ...(resources ? [relocateItem(resources)] : []),
     ],
