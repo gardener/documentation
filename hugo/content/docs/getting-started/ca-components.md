@@ -1,6 +1,6 @@
 ---
 title: Control Plane Components
-weight: 5
+weight: 30
 prev: false
 next: false
 ---
@@ -30,7 +30,7 @@ So let's see what the mission control (control plane) of a Kubernetes cluster lo
 
 ## Kubeception
 
-[Kubeception - Kubernetes in Kubernetes in Kubernetes](/docs/getting-started/architecture/#kubeception)
+[Kubeception - Kubernetes in Kubernetes in Kubernetes](/docs/internals/architecture/#kubeception)
 
 ![kubeception](/docs/getting-started/images/kubeception.webp)
 
@@ -108,13 +108,13 @@ The cluster autoscaler adds or removes nodes based on current pressure on the cl
 
 The machine controller manager, which lives on the seed in a shoot's control plane namespace, is the key component responsible for provisioning and removing worker nodes for a Kubernetes cluster. It acts on MachineClass, MachineDeployment, and MachineSet resources in the seed (think of them as the equivalent of Deployments and ReplicaSets) and controls the lifecycle of machine objects. Through a system of plugins, the MCM is the component that calls the cloud provider's API and bootstraps virtual machines.
 
-For more information, see [MCM](/docs/other-components/machine-controller-manager/faq/) and [Cluster-autoscaler](https://github.com/gardener/autoscaler/blob/machine-controller-manager-provider/cluster-autoscaler/FAQ.md).
+For more information, see [MCM](/docs/internals/components/machine-controller-manager/faq/) and [Cluster-autoscaler](https://github.com/gardener/autoscaler/blob/machine-controller-manager-provider/cluster-autoscaler/FAQ.md).
 
 ## ManagedResources
 
 ![managed-resources](/docs/getting-started/images/managed-resources.webp)
 
-**Gardener Resource Manager** (aka [GRM](/docs/gardener/concepts/resource-manager/)):
+**Gardener Resource Manager** (aka [GRM](/docs/internals/concepts/resource-manager/)):
 
 Gardener not only deploys components into the control plane namespace of the seed but also to the shoot (e.g., the OpenVPN pods). Together with the components in the seed, Gardener needs to have a way to reconcile them.
 
@@ -130,7 +130,7 @@ Most importantly, it is pre-defined and not configurable by the end user.
 
 This is why the "external" domain name exists. It is either a user-owned domain or can be predefined for a Gardener landscape. It is used by any end user accessing the cluster's API server.
 
-For more information, see [Contract: DNSRecord Resources](/docs/gardener/extensions/resources/dnsrecord/).
+For more information, see [Contract: DNSRecord Resources](/docs/internals/extensions/resources/dnsrecord/).
 
 ## Features and Observability
 
@@ -140,7 +140,7 @@ Gardener runs various health checks to ensure that the cluster works properly. T
 
 **Certificate Management:** Allows you to request certificates via the ACME protocol (e.g., issued by Let's Encrypt) from within the cluster. For detailed information, have a look at the [cert-manager project](https://github.com/gardener/cert-management#certificate-management).
 
-**Observability stack:** Gardener deploys observability components and gathers logs and metrics for the control plane and the kube-system namespace. Also provided out-of-the-box is a UI based on Plutono (fork of Grafana) with predefined dashboards to access and query the monitoring data. For more information, see [Observability](/docs/getting-started/observability/).
+**Observability stack:** Gardener deploys observability components and gathers logs and metrics for the control plane and the kube-system namespace. Also provided out-of-the-box is a UI based on Plutono (fork of Grafana) with predefined dashboards to access and query the monitoring data. For more information, see [Observability](/docs/capabilities/observability/).
 
 ## HA Control Plane
 
@@ -189,7 +189,7 @@ The CNI plugin ensures pod-to-pod communication within the cluster. As part of i
 
 kube-proxy (in case of Calico) or Cilium implement the actual service routing. Whenever packets go to a service's IP address, they are re-routed based on IPtables rules maintained by kube-proxy to reach the actual pods backing the service. kube-proxy operates on EndpointSlices and manages IPtables on every node. In addition, kube-proxy provides a health check endpoint for services with `externalTrafficPolicy=local`, where traffic only gets to nodes that run a pod matching the selector of the service.
 
-The [egress filter](/docs/extensions/others/gardener-extension-shoot-networking-filter/) implements basic filtering of outgoing traffic in order to satisfy standard policy compliance requirements.
+The [egress filter](/docs/integrations/extensions/others/gardener-extension-shoot-networking-filter/) implements basic filtering of outgoing traffic in order to satisfy standard policy compliance requirements.
 
 If the kube-proxy pods are missing or broken, service traffic will degrade over time (depending on the pod churn rate and how many kube-proxy pods are broken).
 
@@ -199,9 +199,9 @@ When Calico/Cilium is failing on a node, no new pods can start there as they don
 
 ![kube-system-namespace-3](/docs/getting-started/images/kube-system-namespace-3.webp)
 
-For a normal service in Kubernetes, a cluster-internal DNS record that resolves to the service's ClusterIP address is created. In Gardener (similar to most other Kubernetes offerings) CoreDNS takes care of this aspect. To reduce the load when it comes to upstream DNS queries, Gardener deploys a DNS cache to each node by default. It will also forward queries outside the cluster's search domain directly to the upstream DNS server. For more information, see [NodeLocalDNS Configuration](/docs/gardener/networking/node-local-dns/) and [DNS autoscaling](/docs/gardener/autoscaling/dns-autoscaling/).
+For a normal service in Kubernetes, a cluster-internal DNS record that resolves to the service's ClusterIP address is created. In Gardener (similar to most other Kubernetes offerings) CoreDNS takes care of this aspect. To reduce the load when it comes to upstream DNS queries, Gardener deploys a DNS cache to each node by default. It will also forward queries outside the cluster's search domain directly to the upstream DNS server. For more information, see [NodeLocalDNS Configuration](/docs/capabilities/networking/node-local-dns/) and [DNS autoscaling](/docs/capabilities/autoscaling/dns-autoscaling/).
 
-In addition to this optimization, Gardener allows [custom DNS configuration to be added to CoreDNS](/docs/gardener/networking/custom-dns-config/) via a dedicated ConfigMap.
+In addition to this optimization, Gardener allows [custom DNS configuration to be added to CoreDNS](/docs/capabilities/networking/custom-dns-config/) via a dedicated ConfigMap.
 
 In case this customization is related to non-Kubernetes entities, you may configure the shoot's NodeLocalDNS to forward to CoreDNS instead of upstream (`disableForwardToUpstreamDNS: true`).
 

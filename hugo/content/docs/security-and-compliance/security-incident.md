@@ -46,7 +46,7 @@ Use GitHub's built-in private vulnerability reporting feature directly in the af
 
 You can also send an e-mail to [gardener-security@lists.neonephos.org](mailto:gardener-security@lists.neonephos.org).
 
-This is a private security mailing list monitored by the [Gardener Security Team](/docs/security-and-compliance/#gardener-security-team). Use it for:
+This is a private security mailing list monitored by the [Gardener Security Team](/docs/capabilities/security/compliance/#gardener-security-team). Use it for:
 - Newly discovered vulnerabilities you have not yet disclosed anywhere
 - Suspected vulnerabilities you are unsure about
 - Coordinated disclosure requests

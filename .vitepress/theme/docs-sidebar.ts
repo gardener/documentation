@@ -1,14 +1,206 @@
-import { generateWeightSortedSidebar } from './utils/sidebar.ts';
+import { generateWeightSortedSidebar } from './utils/sidebar.ts'
+import type { TaxonomySidebarItem } from './utils/sidebar.ts'
+import { rewriteDocsPagePath } from './utils/docs-routes.ts'
 
-export function generateEnhancedDocsSidebar(): any {
-  return generateWeightSortedSidebar({
-    documentRootPath: '/hugo/content',
-    scanStartPath: 'docs',
-    resolvePath: '/docs/',
+const docsSidebarOptions = {
+  documentRootPath: '/hugo/content',
+  scanStartPath: 'docs',
+  resolvePath: '/docs/',
+  collapsed: true,
+  useTitleFromFileHeading: true,
+  useTitleFromFrontmatter: true,
+  useFolderLinkFromIndexFile: true,
+  useFolderTitleFromIndexFile: true,
+}
+
+function docPath(link?: string): string | undefined {
+  return link?.replace(/\\/g, '/').replace(/^\/?docs\//, '').replace(/^\//, '')
+}
+
+function findSection(items: TaxonomySidebarItem[], section: string): TaxonomySidebarItem {
+  const match = items.find(item => docPath(item.link)?.startsWith(`${section}/`))
+  if (!match) throw new Error(`Missing documentation section in sidebar: ${section}`)
+  return match
+}
+
+function findPath(items: TaxonomySidebarItem[], prefix: string): TaxonomySidebarItem | undefined {
+  for (const item of items) {
+    if (docPath(item.link)?.startsWith(prefix)) return item
+    if (item.items) {
+      const nested = findPath(item.items, prefix)
+      if (nested) return nested
+    }
+  }
+  return undefined
+}
+
+function requirePath(items: TaxonomySidebarItem[], prefix: string): TaxonomySidebarItem {
+  const match = findPath(items, prefix)
+  if (!match) throw new Error(`Missing documentation path in sidebar: ${prefix}`)
+  return match
+}
+
+function findOptionalSection(
+  items: TaxonomySidebarItem[],
+  section: string,
+): TaxonomySidebarItem | undefined {
+  return items.find(item => docPath(item.link)?.startsWith(`${section}/`))
+}
+
+function relocateItem(item: TaxonomySidebarItem): TaxonomySidebarItem {
+  const sourcePath = docPath(item.link)
+  const markdownPath = sourcePath?.replace(/\/$/, '.md')
+  const link = markdownPath
+    ? rewriteDocsPagePath(`docs/${markdownPath}`).replace(/^docs\//, '')
+    : undefined
+
+  return {
+    ...item,
+    ...(link ? { link } : {}),
+    ...(item.items ? { items: item.items.map(relocateItem) } : {}),
+  }
+}
+
+function directGardenerArticles(items: TaxonomySidebarItem[]): TaxonomySidebarItem[] {
+  return items.filter(item => {
+    const relativePath = docPath(item.link)?.replace(/^gardener\//, '').replace(/\/$/, '')
+    return Boolean(relativePath && !relativePath.includes('/') && relativePath !== 'index.md')
+  })
+}
+
+export function generateEnhancedDocsSidebar(): Record<string, any> {
+  const generated = generateWeightSortedSidebar(docsSidebarOptions)
+  const docs = generated['/docs/'] as { base?: string; items?: TaxonomySidebarItem[] }
+  if (!docs?.items) throw new Error('Generated documentation sidebar has no sections')
+
+  const sourceItems = docs.items
+  const gardener = findSection(sourceItems, 'gardener')
+  const gardenerItems = gardener.items ?? []
+  const guides = findSection(sourceItems, 'guides')
+  const extensions = relocateItem(findSection(sourceItems, 'extensions'))
+  const dashboard = findSection(sourceItems, 'dashboard')
+  const gardenctl = findSection(sourceItems, 'gardenctl-v2')
+  const faq = findSection(sourceItems, 'faq')
+  const glossary = findOptionalSection(sourceItems, 'glossary')
+  const resources = findOptionalSection(sourceItems, 'resources')
+
+  const gardenerTopic = (topic: string) =>
+    relocateItem(requirePath(gardenerItems, `gardener/${topic}/`))
+
+  const overview: TaxonomySidebarItem = {
+    text: 'Documentation Home',
+    link: 'index.md',
+  }
+
+  const getStarted: TaxonomySidebarItem = {
+    text: 'Get Started',
+    link: 'getting-started/index.md',
+    items: [
+      {
+        text: 'Use a Gardener Landscape',
+        link: 'getting-started/cloud/index.md',
+        items: [
+          { ...relocateItem(requirePath(sourceItems, 'getting-started/introduction')), text: 'Gardener Concepts' },
+          relocateItem(requirePath(sourceItems, 'getting-started/project')),
+          { text: 'Create a Shoot', link: 'getting-started/cloud/create-shoot/index.md' },
+          { text: 'Get the kubeconfig', link: 'getting-started/cloud/get-kubeconfig/index.md' },
+          { text: 'Shoot configuration options', link: 'getting-started/cloud/shoot-options/index.md' },
+          relocateItem(requirePath(sourceItems, 'getting-started/podrick-and-the-infinite-garden')),
+        ],
+        collapsed: false,
+      },
+      { text: 'Dashboard Documentation', link: 'dashboard/index.md' },
+    ],
+    collapsed: false,
+  }
+
+  const deployment = gardenerTopic('deployment')
+  const gardenerReferences: TaxonomySidebarItem = {
+    ...relocateItem(gardener),
+    text: 'Gardener Reference',
+    items: directGardenerArticles(gardenerItems).map(relocateItem),
+  }
+  const deploy: TaxonomySidebarItem = {
+    text: 'For Platform Operators',
+    link: 'deploy/index.md',
+    items: [
+      { ...deployment, text: 'Deployment & Configuration' },
+      gardenerReferences,
+    ],
     collapsed: true,
-    useTitleFromFileHeading: true,
-    useTitleFromFrontmatter: true,
-    useFolderLinkFromIndexFile: true,
-    useFolderTitleFromIndexFile: true,
-  });
+  }
+
+  const capabilities: TaxonomySidebarItem = {
+    text: 'Cluster Capabilities',
+    link: 'capabilities/index.md',
+    items: [
+      relocateItem({ text: 'Shoot Lifecycle', link: 'getting-started/lifecycle.md' }),
+      relocateItem(requirePath(sourceItems, 'getting-started/features/')),
+      gardenerTopic('shoot'),
+      gardenerTopic('shoot-operations'),
+      gardenerTopic('project'),
+      gardenerTopic('networking'),
+      gardenerTopic('autoscaling'),
+      gardenerTopic('security'),
+      relocateItem(findSection(sourceItems, 'security-and-compliance')),
+      relocateItem(requirePath(sourceItems, 'getting-started/observability/')),
+      gardenerTopic('monitoring'),
+    ],
+    collapsed: true,
+  }
+
+  const internals: TaxonomySidebarItem = {
+    text: 'For Developers',
+    link: 'internals/index.md',
+    items: [
+      {
+        text: 'Local Development Setup',
+        link: 'getting-started/local/index.md',
+        items: [{ text: 'Deploy Gardener Locally', link: 'getting-started/local/setup/index.md' }],
+        collapsed: true,
+      },
+      gardenerTopic('concepts'),
+      relocateItem(requirePath(sourceItems, 'getting-started/architecture')),
+      relocateItem(requirePath(sourceItems, 'getting-started/ca-components')),
+      gardenerTopic('api-reference'),
+      gardenerTopic('extensions'),
+      gardenerTopic('advanced'),
+      relocateItem(findSection(sourceItems, 'other-components')),
+    ],
+    collapsed: true,
+  }
+
+  const guidesGroup: TaxonomySidebarItem = {
+    text: 'Manage & Troubleshoot Clusters',
+    link: 'guides/index.md',
+    items: [
+      relocateItem(faq),
+      relocateItem({ text: 'Common Pitfalls', link: 'getting-started/common-pitfalls.md' }),
+      ...(guides.items ?? []).map(relocateItem),
+      { ...relocateItem(dashboard), text: 'Dashboard Guides' },
+      relocateItem(gardenctl),
+      ...(glossary ? [relocateItem(glossary)] : []),
+      ...(resources ? [relocateItem(resources)] : []),
+    ],
+    collapsed: false,
+  }
+
+  const integrations: TaxonomySidebarItem = {
+    text: 'Integrations',
+    link: 'integrations/index.md',
+    items: [
+      {
+        ...extensions,
+        text: 'Extension Directory',
+      },
+    ],
+    collapsed: true,
+  }
+
+  return {
+    '/docs/': {
+      ...docs,
+      items: [overview, getStarted, guidesGroup, capabilities, integrations, deploy, internals],
+    },
+  }
 }

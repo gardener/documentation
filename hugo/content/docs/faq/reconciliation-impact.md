@@ -29,4 +29,4 @@ Infrastructure and DNSRecord reconciliation are only done during usual reconcili
 
 Reconciliation is bound to the maintenance time window of a cluster. This means that your shoot will be reconciled regularly, without need for input.
 
-Outside of the maintenance time window your shoot will only reconcile if you change the specification or if you explicitly trigger it. To learn how, see [Trigger shoot operations](/docs/gardener/shoot-operations/shoot_operations/).
+Outside of the maintenance time window your shoot will only reconcile if you change the specification or if you explicitly trigger it. To learn how, see [Trigger shoot operations](/docs/capabilities/shoot-operations/shoot_operations/).

@@ -1,34 +1,25 @@
 ---
-description: Walkthroughs of common activities
-persona: Developers
+description: Task-focused walkthroughs for operating Shoot clusters and workloads.
+persona: Users
 title: Guides
-weight: 20
+weight: 40
 prev: false
 next: false
 ---
 <!-- BANNER:LOCAL -->
-<!--
-   █▀█ █▄▀
-   █ █ █▀▄
-   ▀▀▀ ▀ ▀
-
-   ┌────────────────────────────────────────────────┐
-   │  LOCAL FILE — maintained in gardener/            │
-   │  documentation.                                  │
-   │                                                  │
-   │  Go ahead and edit this file directly.           │
-   │  Changes here are the source of truth.           │
-   └────────────────────────────────────────────────┘
--->
-
 
 # Guides
 
-Step-by-step walkthroughs and best practices organized by topic:
+Use these walkthroughs when you have a task to complete. If you are new to Gardener, begin with [Get Started](/docs/getting-started/).
 
-- [**Set Up Client Tools**](/docs/guides/client-tools/): Essential tools and techniques for working with Kubernetes clusters, including kubeconfig management, bash tips, and command-line workflows.
-- [**High Availability**](https://gardener.cloud/docs/guides/high-availability/): Design resilient clusters with highly available control planes, implement chaos engineering strategies, and follow best practices for production deployments.
-- [**Administer Client (Shoot) Clusters**](/docs/guides/administer-shoots/): Learn how to create, maintain, and manage Gardener shoot clusters including backup/restore, GPU support, scalability, OIDC authentication, and VPC configurations.
-- [**Networking**](https://gardener.cloud/docs/guides/networking/): Configure DNS records, manage TLS certificates with cert-manager, and set up IPv4/IPv6 dual-stack networking across cloud providers (AWS, GCP).
-- [**Monitor and Troubleshoot**](/docs/guides/monitoring-and-troubleshooting/): Debug and resolve issues with pods, nodes, and cluster resources. Learn how to analyze failures, access logs, and troubleshoot common problems.
-- [**Applications**](/docs/guides/applications/): Best practices for deploying and securing applications on Kubernetes, covering CI/CD, container security, network isolation, pod disruption budgets, and common pitfalls to avoid.
+## Work with a cluster
+
+- [Administer Shoot clusters](/docs/guides/administer-shoots/) — maintain and configure your cluster.
+- [Set up client tools](/docs/guides/client-tools/) — work with kubeconfig and Kubernetes command-line tools.
+- [High availability](/docs/guides/high-availability/) — design resilient clusters and control planes.
+
+## Troubleshoot and extend workloads
+
+- [Monitor and troubleshoot](/docs/guides/monitoring-and-troubleshooting/) — diagnose cluster and workload issues.
+- [Networking](/docs/guides/networking/) — configure networking, DNS, and certificates.
+- [Applications](/docs/guides/applications/) — deploy and secure applications.

@@ -1,27 +1,29 @@
 ---
-description: Gardener onboarding materials
+description: Create and connect to your first Kubernetes cluster on an existing Gardener landscape.
 persona: Users
-title: Getting Started
+title: Get Started
 weight: 10
 prev: false
 next: false
 ---
 <!-- BANNER:LOCAL -->
-<!--
-   █▀█ █▄▀
-   █ █ █▀▄
-   ▀▀▀ ▀ ▀
 
-   ┌────────────────────────────────────────────────┐
-   │  LOCAL FILE — maintained in gardener/            │
-   │  documentation.                                  │
-   │                                                  │
-   │  Go ahead and edit this file directly.           │
-   │  Changes here are the source of truth.           │
-   └────────────────────────────────────────────────┘
--->
+# Get Started
 
+You need access to your organization's Gardener landscape to create a Kubernetes cluster, called a **Shoot**. If you need access, ask your landscape operator for the Garden API endpoint, a kubeconfig, and permission to use a project.
 
-Welcome to the Gardener Getting Started section! Here you will be able to get accustomed to the way Gardener functions and learn how its components work together in order to seamlessly run Kubernetes clusters on various hyperscalers.
+## Before you start
 
-The following topics aim to be useful to both complete beginners and those already familiar with Gardener. The content is structured with [Introduction](/docs/getting-started/introduction/) serving as the starting point. If you're feeling confident in your knowledge, feel free to skip to a topic you're more interested in.
+- [Gardener concepts](/docs/getting-started/introduction/): why Gardener exists and how Garden, Seed, and Shoot work together.
+- [Podrick and the Infinite Garden](/docs/getting-started/podrick-and-the-infinite-garden/): an illustrated walkthrough of how Gardener works.
+
+## Create your first cluster
+
+1. Check the [quickstart prerequisites](/docs/getting-started/cloud/) for access, infrastructure credentials, and tools.
+2. [Set up your project](/docs/getting-started/cloud/project/) or use one your organization has already assigned to you.
+3. [Create a Shoot cluster](/docs/getting-started/cloud/create-shoot/) using your project's infrastructure settings.
+4. [Get the Shoot kubeconfig](/docs/getting-started/cloud/get-kubeconfig/) and connect with `kubectl`.
+
+You can also work with projects and clusters in the [Gardener Dashboard](/docs/dashboard/). For ongoing tasks, see [Manage and troubleshoot clusters](/docs/guides/).
+
+If you are responsible for running the platform itself, see [Deploy Gardener](/docs/deploy/). For work on Gardener's source code, use the [local development setup](/docs/getting-started/local/).
