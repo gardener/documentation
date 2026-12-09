@@ -35,7 +35,7 @@ Without it, the update is rejected because the field is immutable.
 
 ## Where to Make the Change
 
-Where the backup configuration and the annotation live depends on how the cluster is managed. For seeds, what matters is where gardenlet's configuration is managed, not how gardenlet was initially deployed:
+Where the backup configuration and the annotation live depends on how the cluster is managed. For seeds, what matters is where gardenlet's configuration is managed.
 
 | Scenario | Resource or configuration to update | Backup configuration path | Confirmation annotation path |
 | --- | --- | --- | --- |
