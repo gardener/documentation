@@ -279,7 +279,7 @@ weight: 30
 * [Trusted TLS certificate for garden runtime cluster](/docs/gardener/trusted-tls-for-garden-runtime/)
 * [Overlapping Network Ranges between Seeds and Shoots](/docs/gardener/overlapping-network-ranges/)
 * [Disaster Recovery: Restoring a Garden Cluster to a new Runtime Cluster](/docs/gardener/disaster_recovery_garden/)
-* [Nginx Ingress Retirement and Migration Guide](/docs/gardener/nginx_ingress/)
+* [Nginx Ingress Migration Guide](/docs/gardener/nginx_ingress/)
 
 ## Monitoring
 

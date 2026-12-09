@@ -33,7 +33,7 @@ title: Shoot Webhooks
 # Shoot Resource Customization Webhooks
 
 Gardener deploys several components/resources into the shoot cluster.
-Some of these resources are essential (like the `kube-proxy`), others are optional addons (like the `kubernetes-dashboard` or the `nginx-ingress-controller`).
+Some of these resources are essential (like the `kube-proxy`), others are optional addons (like the `kubernetes-dashboard`).
 In either case, some provider extensions might need to mutate these resources and inject provider-specific bits into it.
 
 ## What's the approach to implement such mutations?

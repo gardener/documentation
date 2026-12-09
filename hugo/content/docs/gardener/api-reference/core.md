@@ -285,7 +285,7 @@ object (keys:string, values:string)
 </h3>
 
 <p>
-(<em>Appears on:</em><a href="#kubernetesdashboard">KubernetesDashboard</a>, <a href="#nginxingress">NginxIngress</a>)
+(<em>Appears on:</em><a href="#kubernetesdashboard">KubernetesDashboard</a>)
 </p>
 
 <p>
@@ -346,18 +346,6 @@ Addons is a collection of configuration for specific addons which are managed by
 <td>
 <em>(Optional)</em>
 <p>KubernetesDashboard holds configuration settings for the kubernetes dashboard addon.</p>
-</td>
-</tr>
-<tr>
-<td>
-<code>nginxIngress</code></br>
-<em>
-<a href="#nginxingress">NginxIngress</a>
-</em>
-</td>
-<td>
-<em>(Optional)</em>
-<p>NginxIngress holds configuration settings for the nginx-ingress addon.</p>
 </td>
 </tr>
 
@@ -3424,7 +3412,7 @@ string array
 <p><em>Underlying type: string</em></p>
 
 <p>
-(<em>Appears on:</em><a href="#carotation">CARotation</a>, <a href="#etcdencryptionkeyrotation">ETCDEncryptionKeyRotation</a>, <a href="#serviceaccountkeyrotation">ServiceAccountKeyRotation</a>)
+(<em>Appears on:</em><a href="#carotation">CARotation</a>, <a href="#etcdencryptionkeyrotation">ETCDEncryptionKeyRotation</a>, <a href="#serviceaccountkeyrotation">ServiceAccountKeyRotation</a>, <a href="#shootsshkeypairrotation">ShootSSHKeypairRotation</a>)
 </p>
 
 <p>
@@ -5740,7 +5728,8 @@ string
 </em>
 </td>
 <td>
-<p>Controller configures a Gardener managed Ingress Controller listening on the ingressDomain</p>
+<em>(Optional)</em>
+<p>Controller configures a Gardener managed Ingress Controller listening on the ingressDomain.<br />Deprecated: This field has no effect as the nginx ingress controller has been retired.</p>
 </td>
 </tr>
 
@@ -5755,7 +5744,9 @@ string
 </p>
 
 <p>
-IngressController enables a Gardener managed Ingress Controller listening on the ingressDomain
+IngressController enables a Gardener managed Ingress Controller listening on the ingressDomain.
+
+Deprecated: IngressController is no longer used. It will be removed in v1.160.
 </p>
 
 <table>
@@ -5775,7 +5766,8 @@ string
 </em>
 </td>
 <td>
-<p>Kind defines which kind of IngressController to use. At the moment only \`nginx\` is supported</p>
+<em>(Optional)</em>
+<p>Kind defines which kind of IngressController to use, for example \`nginx\`</p>
 </td>
 </tr>
 <tr>
@@ -9227,77 +9219,6 @@ string array
 <td>
 <em>(Optional)</em>
 <p>EgressCIDRs is a list of CIDRs used by the shoot as the source IP for egress traffic as reported by the used<br />Infrastructure extension controller. For certain environments the egress IPs may not be stable in which case the<br />extension controller may opt to not populate this field.</p>
-</td>
-</tr>
-
-</tbody>
-</table>
-
-<h3 id="nginxingress">NginxIngress
-</h3>
-
-<p>
-(<em>Appears on:</em><a href="#addons">Addons</a>)
-</p>
-
-<p>
-NginxIngress describes configuration values for the nginx-ingress addon.
-</p>
-
-<table>
-<thead>
-<tr>
-<th>Field</th>
-<th>Description</th>
-</tr>
-</thead>
-<tbody>
-
-<tr>
-<td>
-<code>enabled</code></br>
-<em>
-boolean
-</em>
-</td>
-<td>
-<p>Enabled indicates whether the addon is enabled or not.</p>
-</td>
-</tr>
-<tr>
-<td>
-<code>loadBalancerSourceRanges</code></br>
-<em>
-string array
-</em>
-</td>
-<td>
-<em>(Optional)</em>
-<p>LoadBalancerSourceRanges is list of allowed IP sources for NginxIngress</p>
-</td>
-</tr>
-<tr>
-<td>
-<code>config</code></br>
-<em>
-object (keys:string, values:string)
-</em>
-</td>
-<td>
-<em>(Optional)</em>
-<p>Config contains custom configuration for the nginx-ingress-controller configuration.<br />See https://github.com/kubernetes/ingress-nginx/blob/master/docs/user-guide/nginx-configuration/configmap.md#configuration-options</p>
-</td>
-</tr>
-<tr>
-<td>
-<code>externalTrafficPolicy</code></br>
-<em>
-<a href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.33/#serviceexternaltrafficpolicy-v1-core">ServiceExternalTrafficPolicy</a>
-</em>
-</td>
-<td>
-<em>(Optional)</em>
-<p>ExternalTrafficPolicy controls the \`.spec.externalTrafficPolicy\` value of the load balancer \`Service\`<br />exposing the nginx-ingress. Defaults to \`Cluster\`.</p>
 </td>
 </tr>
 
@@ -12889,6 +12810,18 @@ ShootSSHKeypairRotation contains information about the ssh-keypair credential ro
 
 <tr>
 <td>
+<code>phase</code></br>
+<em>
+<a href="#credentialsrotationphase">CredentialsRotationPhase</a>
+</em>
+</td>
+<td>
+<em>(Optional)</em>
+<p>Phase describes the phase of the ssh-keypair credential rotation.</p>
+</td>
+</tr>
+<tr>
+<td>
 <code>lastInitiationTime</code></br>
 <em>
 <a href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.33/#time-v1-meta">Time</a>
@@ -12909,6 +12842,30 @@ ShootSSHKeypairRotation contains information about the ssh-keypair credential ro
 <td>
 <em>(Optional)</em>
 <p>LastCompletionTime is the most recent time when the ssh-keypair credential rotation was successfully completed.</p>
+</td>
+</tr>
+<tr>
+<td>
+<code>lastInitiationFinishedTime</code></br>
+<em>
+<a href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.33/#time-v1-meta">Time</a>
+</em>
+</td>
+<td>
+<em>(Optional)</em>
+<p>LastInitiationFinishedTime is the most recent time when preparation of the ssh-keypair rotation completed.</p>
+</td>
+</tr>
+<tr>
+<td>
+<code>lastCompletionTriggeredTime</code></br>
+<em>
+<a href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.33/#time-v1-meta">Time</a>
+</em>
+</td>
+<td>
+<em>(Optional)</em>
+<p>LastCompletionTriggeredTime is the most recent time when completion of the ssh-keypair rotation was triggered.</p>
 </td>
 </tr>
 
