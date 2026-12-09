@@ -45,7 +45,7 @@ Where the backup configuration and the annotation live depends on how the cluste
 | Virtual garden | `Garden` | `.spec.virtualCluster.etcd.main.backup` | `.metadata.annotations` |
 | Self-hosted shoot | `Shoot` | `.spec.provider.workers[].controlPlane.backup` | `.metadata.annotations` |
 
-Do not edit the configuration directly in the `Seed` — those changes would conflict with the configuration in the managing resource.
+Do not edit the configuration directly in the `Seed` resource — those changes would conflict with the configuration in the managing resource.
 
 ## Propagation of the Change
 
