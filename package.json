@@ -10,25 +10,25 @@
   },
   "dependencies": {
     "@braintree/sanitize-url": "7.1.2",
-    "@plausible-analytics/tracker": "0.4.6",
-    "cytoscape": "3.33.4",
+    "@plausible-analytics/tracker": "0.4.7",
+    "cytoscape": "3.35.0",
     "cytoscape-cose-bilkent": "4.1.0",
-    "dayjs": "1.11.21",
+    "dayjs": "1.11.23",
     "debug": "4.4.3",
     "gray-matter": "4.0.3",
-    "js-yaml": "4.3.2",
+    "js-yaml": "5.5.0",
     "mermaid": "11.16.1",
     "vitepress": "1.6.4",
     "vitepress-plugin-mermaid": "2.0.17",
-    "vitepress-sidebar": "1.33.1",
-    "vue": "3.5.16"
+    "vitepress-sidebar": "1.41.0",
+    "vue": "3.5.46"
   },
   "devDependencies": {
     "@types/js-yaml": "4.0.9",
-    "@types/markdown-it": "12.2.3",
-    "@types/node": "20.11.27",
-    "node-addon-api": "8.8.0",
-    "node-gyp": "13.0.0",
-    "sharp": "0.35.5"
+    "@types/markdown-it": "14.2.0",
+    "@types/node": "26.6.11",
+    "node-addon-api": "8.9.2",
+    "node-gyp": "13.1.0",
+    "sharp": "0.35.6"
   }
 }
