@@ -206,7 +206,7 @@ jobs:
           body="Automated content aggregation. Review the diff and merge."
           number="$(gh pr list --head bot/content-aggregation --base "$GITHUB_REF_NAME" --state open --json number --jq '.[].number')"
           if [ -z "$number" ]; then
-            gh pr create --base "$GITHUB_REF_NAME" --head bot/content-aggregation --title "$title" --body "$body"
+            gh pr create --base "$GITHUB_REF_NAME" --head bot/content-aggregation --title "$title" --body "$body" --label kind/task --label ok-to-test
           else
             gh api -X PATCH "repos/${GITHUB_REPOSITORY}/pulls/${number}" -f title="$title" -f body="$body"
           fi
