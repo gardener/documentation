@@ -1,6 +1,6 @@
 ---
 title: Introduction to Gardener
-weight: 1
+weight: 10
 prev: false
 next: false
 ---

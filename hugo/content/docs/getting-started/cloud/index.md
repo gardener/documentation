@@ -1,0 +1,33 @@
+---
+description: Create and connect to a Gardener Shoot using a supported cloud infrastructure provider.
+persona: Users
+title: Use Gardener with Cloud Providers
+weight: 10
+prev: false
+next: false
+---
+<!-- BANNER:LOCAL -->
+
+# Get Started with Cloud Infrastructure
+
+Gardener creates Kubernetes clusters called **Shoots** on supported infrastructure providers such as AWS, Azure, and Google Cloud. You need access to an existing Gardener landscape; an operator must configure the provider and grant you access to its Garden API.
+
+To deploy Gardener on an existing Kubernetes cluster, start with [Deploy Gardener](/docs/deploy/).
+
+## What you need
+
+- A Garden kubeconfig and permission to create Shoots in a project.
+- A provider, region, and infrastructure credential binding enabled by the landscape operator.
+- `kubectl`; for convenient Shoot access, install `gardenctl` and `gardenlogin`.
+
+The landscape operator can tell you which providers and regions are available. Gardener uses cloud provider extensions and configured profiles; the options are specific to that landscape.
+
+## Create and connect
+
+1. Learn the [Gardener concepts](/docs/getting-started/introduction/): Garden, Seed, and Shoot.
+2. [Set up a project](/docs/getting-started/cloud/project/) if you do not already have access to one.
+3. [Create a Shoot](/docs/getting-started/cloud/create-shoot/) in your project using the Gardener API.
+4. Wait until the Shoot reports that it is healthy and ready.
+5. [Get its kubeconfig](/docs/getting-started/cloud/get-kubeconfig/) and verify access with `kubectl get nodes`.
+
+The **Garden kubeconfig** manages Gardener resources. The **Shoot kubeconfig** manages workloads in your Kubernetes cluster. Treat both as credentials.

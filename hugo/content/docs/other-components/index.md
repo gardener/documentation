@@ -1,7 +1,8 @@
 ---
 description: Other components included in the Gardener project
+persona: Operators
 title: Other Components
-weight: 50
+weight: 80
 prev: false
 next: false
 ---
@@ -27,7 +28,7 @@ next: false
 
 Learn more about the supporting tools that extend Gardener's capabilities:
 
-- [**Dependency Watchdog**](/docs/other-components/dependency-watchdog/): Monitors critical service health and handles disruption recovery
-- [**etcd-druid**](/docs/other-components/etcd-druid/): Automated etcd cluster lifecycle management and operations
-- [**Gardener Discovery Server**](/docs/other-components/gardener-discovery-server/): Provides public metadata for Gardener resources
-- [**Machine Controller Manager**](/docs/other-components/machine-controller-manager/): Declaratively manage machines for your Kubernetes clusters
+- [**Dependency Watchdog**](/docs/internals/components/dependency-watchdog/): Monitors critical service health and handles disruption recovery
+- [**etcd-druid**](/docs/internals/components/etcd-druid/): Automated etcd cluster lifecycle management and operations
+- [**Gardener Discovery Server**](/docs/internals/components/gardener-discovery-server/): Provides public metadata for Gardener resources
+- [**Machine Controller Manager**](/docs/internals/components/machine-controller-manager/): Declaratively manage machines for your Kubernetes clusters

@@ -10,6 +10,7 @@ import {
   buildNetlifyRedirects,
   toRoutePath,
 } from './alias-redirects.ts'
+import { rewriteDocsPagePath } from '../theme/utils/docs-routes.ts'
 import { STATIC_REDIRECTS, PREFIX_REDIRECTS } from './redirects.ts'
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
@@ -18,7 +19,7 @@ const srcDir = path.join(repoRoot, 'hugo/content')
 // Same route derivation the build uses, via the plugin's own exports (no re-implementation).
 async function liveRoutes(): Promise<Set<string>> {
   const files = await collectMarkdownFiles(srcDir)
-  return new Set(files.map((f) => toRoutePath(path.relative(srcDir, f)).toLowerCase()))
+  return new Set(files.map((f) => toRoutePath(rewriteDocsPagePath(path.relative(srcDir, f))).toLowerCase()))
 }
 
 test('normalizeTargetUrl keeps external targets and adds base + trailing slash to internal ones', () => {
@@ -43,7 +44,6 @@ test('matchPrefixRedirect resolves proposals and legacy /documentation prefixes'
   )
   // Collapsed slashes: a crafted splat cannot become a protocol-relative URL.
   assert.equal(matchPrefixRedirect('/documentation//evil.example/'), '/docs/evil.example/')
-  assert.equal(matchPrefixRedirect('/docs/gardener/'), null)
 })
 
 test('collectAliasEntries resolves smoke-test redirects with zero warnings', async () => {
@@ -52,6 +52,12 @@ test('collectAliasEntries resolves smoke-test redirects with zero warnings', asy
   assert.deepEqual(warnings, [])
   const target = (alias: string) => redirects.get(alias.toLowerCase())?.targetPath
 
+  assert.equal(target('/docs/glossary/'), '/docs/guides/glossary/')
+  assert.equal(target('/docs/gardener/'), '/docs/deploy/gardener-reference/')
+  assert.equal(target('/docs/gardener/managed_seed/'), '/docs/deploy/gardener-reference/managed_seed/')
+  assert.equal(target('/docs/gardener/shoot-operations/'), '/docs/capabilities/shoot-operations/')
+  assert.equal(target('/docs/getting-started/shoots/'), '/docs/getting-started/cloud/shoot-options/')
+  assert.equal(target('/docs/gardener/shoot-/'), '/docs/capabilities/shoots/')
   assert.equal(target('/about/'), '/')
   assert.equal(target('/hardend_shoots_report.html'), '/hardened_shoots_report.html')
 })
@@ -63,7 +69,7 @@ test('buildNetlifyRedirects emits forced 301s for aliases and prefix rules', () 
   assert.match(body, /^\/documentation\/\* \/docs\/:splat 301!$/m)
 })
 
-test('every STATIC_REDIRECTS target resolves to a live route (no redirect-to-404)', async () => {
+test('generated redirect targets resolve to live routes', async () => {
   const routes = await liveRoutes()
 
   const isLiveTarget = (target: string): boolean => {
@@ -76,11 +82,12 @@ test('every STATIC_REDIRECTS target resolves to a live route (no redirect-to-404
     return routes.has(target.toLowerCase())
   }
 
-  const broken = Object.entries(STATIC_REDIRECTS).filter(([, target]) => !isLiveTarget(target))
+  const { redirects } = await collectAliasEntries(srcDir, '/')
+  const broken = [...redirects.values()].filter(({ targetPath }) => !isLiveTarget(targetPath))
   assert.deepEqual(
     broken,
     [],
-    `STATIC_REDIRECTS targets without a matching page: ${broken.map(([from, to]) => `${from} -> ${to}`).join(', ')}`,
+    `Redirect targets without a matching page: ${broken.map(({ aliasPath, targetPath }) => `${aliasPath} -> ${targetPath}`).join(', ')}`,
   )
 })
 

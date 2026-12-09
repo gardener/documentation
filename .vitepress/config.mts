@@ -6,11 +6,11 @@ import {communitySidebar} from "./theme/community-sidebar.ts";
 import { contributeSidebar } from "./theme/contribute-sidebar.ts";
 import path from 'path'
 import { generateEnhancedDocsSidebar } from './theme/docs-sidebar.ts';
+import { rewriteDocsPagePath } from './theme/utils/docs-routes.ts';
 import { hasMarkdownContent, getTaxonomyChildren } from './theme/utils/sidebar.ts';
 import { generateAliasRedirects, createAliasRedirectDevPlugin } from './plugins/alias-redirects';
 import { prevNextDefaults } from './theme/utils/prev-next-defaults.ts';
 
-const indexPattern = new RegExp(/\/?_?index\.md$/i);
 const siteBase = process.env.VITE_PUBLIC_BASE_PATH || ''
 const siteSrcDir = 'hugo/content'
 
@@ -19,7 +19,7 @@ const allSidebars = {
   '/blog/': blogSidebar()['/blog/'],
   '/community/': communitySidebar()['/community/'],
   '/contribute/': contributeSidebar()['/contribute/'],
-  '/docs/': generateEnhancedDocsSidebar()['/docs/']
+  ...generateEnhancedDocsSidebar(),
 };
 
 export default withMermaid(defineConfig({
@@ -52,11 +52,7 @@ export default withMermaid(defineConfig({
     if (!pageData.relativePath.endsWith('index.md')) return
 
     // Build the absolute file path
-    const configDir = path.dirname(fileURLToPath(import.meta.url))
-    const filePath = path.resolve(configDir, '..', 'hugo', 'content', pageData.relativePath)
-
-    // Check if the markdown body is empty
-    if (hasMarkdownContent(filePath)) return
+    if (hasMarkdownContent(pageData.filePath)) return
 
     // Look up sidebar children for this path
     const children = getTaxonomyChildren(pageData.relativePath, allSidebars)
@@ -71,13 +67,9 @@ export default withMermaid(defineConfig({
     hostname: 'https://gardener.cloud'
   },
   rewrites(id) {
-    if (!indexPattern.test(id) && id.endsWith('.md')) {
-      return id.slice(0, -3) + '/index.md';
-    }
-
-    return id;
+    return rewriteDocsPagePath(id)
   },
-  lastUpdated: true,
+  lastUpdated: process.env.VITEPRESS_DISABLE_LAST_UPDATED !== 'true',
   ignoreDeadLinks: true, //ToDo enable
   title: "Gardener",
   description: "A Managed Kubernetes Service Done Right",

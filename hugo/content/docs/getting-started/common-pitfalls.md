@@ -1,6 +1,6 @@
 ---
 title: Common Pitfalls
-weight: 9
+weight: 90
 prev: false
 next: false
 ---
@@ -81,7 +81,7 @@ As part of the Kubernetes network setup, the `/16` network is divided into small
 
 Now, as you create more nodes, you have a total of 256 subnets that can be assigned to nodes, thus limiting the total number of nodes of this cluster to 256.
 
-For more information, see [Shoot Networking](/docs/gardener/networking/shoot_networking/).
+For more information, see [Shoot Networking](/docs/capabilities/networking/shoot_networking/).
 
 ## Overlapping VPCs
 
@@ -221,7 +221,7 @@ In particular, a webhook should not operate on:
 
 A webhook checks node objects upon creation and has a `failurePolicy: fail`. If the webhook does not answer in time (either due to latency or because there is no pod serving it), new nodes cannot join the cluster.
 
-For more information, see [Shoot Status](/docs/gardener/shoot/shoot_status/#constraints).
+For more information, see [Shoot Status](/docs/capabilities/shoots/shoot_status/#constraints).
 
 ## Conversion Webhooks
 
