@@ -375,6 +375,14 @@ function getViteConfig(basePath: string, srcDir: string) {
               new URL('./theme/components/VPSidebarItem.vue', import.meta.url)
           )
         },
+        // Relabel VitePress's "Last updated" for aggregated content and render
+        // the optional `validatedAgainst` frontmatter field (see the component).
+        {
+          find: /^.*\/VPDocFooterLastUpdated\.vue$/,
+          replacement: fileURLToPath(
+              new URL('./theme/components/VPDocFooterLastUpdated.vue', import.meta.url)
+          )
+        },
       ]
     }
   }
