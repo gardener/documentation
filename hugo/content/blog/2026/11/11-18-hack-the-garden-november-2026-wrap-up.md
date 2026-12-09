@@ -142,7 +142,7 @@ On Thursday, we gathered outside for the group photo.
 ![Group picture of the hackathon attendees in the autumnal garden of the Schlosshof](/blog/2026/11/images/hackathon/group-picture.jpeg)
 
 Friday started with packed bags and cleaned rooms.
-After breakfast, every team presented its final demo, from leaner landscapes to switching CNIs.
+After breakfast, every team presented their final demo.
 Then we put away the chairs and desks, tidied up the common area, and said goodbye before lunch.
 
 Many topics now continue as PRs and GEPs.
