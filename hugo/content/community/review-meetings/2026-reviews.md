@@ -33,7 +33,7 @@ Check back regularly for updates and upcoming topics!
 
 ### 2026/12/09 - [v1.156](https://github.com/gardener/gardener/releases/tag/v1.156.0) Release
 
-[📽️ Recording]()
+[📽️ Recording](https://youtu.be/Mxt93oAHImk)
 
 #### Demo Agenda 📋
 
@@ -43,8 +43,8 @@ Check back regularly for updates and upcoming topics!
 | [@rfranzke](https://github.com/rfranzke) | `10m` | 🛠️ Keeping To-Be-Rolled `Node`s Functional | [#16188](https://github.com/gardener/gardener/pull/16188) |
 | [@iypetrov](https://github.com/iypetrov) | `5m` | 📊 Structured Access Log Parsing for Istio | [#16047](https://github.com/gardener/gardener/pull/16047) |
 | [@jan-meis](https://github.com/jan-meis) | `10m` | 🌱 Relocating ETCD Backup Buckets | [#16127](https://github.com/gardener/gardener/pull/16127) |
-| [@oliver-goetz](https://github.com/oliver-goetz) | `5m` | 🌐 Istio Updates | [#16316](https://github.com/gardener/gardener/pull/16316), [#16343](https://github.com/gardener/gardener/pull/16343) |
 | [@domdom82](https://github.com/domdom82) | `10m` | 🚏 VPN2 Policy-Based Multipath Routing | [vpn2#355](https://github.com/gardener/vpn2/pull/355) |
+| [@oliver-goetz](https://github.com/oliver-goetz) | `5m` | 🌐 Istio Updates | [#16316](https://github.com/gardener/gardener/pull/16316), [#16343](https://github.com/gardener/gardener/pull/16343) |
 
 #### No Demo, But Still Worth Celebrating 🎉
 
