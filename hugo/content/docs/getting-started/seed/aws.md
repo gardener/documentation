@@ -25,6 +25,12 @@ next: false
 
 This guide turns a running Gardener landscape into one that can host Shoots on **AWS**: the AWS provider extension, the AWS `CloudProfile`, and a Seed on AWS. The same three-part pattern applies to the other providers — see the [Seed overview](/docs/getting-started/seed/) for the generic steps.
 
+> [!NOTE]
+> **How to read the examples.** The YAML blocks in this guide are templates, not ready-to-apply manifests: every value in `<angle brackets>` — including the `base64(<value>)` entries in the credentials `Secret` — must be replaced with a value from your own environment before you apply the block. Shell commands can be run as written, except where they refer to `virtual-garden.kubeconfig`, which must be the kubeconfig of your virtual Garden cluster.
+>
+> - `base64(<value>)` — replace with the base64 encoding of your value: `echo -n '<value>' | base64`.
+> - `<extension-version>` — the version tag of the extension chart you are deploying. See the [Version Skew Policy](/docs/deploy/operator-reference/version_skew_policy/#supported-gardener-extension-versions) for which versions are supported by your Gardener release, and use one consistent release for the operator and the extensions.
+
 ## What you need
 
 - An AWS account and an **IAM user with programmatic access** (access key ID + secret access key) for the Seed's infrastructure — a dedicated user is recommended.
@@ -47,8 +53,8 @@ metadata:
   namespace: garden
 type: Opaque
 data:
-  accessKeyID: base64(access-key-id)
-  secretAccessKey: base64(secret-access-key)
+  accessKeyID: base64(<access-key-id>)
+  secretAccessKey: base64(<secret-access-key>)
 ```
 
 ## Step 1: Deploy the AWS extension
