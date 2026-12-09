@@ -36,7 +36,7 @@ From November 9–13, 2026, 22 people from [x-cellent](https://www.x-cellent.com
 This post is less about the details of every topic and more about how such a week unfolds: from the first desk arrangement to the final demo.
 If you are looking for the details, head over to the [full wrap-up](/community/hackathons/2026-11/) or watch the [review meeting recording](https://youtu.be/4uUhZaSlYdE).
 
-## 🏡 Before and Arrival
+## 🏡 Preparation and Arrival
 
 A hackathon week starts well before anyone packs a bag.
 Topics were proposed and voted on in the [topic voting discussion](https://github.com/gardener/hackathon/discussions/101): 28 candidates were up for vote, ranging from "Make Gardener small again!" to IPv6 support for metal-stack.
@@ -44,8 +44,8 @@ Nine of them found a team, and the groups were formed ahead of time, so that eve
 
 ![The Schlosshof building in Schelklingen with its red tiled roof under a blue sky](/blog/2026/11/images/hackathon/location-house.jpeg)
 
-On Monday, everyone trickled into the Schlosshof, dropped their luggage, and turned the main hall into an office.
-Then the kickoff brought everyone together for introductions, the organizational bits, and a final walk through the topics and groups.
+On Monday, everyone trickled into the Schlosshof, dropped their luggage off, and turned the main hall into an office.
+Then the kickoff brought everyone together for introductions, the organizational bits, and a final walkthrough of the topics and groups.
 After that, the laptops opened.
 
 ![The misty autumnal garden of the Schlosshof with colorful trees in the background](/blog/2026/11/images/hackathon/location-garden.jpeg)
@@ -60,7 +60,7 @@ The result is a bunch of smaller improvements, from reduced VPA minimum memory r
 Next door, the [**`kstatus`**](https://github.com/kubernetes-sigs/cli-utils/blob/master/pkg/kstatus/README.md) team ([hackathon#97](https://github.com/gardener/hackathon/issues/97)) added the `Reconciling` and `Stalled` conditions to `Shoot`, `Seed`, `Garden`, and other core resources ([gardener/gardener#16287](https://github.com/gardener/gardener/pull/16287)).
 That way, tools like Flux, Helm, and `kubectl` will be able to tell when a Gardener resource is fully reconciled, without any custom health checks.
 
-And for everyone getting started with Gardener, the **Beginner's Guide** team ([hackathon#98](https://github.com/gardener/hackathon/issues/98)) wrote a hands-on guide that walks through setting up a complete landscape on GCP, from the runtime cluster all the way to the first `Shoot` ([gardener/documentation#1124](https://github.com/gardener/documentation/pull/1124)).
+And for everyone getting started with Gardener, the **Beginner's Guide** team ([hackathon#98](https://github.com/gardener/hackathon/issues/98)) wrote a hands-on guide that walks through setting up a complete landscape on GCP, from the runtime cluster all the way to the first shoot ([gardener/documentation#1124](https://github.com/gardener/documentation/pull/1124)).
 
 ![A group gathered around a table discussing in the main hall](/blog/2026/11/images/hackathon/group-work-1.jpeg)
 
@@ -117,7 +117,7 @@ The **Don't Require a Provider Extension for Unmanaged Infrastructure** team ([h
 
 The **Machine Maintenance Phase** team ([hackathon#102](https://github.com/gardener/hackathon/issues/102)) addressed planned machine downtime, such as firmware updates or hardware repairs.
 Based on the new `MaintenanceInProgress` node condition from Kubernetes v1.37, machine-controller-manager now puts such machines into a `Maintenance` phase instead of treating them as failed, and Gardener's health checks tolerate them ([gardener/machine-controller-manager#1190](https://github.com/gardener/machine-controller-manager/pull/1190), [gardener/gardener#16320](https://github.com/gardener/gardener/pull/16320)).
-A real producer of the condition for IronCore metal proved the contract end-to-end.
+A real producer of the condition for IronCore Metal proved the contract end-to-end.
 
 ![The main hall full of attendees working at their laptops](/blog/2026/11/images/hackathon/group-work-3.jpeg)
 
