@@ -109,6 +109,12 @@ export function generateEnhancedDocsSidebar(): Record<string, any> {
         ],
         collapsed: false,
       },
+      {
+        text: 'Get Started Locally',
+        link: 'getting-started/local/index.md',
+        items: [{ text: 'Deploy Gardener Locally', link: 'getting-started/local/setup/index.md' }],
+        collapsed: false,
+      },
       { text: 'Dashboard Documentation', link: 'dashboard/index.md' },
     ],
     collapsed: false,
@@ -149,16 +155,12 @@ export function generateEnhancedDocsSidebar(): Record<string, any> {
     collapsed: true,
   }
 
+  // Note: the local setup pages live under "Get Started" (Get Started Locally),
+  // not here, so every page has a single home in the sidebar.
   const internals: TaxonomySidebarItem = {
     text: 'For Developers',
     link: 'internals/index.md',
     items: [
-      {
-        text: 'Local Development Setup',
-        link: 'getting-started/local/index.md',
-        items: [{ text: 'Deploy Gardener Locally', link: 'getting-started/local/setup/index.md' }],
-        collapsed: true,
-      },
       gardenerTopic('concepts'),
       relocateItem(requirePath(sourceItems, 'getting-started/architecture')),
       relocateItem(requirePath(sourceItems, 'getting-started/ca-components')),
@@ -174,9 +176,16 @@ export function generateEnhancedDocsSidebar(): Record<string, any> {
     text: 'Manage & Troubleshoot Clusters',
     link: 'guides/index.md',
     items: [
+      // Quick answers and mistakes-to-avoid first.
       relocateItem(faq),
       relocateItem({ text: 'Common Pitfalls', link: 'getting-started/common-pitfalls.md' }),
-      ...(guides.items ?? []).map(relocateItem),
+      // Core day-2 operations, then advanced topics, then reference/optional.
+      relocateItem(requirePath(guides.items, 'guides/administer-shoots/')),
+      relocateItem(requirePath(guides.items, 'guides/client-tools/')),
+      relocateItem(requirePath(guides.items, 'guides/networking/')),
+      relocateItem(requirePath(guides.items, 'guides/monitoring-and-troubleshooting/')),
+      relocateItem(requirePath(guides.items, 'guides/high-availability/')),
+      relocateItem(requirePath(guides.items, 'guides/applications/')),
       { ...relocateItem(dashboard), text: 'Dashboard Guides' },
       relocateItem(gardenctl),
       ...(glossary ? [relocateItem(glossary)] : []),
