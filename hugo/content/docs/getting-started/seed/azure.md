@@ -25,6 +25,12 @@ next: false
 
 This guide turns a running Gardener landscape into one that can host Shoots on **Azure**: the Azure provider extension, the Azure `CloudProfile`, and a Seed on Azure. The same three-part pattern applies to the other providers — see the [Seed overview](/docs/getting-started/seed/) for the generic steps.
 
+> [!NOTE]
+> **How to read the examples.** The YAML blocks in this guide are templates, not ready-to-apply manifests: every value in `<angle brackets>` — including the `base64(<value>)` entries in the credentials `Secret` — must be replaced with a value from your own environment before you apply the block. Shell commands can be run as written, except where they refer to `virtual-garden.kubeconfig`, which must be the kubeconfig of your virtual Garden cluster.
+>
+> - `base64(<value>)` — replace with the base64 encoding of your value: `echo -n '<value>' | base64`.
+> - `<extension-version>` — the version tag of the extension chart you are deploying. See the [Version Skew Policy](/docs/deploy/operator-reference/version_skew_policy/#supported-gardener-extension-versions) for which versions are supported by your Gardener release, and use one consistent release for the operator and the extensions.
+
 ## What you need
 
 - An Azure subscription and an **Azure service principal** (application + client secret) — see [Creating a service principal](https://docs.microsoft.com/en-us/azure/active-directory/develop/howto-create-service-principal-portal).
@@ -44,10 +50,10 @@ metadata:
   namespace: garden
 type: Opaque
 data:
-  clientID: base64(client-id)
-  clientSecret: base64(client-secret)
-  subscriptionID: base64(subscription-id)
-  tenantID: base64(tenant-id)
+  clientID: base64(<client-id>)
+  clientSecret: base64(<client-secret>)
+  subscriptionID: base64(<subscription-id>)
+  tenantID: base64(<tenant-id>)
 ```
 
 ## Step 1: Deploy the Azure extension

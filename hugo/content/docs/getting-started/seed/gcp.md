@@ -25,6 +25,12 @@ next: false
 
 This guide turns a running Gardener landscape into one that can host Shoots on **Google Cloud**: the GCP provider extension, the GCP `CloudProfile`, and a Seed on GCP. The same three-part pattern applies to the other providers — see the [Seed overview](/docs/getting-started/seed/) for the generic steps.
 
+> [!NOTE]
+> **How to read the examples.** The YAML blocks in this guide are templates, not ready-to-apply manifests: every value in `<angle brackets>` — including the `base64(<value>)` entries in the credentials `Secret` — must be replaced with a value from your own environment before you apply the block. Shell commands can be run as written, except where they refer to `virtual-garden.kubeconfig`, which must be the kubeconfig of your virtual Garden cluster.
+>
+> - `base64(<value>)` — replace with the base64 encoding of your value: `echo -n '<value>' | base64`.
+> - `<extension-version>` — the version tag of the extension chart you are deploying. See the [Version Skew Policy](/docs/deploy/operator-reference/version_skew_policy/#supported-gardener-extension-versions) for which versions are supported by your Gardener release, and use one consistent release for the operator and the extensions.
+
 ## What you need
 
 - A GCP project with the **IAM API** and the **Cloud Resource Manager API** enabled.
@@ -49,7 +55,7 @@ metadata:
   namespace: garden
 type: Opaque
 data:
-  serviceaccount.json: base64(service-account-json-key)
+  serviceaccount.json: base64(<service-account-json-key>)
 ```
 
 For the Seed's **backup** bucket, the service account additionally needs the `Storage Admin` role at the project level (or at least `resourcemanager.projects.get` plus storage permissions) — see the [GCP backup secret example](https://github.com/gardener/gardener-extension-provider-gcp/blob/master/example/30-etcd-backup-secret.yaml).

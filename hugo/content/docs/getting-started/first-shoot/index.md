@@ -52,6 +52,9 @@ metadata:
 
 The Shoot needs credentials to create its own infrastructure (VPC, nodes, load balancers). Create a secret with the provider credentials and a `CredentialsBinding` that references it — in the project namespace. For AWS (the other providers follow the same pattern, see each provider's usage docs):
 
+> [!NOTE]
+> **How to read the examples.** The YAML block is a template, not a ready-to-apply manifest: `base64(<value>)` must be replaced with the base64 encoding of your credential value — `echo -n '<value>' | base64`.
+
 ```yaml
 apiVersion: v1
 kind: Secret
@@ -60,8 +63,8 @@ metadata:
   namespace: garden-myteam
 type: Opaque
 data:
-  accessKeyID: base64(access-key-id)
-  secretAccessKey: base64(secret-access-key)
+  accessKeyID: base64(<access-key-id>)
+  secretAccessKey: base64(<secret-access-key>)
 ---
 apiVersion: security.gardener.cloud/v1alpha1
 kind: CredentialsBinding
