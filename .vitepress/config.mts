@@ -64,7 +64,22 @@ export default withMermaid(defineConfig({
     await generateAliasRedirects(siteConfig)
   },
   sitemap: {
-    hostname: 'https://gardener.cloud'
+    // The production deployment targets the official domain. Staging builds
+    // (Netlify preview/branch deploys) set DOCS_SITEMAP_HOSTNAME to their own
+    // URL so their sitemap.xml does not advertise URLs that are not served
+    // there.
+    hostname: process.env.DOCS_SITEMAP_HOSTNAME || 'https://gardener.cloud'
+  },
+  // VitePress 1.6: transformHead receives a context object and its return
+  // value is merged over the existing head tags.
+  transformHead(ctx: any) {
+    // Staging deployments duplicate the official site's content under
+    // different URLs; keep search engines off them. Production builds
+    // (default, no env var) stay indexable.
+    if (process.env.DOCS_NOINDEX === 'true') {
+      return [['meta', { name: 'robots', content: 'noindex, nofollow' }]]
+    }
+    return undefined
   },
   rewrites(id) {
     return rewriteDocsPagePath(id)
