@@ -9,7 +9,7 @@ export const STATIC_REDIRECTS: Record<string, string> = {
   // Typos and a stray trailing dash observed in the wild.
   '/docs/dasboard/automated-resource-management/': '/docs/dashboard/automated-resource-management/',
   '/docs/dashoard/automated-resource-management/': '/docs/dashboard/automated-resource-management/',
-  '/docs/gardener/shoot-/': '/docs/gardener/shoot/',
+  '/docs/gardener/shoot-/': '/docs/capabilities/shoots/',
 
   // Hugo /docs/gardener/* dev docs moved under /contribute/gardener/*.
   '/docs/gardener/autoscaling-specifics-for-components/': '/contribute/gardener/autoscaling-specifics-for-components/',
@@ -72,35 +72,35 @@ export const STATIC_REDIRECTS: Record<string, string> = {
   '/blog/2018/_print/': '/blog/2018/',
   '/blog/2025/04/_print/': '/blog/2025/04/',
   '/blog/2025/05/_print/': '/blog/2025/05/',
-  '/docs/extensions/container-runtime-extensions/gardener-extension-runtime-gvisor/_print/': '/docs/extensions/container-runtime-extensions/gardener-extension-runtime-gvisor/',
-  '/docs/extensions/network-extensions/gardener-extension-networking-calico/_print/': '/docs/extensions/network-extensions/gardener-extension-networking-calico/',
-  '/docs/extensions/os-extensions/_print/': '/docs/extensions/os-extensions/',
-  '/docs/extensions/others/gardener-extension-registry-cache/_print/': '/docs/extensions/others/gardener-extension-registry-cache/',
-  '/docs/gardener/_print/': '/docs/gardener/',
-  '/docs/gardener/concepts/_print/': '/docs/gardener/concepts/',
-  '/docs/gardener/monitoring/_print/': '/docs/gardener/monitoring/',
-  '/docs/gardener/security/_print/': '/docs/gardener/security/',
+  '/docs/extensions/container-runtime-extensions/gardener-extension-runtime-gvisor/_print/': '/docs/integrations/extensions/container-runtime-extensions/gardener-extension-runtime-gvisor/',
+  '/docs/extensions/network-extensions/gardener-extension-networking-calico/_print/': '/docs/integrations/extensions/network-extensions/gardener-extension-networking-calico/',
+  '/docs/extensions/os-extensions/_print/': '/docs/integrations/extensions/os-extensions/',
+  '/docs/extensions/others/gardener-extension-registry-cache/_print/': '/docs/integrations/extensions/others/gardener-extension-registry-cache/',
+  '/docs/gardener/_print/': '/docs/deploy/gardener-reference/',
+  '/docs/gardener/concepts/_print/': '/docs/internals/concepts/',
+  '/docs/gardener/monitoring/_print/': '/docs/capabilities/observability/operator-reference/',
+  '/docs/gardener/security/_print/': '/docs/capabilities/security/',
   '/docs/getting-started/_print/': '/docs/getting-started/',
   '/docs/glossary/_print/': '/docs/glossary/',
   '/docs/guides/applications/insecure-configuration/_print/': '/docs/guides/applications/insecure-configuration/',
   '/docs/guides/networking/_print/': '/docs/guides/networking/',
-  '/docs/other-components/_print/': '/docs/other-components/',
-  '/docs/other-components/dependency-watchdog/concepts/_print/': '/docs/other-components/dependency-watchdog/concepts/',
-  '/docs/other-components/etcd-druid/_print/': '/docs/other-components/etcd-druid/',
-  '/docs/other-components/machine-controller-manager/documents/_print/': '/docs/other-components/machine-controller-manager/documents/',
+  '/docs/other-components/_print/': '/docs/internals/components/',
+  '/docs/other-components/dependency-watchdog/concepts/_print/': '/docs/internals/components/dependency-watchdog/concepts/',
+  '/docs/other-components/etcd-druid/_print/': '/docs/internals/components/etcd-druid/',
+  '/docs/other-components/machine-controller-manager/documents/_print/': '/docs/internals/components/machine-controller-manager/documents/',
 
   // Extension docs dropped the intermediate /docs/ segment when aggregated.
-  '/docs/extensions/others/gardener-extension-shoot-dns-service/docs/usage/dns_providers/': '/docs/extensions/others/gardener-extension-shoot-dns-service/dns_providers/',
-  '/docs/other-components/machine-controller-manager/docs/faq/': '/docs/other-components/machine-controller-manager/faq/',
+  '/docs/extensions/others/gardener-extension-shoot-dns-service/docs/usage/dns_providers/': '/docs/integrations/extensions/others/gardener-extension-shoot-dns-service/dns_providers/',
+  '/docs/other-components/machine-controller-manager/docs/faq/': '/docs/internals/components/machine-controller-manager/faq/',
 
   // Concept/dev docs moved out of /docs/gardener/* when aggregated (observed 404s, 7d Plausible).
-  '/docs/concepts/': '/docs/gardener/concepts/',
-  '/docs/gardener/concepts/gardener/': '/docs/gardener/concepts/',
-  '/docs/gardener/concepts/managed-seed/': '/docs/gardener/managed_seed/',
-  '/docs/gardener/concepts/worker/': '/docs/gardener/extensions/resources/worker/',
+  '/docs/concepts/': '/docs/internals/concepts/',
+  '/docs/gardener/concepts/gardener/': '/docs/internals/concepts/',
+  '/docs/gardener/concepts/managed-seed/': '/docs/deploy/gardener-reference/managed_seed/',
+  '/docs/gardener/concepts/worker/': '/docs/internals/extensions/resources/worker/',
   '/docs/gardener/defaulting/': '/contribute/developer-starter-kit/defaulting/',
   '/docs/gardener/kubernetes-clients/': '/contribute/developer-starter-kit/kubernetes-clients/',
-  '/docs/gardener/storage/': '/docs/gardener/advanced/csi_components/',
+  '/docs/gardener/storage/': '/docs/internals/advanced/csi_components/',
   '/docs/dashboard/architecture/': '/contribute/dashboard/architecture/',
   '/docs/gardener/autoscaling/shoot_pod_autoscaling_best_practices/': '/docs/guides/applications/shoot-pod-autoscaling-best-practices/',
 
@@ -109,17 +109,17 @@ export const STATIC_REDIRECTS: Record<string, string> = {
   '/community/community-bio/': '/community/',
 
   // Hugo /docs/gardener/{usage,operations,...}/* were flattened or moved under /shoot/.
-  '/docs/gardener/observability/logging/': '/docs/gardener/logging/',
-  '/docs/gardener/operations/configuration/': '/docs/gardener/configuration/',
-  '/docs/gardener/operations/istio/': '/docs/gardener/istio/',
-  '/docs/gardener/operations/managed_seed/': '/docs/gardener/managed_seed/',
-  '/docs/gardener/operations/seed_settings/': '/docs/gardener/seed_settings/',
-  '/docs/gardener/operations/topology_aware_routing/': '/docs/gardener/topology_aware_routing/',
-  '/docs/gardener/operations/trusted-tls-for-control-planes/': '/docs/gardener/trusted-tls-for-control-planes/',
-  '/docs/gardener/shoot_operations/shoot_purposes/': '/docs/gardener/shoot/shoot_purposes/',
-  '/docs/gardener/usage/managed_seed/': '/docs/gardener/managed_seed/',
-  '/docs/gardener/usage/shoot/shoot_scheduling_profiles/': '/docs/gardener/shoot/shoot_scheduling_profiles/',
-  '/docs/gardener/usage/trusted-tls-for-control-planes/': '/docs/gardener/trusted-tls-for-control-planes/',
+  '/docs/gardener/observability/logging/': '/docs/deploy/gardener-reference/logging/',
+  '/docs/gardener/operations/configuration/': '/docs/deploy/gardener-reference/configuration/',
+  '/docs/gardener/operations/istio/': '/docs/deploy/gardener-reference/istio/',
+  '/docs/gardener/operations/managed_seed/': '/docs/deploy/gardener-reference/managed_seed/',
+  '/docs/gardener/operations/seed_settings/': '/docs/deploy/gardener-reference/seed_settings/',
+  '/docs/gardener/operations/topology_aware_routing/': '/docs/deploy/gardener-reference/topology_aware_routing/',
+  '/docs/gardener/operations/trusted-tls-for-control-planes/': '/docs/deploy/gardener-reference/trusted-tls-for-control-planes/',
+  '/docs/gardener/shoot_operations/shoot_purposes/': '/docs/capabilities/shoots/shoot_purposes/',
+  '/docs/gardener/usage/managed_seed/': '/docs/deploy/gardener-reference/managed_seed/',
+  '/docs/gardener/usage/shoot/shoot_scheduling_profiles/': '/docs/capabilities/shoots/shoot_scheduling_profiles/',
+  '/docs/gardener/usage/trusted-tls-for-control-planes/': '/docs/deploy/gardener-reference/trusted-tls-for-control-planes/',
 }
 
 export type PrefixRedirect = {
@@ -131,8 +131,9 @@ export type PrefixRedirect = {
 export const PREFIX_REDIRECTS: PrefixRedirect[] = [
   { from: '/docs/proposals/*', to: 'https://github.com/gardener/enhancements/tree/main/geps' },
   { from: '/documentation/*', to: '/docs/:splat' },
-  // Old top-level API reference path gained a /docs/gardener/ prefix when aggregated.
-  { from: '/api-reference/*', to: '/docs/gardener/api-reference/:splat' },
+  // Old top-level API reference path; the section now lives under the
+  // "For Developers" area after the audience-based reorganization.
+  { from: '/api-reference/*', to: '/docs/internals/api-reference/:splat' },
   // Retired Hugo tutorial tree with no 1:1 successor; land on the guides section.
   { from: '/050-tutorials/*', to: '/docs/guides/' },
 ]
