@@ -12,6 +12,36 @@ next: false
 
 Create and manage Kubernetes clusters on your organization's Gardener landscape. Gardener calls each workload cluster a **Shoot**.
 
+## Find your path
+
+<CardGrid :cards="[
+  {
+    title: 'Evaluating Gardener',
+    details: 'Start here: what Garden, Seed, and Shoot mean and how the pieces fit together — no setup required.',
+    link: '/docs/getting-started/introduction/'
+  },
+  {
+    title: 'Deploying your first environment',
+    details: 'From an empty Kubernetes cluster to a running landscape: install Gardener, register a Seed, create a Shoot.',
+    link: '/docs/getting-started/'
+  },
+  {
+    title: 'Creating and operating clusters',
+    details: 'Using an existing landscape: projects, Shoots, kubeconfigs, and day-to-day cluster management.',
+    link: '/docs/getting-started/cloud/'
+  },
+  {
+    title: 'Operating a Gardener landscape',
+    details: 'Platform administration: deployment, configuration, Seeds, upgrades, and the operator reference.',
+    link: '/docs/deploy/'
+  },
+  {
+    title: 'Extending and contributing',
+    details: 'Architecture, API reference, extension contracts, and local development.',
+    link: '/docs/internals/'
+  }
+]"/>
+
 ## Get started
 
 If you already have Gardener access, follow these steps to create and connect to your first cluster.
