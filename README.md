@@ -108,7 +108,7 @@ never mixed up:
 | What you see | Meaning |
 |---|---|
 | **Last updated: \<date\>** | LOCAL content: the date of the last commit to that file in this repository. |
-| **Last synchronized: \<date\>** | Aggregated (MANAGED) content: the date the aggregation run last wrote this file into the repository. This is a *synchronization* date — it does **not** say when the content was edited upstream or that the procedure was validated. |
+| **Last synchronized: \<date\>** | Aggregated (MANAGED) content: the date the aggregation last wrote a *change* to this file — a sync run that finds no change does not advance it. This is a *synchronization* date: it does **not** say when the content was edited upstream or that the procedure was validated. |
 | **Validated against \<version\>** | Optional. Shown only when a maintainer has set the `validatedAgainst` frontmatter field. Records the Gardener release a procedure was actually tested against. Never assume it: add it only after you have verified the steps. |
 
 `validatedAgainst` is opt-in frontmatter, for example:
