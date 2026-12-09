@@ -14,7 +14,7 @@ tags:
 aliases: ["/blog/2026/12/09/relocating-etcd-backup-buckets-to-a-new-provider-or-region"]
 ---
 
-Every `Seed` and every virtual garden backs up its etcd data to a `BackupBucket`. Until now, the backup configuration was effectively fixed once chosen: the provider and region of a `BackupBucket` are immutable, and so was the backup configuration of the `Seed` or `Garden` itself. Operators who wanted to move their etcd backups — for example to a different region for data residency reasons, or to a different infrastructure provider altogether — had no straightforward way to do so.
+Every `Seed` and every virtual garden can back up its etcd data to a `BackupBucket`. Until now, the backup configuration was effectively fixed once chosen: the provider and region of a `BackupBucket` are immutable, and so was the backup configuration of the `Seed` or `Garden` itself. Operators who wanted to move their etcd backups — for example to a different region for data residency reasons, or to a different infrastructure provider altogether — had no straightforward way to do so.
 
 With Gardener `v1.156`, the backup target of a `Seed`, a virtual `Garden`, or a self-hosted `Shoot` can now be relocated.
 
