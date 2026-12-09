@@ -63,8 +63,8 @@ Relocation rolls the etcd `Pod`. In the rare case that its data is corrupted in 
 
 ## Learn More
 
-- [Recording of the demo in the Gardener Review Meeting (`v1.156`)](https://youtu.be/Mxt93oAHImk?t=1264)
 - [Documentation: Relocating a Backup Bucket](https://github.com/gardener/gardener/blob/master/docs/operations/relocating-backup-buckets.md)
+- [Recording of the demo in the Gardener Review Meeting (`v1.156`)](https://youtu.be/Mxt93oAHImk?t=1264)
 - [Pull request gardener/gardener#16127](https://github.com/gardener/gardener/pull/16127)
 - [Issue gardener/gardener#13579](https://github.com/gardener/gardener/issues/13579)
 - [2026 Review Meetings](https://gardener.cloud/community/review-meetings/2026-reviews/)
