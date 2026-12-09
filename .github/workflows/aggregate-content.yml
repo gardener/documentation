@@ -206,10 +206,14 @@ jobs:
           body="Automated content aggregation. Review the diff and merge."
           number="$(gh pr list --head bot/content-aggregation --base "$GITHUB_REF_NAME" --state open --json number --jq '.[].number')"
           if [ -z "$number" ]; then
-            gh pr create --base "$GITHUB_REF_NAME" --head bot/content-aggregation --title "$title" --body "$body"
+            url="$(gh pr create --base "$GITHUB_REF_NAME" --head bot/content-aggregation --title "$title" --body "$body")"
+            number="${url##*/}"
           else
             gh api -X PATCH "repos/${GITHUB_REPOSITORY}/pulls/${number}" -f title="$title" -f body="$body"
           fi
+          # Applied on every run (idempotent) so an existing PR gets them too.
+          # REST instead of `gh pr edit --add-label` for the same Projects-classic reason.
+          gh api -X POST "repos/${GITHUB_REPOSITORY}/issues/${number}/labels" -f "labels[]=kind/task" -f "labels[]=ok-to-test" >/dev/null
 
       # A green build means any prior failure alarm is resolved. Close the open
       # alarm issue so a stale alarm never lingers. Idempotent: no-op when none
