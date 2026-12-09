@@ -28,7 +28,7 @@ next: false
 
 ## Overview
 
-This guide walks you through the installation of the latest version of Knative using pre-built images on a [Gardener](https://gardener.cloud) created cluster environment. To set up your own Gardener, see the [documentation](/docs/gardener/) or have a look at the [landscape-setup-template](https://github.com/gardener/landscape-setup-template) project. To learn more about this open source project, read the [blog on kubernetes.io](https://kubernetes.io/blog/2018/05/17/gardener/).
+This guide walks you through the installation of the latest version of Knative using pre-built images on a [Gardener](https://gardener.cloud) created cluster environment. To set up your own Gardener, see the [documentation](/docs/deploy/gardener-reference/) or have a look at the [landscape-setup-template](https://github.com/gardener/landscape-setup-template) project. To learn more about this open source project, read the [blog on kubernetes.io](https://kubernetes.io/blog/2018/05/17/gardener/).
 
 ## Prerequisites
 

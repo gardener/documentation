@@ -48,7 +48,7 @@ The next sections will explore those components in detail.
 > ![data-flow-monitoring-3](/docs/getting-started/observability/images/data-flow-monitoring-3.webp)
 
 > [!NOTE]
-> Gardener only provides a monitoring stack if the cluster is not of `purpose: testing`. For more information, see [Shoot Cluster Purpose](/docs/gardener/shoot/shoot_purposes/).
+> Gardener only provides a monitoring stack if the cluster is not of `purpose: testing`. For more information, see [Shoot Cluster Purpose](/docs/capabilities/shoots/shoot_purposes/).
 
 Logs or metrics are kept up to 14 days or when a configured space limit is reached.
 
@@ -120,7 +120,7 @@ Here are some examples of helpful queries:
 
 Choose `Help >` in order to see what options exist to filter the results.
 
-For more information on how to retrieve Kubernetes events from the past, see [How to Access Logs](/docs/gardener/logging/#how-to-access-the-logs).
+For more information on how to retrieve Kubernetes events from the past, see [How to Access Logs](/docs/deploy/gardener-reference/logging/#how-to-access-the-logs).
 
 ## Detailed View
 

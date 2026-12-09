@@ -41,7 +41,7 @@ spec:
       - john.doe@example.com
 ```
 
-For more information, see [Alerting](/docs/gardener/monitoring/alerting/).
+For more information, see [Alerting](/docs/capabilities/observability/operator-reference/alerting/).
 
 ### Custom Alerts — Federation
 

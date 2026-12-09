@@ -1,6 +1,6 @@
 ---
 title: Gardener Projects
-weight: 3
+weight: 40
 prev: false
 next: false
 ---
@@ -38,7 +38,7 @@ In Gardener, a user can have one of five different roles: `viewer`, `admin`, `ua
 
 Projects are reconciled by Gardener's project-controller, a component of Gardener's controller manager. The status of the last reconciliation, along with any potential failures, is recorded in the project's `status` field.
 
-For more information, see [Projects](/docs/gardener/project/projects/).
+For more information, see [Projects](/docs/capabilities/projects/projects/).
 
 In case you are interested, you can also view the source code for:
 

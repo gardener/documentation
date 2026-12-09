@@ -5,6 +5,7 @@ import fs from 'node:fs/promises'
 import matter from 'gray-matter'
 import path from 'path'
 
+import { rewriteDocsPagePath } from '../theme/utils/docs-routes.ts'
 import { STATIC_REDIRECTS, PREFIX_REDIRECTS } from './redirects.ts'
 export type { PrefixRedirect } from './redirects.ts'
 
@@ -193,12 +194,23 @@ export async function collectAliasEntries(srcDir: string, basePath: string): Pro
   const markdownFiles = await collectMarkdownFiles(srcDir)
   const redirects = new Map<string, AliasEntry>()
   const warnings: string[] = []
-  const canonicalRoutes = new Set(
+  const routes = new Map(
     markdownFiles.map((markdownFile) => {
       const sourcePath = path.relative(srcDir, markdownFile).replace(/\\/g, '/')
-      return normalizeUrlPath(toRoutePath(sourcePath)).toLowerCase()
+      return [toRoutePath(sourcePath), toRoutePath(rewriteDocsPagePath(sourcePath))]
     }),
   )
+  const canonicalRoutes = new Set(Array.from(routes.values(), route => route.toLowerCase()))
+
+  for (const [aliasPath, routePath] of routes) {
+    const aliasKey = aliasPath.toLowerCase()
+    if (canonicalRoutes.has(aliasKey)) continue
+    redirects.set(aliasKey, {
+      aliasPath,
+      sourcePath: 'VitePress rewrites',
+      targetPath: normalizeTargetUrl(routePath, basePath),
+    })
+  }
 
   const CONCURRENCY = 32
   for (let i = 0; i < markdownFiles.length; i += CONCURRENCY) {
@@ -216,7 +228,8 @@ export async function collectAliasEntries(srcDir: string, basePath: string): Pro
       if (aliases.length === 0) continue
 
       const sourcePath = path.relative(srcDir, markdownFile).replace(/\\/g, '/')
-      const routePath = normalizeUrlPath(toRoutePath(sourcePath))
+      const originalRoute = toRoutePath(sourcePath)
+      const routePath = routes.get(originalRoute) ?? originalRoute
       const targetPath = normalizeTargetUrl(routePath, basePath)
 
       for (const alias of aliases) {
@@ -226,7 +239,7 @@ export async function collectAliasEntries(srcDir: string, basePath: string): Pro
         if (canonicalRoutes.has(aliasKey)) {
           const isAncestorOnIndex =
             /(?:^|\/)_?index\.md$/i.test(sourcePath) &&
-            routePath.toLowerCase().startsWith(aliasKey)
+            originalRoute.toLowerCase().startsWith(aliasKey)
           if (aliasKey !== routePath.toLowerCase() && !isAncestorOnIndex) {
             warnings.push(`Skipping alias "${normalizedAlias}" in "${sourcePath}" because it matches an existing page route.`)
           }
@@ -235,6 +248,7 @@ export async function collectAliasEntries(srcDir: string, basePath: string): Pro
 
         const existing = redirects.get(aliasKey)
         if (existing && existing.targetPath !== targetPath) {
+          if (existing.sourcePath === 'VitePress rewrites') continue
           warnings.push(`Skipping duplicate alias "${normalizedAlias}" in "${sourcePath}". Already mapped to "${existing.targetPath}" by "${existing.sourcePath}".`)
           continue
         }
@@ -247,7 +261,7 @@ export async function collectAliasEntries(srcDir: string, basePath: string): Pro
   for (const [rawAlias, rawTarget] of Object.entries(STATIC_REDIRECTS)) {
     const normalizedAlias = normalizeUrlPath(rawAlias)
     const aliasKey = normalizedAlias.toLowerCase()
-    const targetPath = normalizeTargetUrl(rawTarget, basePath)
+    const targetPath = normalizeTargetUrl(routes.get(normalizeUrlPath(rawTarget)) ?? rawTarget, basePath)
 
     if (canonicalRoutes.has(aliasKey)) {
       warnings.push(`Skipping static redirect "${normalizedAlias}" because it matches an existing page route.`)
@@ -410,6 +424,11 @@ export function createAliasRedirectDevPlugin(srcDir: string, basePath: string) {
 
         void (async () => {
           const requestUrl = new URL(req.url, 'http://localhost')
+          if (requestUrl.pathname.toLowerCase().endsWith('.md')) {
+            next()
+            return
+          }
+
           const pathWithoutBase = stripBasePath(requestUrl.pathname, basePath)
           if (!pathWithoutBase) {
             next()
