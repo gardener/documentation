@@ -2,8 +2,14 @@
     command = "make ci-build"
     publish = ".vitepress/dist"
 
+# Preview deploys are staging: their sitemap must use the preview URL (not the
+# production domain) and the pages must not be indexed, so they never compete
+# with the official site for search rankings. DEPLOY_URL is provided by Netlify.
 [context.deploy-preview]
-    command = "make ci-build-preview"
+    command = "DOCS_NOINDEX=true DOCS_SITEMAP_HOSTNAME=$DEPLOY_URL make ci-build-preview"
+
+[context.branch-deploy]
+    command = "DOCS_NOINDEX=true DOCS_SITEMAP_HOSTNAME=$DEPLOY_URL make ci-build"
 
 # Proxy Plausible event endpoint through our own domain to avoid adblockers.
 # https://plausible.io/docs/proxy/guides/netlify
