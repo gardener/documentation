@@ -6,9 +6,11 @@ matches := []
 ignored := []
 
 fence_found := text.re_find("(?s)```.*?```", scope, -1)
+fence_ranges := []
 if !is_undefined(fence_found) {
     for g in fence_found {
         ignored = append(ignored, {s: g[0].begin, e: g[0].end})
+        fence_ranges = append(fence_ranges, {s: g[0].begin, e: g[0].end})
     }
 }
 
@@ -19,10 +21,37 @@ if !is_undefined(code_found) {
     }
 }
 
-bt_found := text.re_find("`[^`]+`", scope, -1)
-if !is_undefined(bt_found) {
-    for g in bt_found {
-        ignored = append(ignored, {s: g[0].begin, e: g[0].end})
+// Inline backtick spans: pair backtick positions in document order, skipping
+// any backtick inside a fenced code block. A single-document regex such as
+// `[^`]+` would let the fence backticks (```) shift the pairing of inline
+// spans that appear after a code block, producing false positives.
+in_fence := func(pos) {
+    for r in fence_ranges {
+        if pos >= r.s && pos < r.e {
+            return true
+        }
+    }
+    return false
+}
+
+tick_found := text.re_find("`", scope, -1)
+if !is_undefined(tick_found) {
+    in_span := false
+    span_start := 0
+    for g in tick_found {
+        pos := g[0].begin
+        if in_fence(pos) {
+            continue
+        }
+        if in_span {
+            if pos - span_start >= 2 {
+                ignored = append(ignored, {s: span_start, e: pos + 1})
+            }
+            in_span = false
+        } else {
+            in_span = true
+            span_start = pos
+        }
     }
 }
 
