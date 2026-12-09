@@ -25,11 +25,17 @@ next: false
 
 This guide turns a running Gardener landscape into one that can host Shoots on **OpenStack**: the OpenStack provider extension, the OpenStack `CloudProfile`, and a Seed on OpenStack. The same three-part pattern applies to the other providers — see the [Seed overview](/docs/getting-started/seed/) for the generic steps. OpenStack is the provider used in the [landscape setup reference](/docs/deploy/operator-reference/setup_gardener/), so everything here fits together.
 
+> [!NOTE]
+> **How to read the examples.** The YAML blocks in this guide are templates, not ready-to-apply manifests: every value in `<angle brackets>` — including the `base64(<value>)` entries in the credentials `Secret` — must be replaced with a value from your own environment before you apply the block. Shell commands can be run as written, except where they refer to `virtual-garden.kubeconfig`, which must be the kubeconfig of your virtual Garden cluster.
+>
+> - `base64(<value>)` — replace with the base64 encoding of your value: `echo -n '<value>' | base64`.
+> - `<extension-version>` — the version tag of the extension chart you are deploying. See the [Version Skew Policy](/docs/deploy/operator-reference/version_skew_policy/#supported-gardener-extension-versions) for which versions are supported by your Gardener release, and use one consistent release for the operator and the extensions.
+
 ## What you need
 
 - An OpenStack tenant with **Keystone** credentials — either username/password or (recommended) [application credentials](https://docs.openstack.org/keystone/latest/user/application_credentials.html).
 - A Kubernetes cluster that becomes the Seed (in your OpenStack deployment or elsewhere), or an existing landscape.
-- A **floating IP pool** (and ideally a load-balancer provider such as HAProxy/Neutron LBaaS) available to the Seed.
+- A **floating IP pool** available to the Seed, and **Octavia** — the OpenStack load-balancing service that superseded the long-deprecated Neutron LBaaS (HAProxy) service — with the **Amphora** provider driver (the default), or the **OVN** driver if your OpenStack uses OVN networking.
 - A DNS provider — [Designate](https://openstack.org/designate) if you use it (type `openstack-designate`).
 - Object storage (Swift) for the Seed's backup bucket.
 
@@ -45,14 +51,14 @@ metadata:
   namespace: garden
 type: Opaque
 data:
-  domainName: base64(domain-name)
-  tenantName: base64(tenant-name)
+  domainName: base64(<domain-name>)
+  tenantName: base64(<tenant-name>)
   # either username/password ...
-  username: base64(user-name)
-  password: base64(password)
+  username: base64(<user-name>)
+  password: base64(<password>)
   # ... or application credentials
-  # applicationCredentialID: base64(app-credential-id)
-  # applicationCredentialSecret: base64(app-credential-secret)
+  # applicationCredentialID: base64(<app-credential-id>)
+  # applicationCredentialSecret: base64(<app-credential-secret>)
 ```
 
 ## Step 1: Deploy the OpenStack extension
@@ -167,12 +173,13 @@ spec:
       floatingPools:
       - name: fp-pool-1
       loadBalancerProviders:
-      - name: haproxy
+      - name: amphora    # Octavia with the Amphora provider driver (recommended default)
 ```
 
 Notes:
 
 - `keystoneURL` is **required** (or use `keystoneURLs[]` with per-region URLs).
+- `loadBalancerProviders` constrains the Shoot's `loadBalancerProvider`. Use `amphora` (recommended — Octavia's default provider driver; each load balancer runs in a dedicated Amphora VM) or `ovn` on OVN-based networks. The `haproxy` name that older docs still use — including in the OpenStack usage documentation — is the legacy spelling from the Neutron-LBaaS era: the `cloud-provider-openstack` versions Gardener deploys log a warning for it. If you use it anyway, keep the same provider name in the CloudProfile constraint and in every Shoot.
 - Prefer **image IDs** over image names; the name fallback only works for amd64 and is discouraged.
 - Optional knobs: `dnsServers`, `requestTimeout`, `serverGroupPolicies`, `storageClasses` (Cinder volume types), `useSNAT`, region-specific floating pools — all documented in the [OpenStack operations documentation](/docs/integrations/extensions/infrastructure-extensions/gardener-extension-provider-openstack/operations/), including the newer `machineCapabilities` format.
 

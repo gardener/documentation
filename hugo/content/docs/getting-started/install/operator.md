@@ -85,6 +85,9 @@ Gardener is provider-agnostic and relies on **extensions**. Every landscape need
 
 Extensions are described with `Extension` resources in the **runtime cluster**; the operator deploys them into the runtime cluster and registers them with the virtual Garden. The gardener repository ships [example `Extension` and `Garden` manifests](https://github.com/gardener/gardener/tree/master/example/operator) you can start from. A minimal AWS extension looks like this (see the per-provider [Seed guides](/docs/getting-started/seed/) for the matching manifest):
 
+> [!NOTE]
+> **How to read the examples.** The YAML block is a template, not a ready-to-apply manifest: replace every value in `<angle brackets>` with a value from your own environment. `<extension-version>` is the version tag of the extension chart you are deploying — see the [Version Skew Policy](/docs/deploy/operator-reference/version_skew_policy/#supported-gardener-extension-versions) for which versions are supported by your Gardener release.
+
 ```yaml
 apiVersion: operator.gardener.cloud/v1alpha1
 kind: Extension
