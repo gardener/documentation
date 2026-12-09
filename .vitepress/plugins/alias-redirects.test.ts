@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url'
 import {
   collectAliasEntries,
   collectMarkdownFiles,
+  createRedirectHtml,
   matchPrefixRedirect,
   normalizeTargetUrl,
   buildNetlifyRedirects,
@@ -60,6 +61,19 @@ test('collectAliasEntries resolves smoke-test redirects with zero warnings', asy
   assert.equal(target('/docs/gardener/shoot-/'), '/docs/capabilities/shoots/')
   assert.equal(target('/about/'), '/')
   assert.equal(target('/hardend_shoots_report.html'), '/hardened_shoots_report.html')
+})
+
+test('createRedirectHtml omits robots meta by default and adds noindex when requested', () => {
+  const plain = createRedirectHtml('/docs/guides/glossary/')
+  assert.doesNotMatch(plain, /name="robots"/)
+
+  const staged = createRedirectHtml('/docs/guides/glossary/', true)
+  assert.match(staged, /<meta name="robots" content="noindex, nofollow">/)
+  // The redirect itself must be intact in both variants.
+  for (const html of [plain, staged]) {
+    assert.match(html, /<meta http-equiv="refresh" content="0; url=\/docs\/guides\/glossary\/">/)
+    assert.match(html, /<link rel="canonical" href="\/docs\/guides\/glossary\/">/)
+  }
 })
 
 test('buildNetlifyRedirects emits forced 301s for aliases and prefix rules', () => {

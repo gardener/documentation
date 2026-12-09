@@ -16,15 +16,18 @@ export type AliasEntry = {
   targetPath: string
 }
 
-const createRedirectHtml = (targetPath: string) => {
+export const createRedirectHtml = (targetPath: string, noindex = false) => {
   const escapedTarget = escapeHtml(targetPath)
   const serializedTarget = JSON.stringify(targetPath).replace(/</g, '\\u003c')
+  // Redirect stubs carry no content of their own; on staging builds they must
+  // not be indexed either (same DOCS_NOINDEX switch as transformHead in config.mts).
+  const robotsMeta = noindex ? '\n    <meta name="robots" content="noindex, nofollow">' : ''
 
   return `<!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8">
-    <title>Redirecting...</title>
+    <title>Redirecting...</title>${robotsMeta}
     <meta http-equiv="refresh" content="0; url=${escapedTarget}">
     <link rel="canonical" href="${escapedTarget}">
     <script defer data-domain="gardener.cloud" data-api="/pa/event" src="/pa/script.js"></script>
@@ -313,7 +316,7 @@ export async function generateAliasRedirects(siteConfig: SiteConfig): Promise<vo
     }
 
     await fs.mkdir(path.dirname(redirectFilePath), { recursive: true })
-    await fs.writeFile(redirectFilePath, createRedirectHtml(redirect.targetPath), 'utf8')
+    await fs.writeFile(redirectFilePath, createRedirectHtml(redirect.targetPath, process.env.DOCS_NOINDEX === 'true'), 'utf8')
     writtenAliases.push({ aliasPath, redirect })
   }
 
