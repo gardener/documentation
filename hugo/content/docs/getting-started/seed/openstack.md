@@ -35,9 +35,29 @@ This guide turns a running Gardener landscape into one that can host Shoots on *
 
 - An OpenStack tenant with **Keystone** credentials — either username/password or (recommended) [application credentials](https://docs.openstack.org/keystone/latest/user/application_credentials.html).
 - A Kubernetes cluster that becomes the Seed (in your OpenStack deployment or elsewhere), or an existing landscape.
-- A **floating IP pool** available to the Seed, and **Octavia** — the OpenStack load-balancing service that superseded the long-deprecated Neutron LBaaS (HAProxy) service — with the **Amphora** provider driver (the default), or the **OVN** driver if your OpenStack uses OVN networking.
+- A **floating IP pool** available to the Seed, and **Octavia** — the OpenStack load-balancing service that superseded the long-deprecated Neutron LBaaS (HAProxy) service. Octavia must expose a provider driver that Gardener's OpenStack extension supports — **Amphora** (the most common) or **OVN**; which one is available depends on your Octavia deployment and its configuration.
 - A DNS provider — [Designate](https://openstack.org/designate) if you use it (type `openstack-designate`).
 - Object storage (Swift) for the Seed's backup bucket.
+
+### Preflight checks
+
+Run these against your OpenStack deployment before you deploy anything, so environment gaps surface early:
+
+```bash
+# Octavia is enabled and which provider drivers (flavors) it exposes
+openstack load balancer flavor list
+
+# The floating IP pool you plan to give the Seed exists in your tenant
+openstack floating ip pool list
+
+# The machine-image ID you plan to put in the CloudProfile exists
+openstack image list
+
+# The Keystone endpoint your credentials point at is reachable
+curl -s https://keystone-url/v3/ | head
+```
+
+If `openstack load balancer flavor list` shows no flavors, ask your OpenStack administrators to confirm Octavia is enabled and its flavors are visible to your role — nothing in this guide works without a load-balancer provider driver.
 
 ### Seed credentials
 
@@ -166,7 +186,7 @@ spec:
       versions:
       - version: 1877.5.0
         regions:
-        - name: europe
+        - name: europe-1
           id: "1234-amd64"     # the image ID in this region
     keystoneURL: https://url-to-keystone/v3/
     constraints:
@@ -179,7 +199,7 @@ spec:
 Notes:
 
 - `keystoneURL` is **required** (or use `keystoneURLs[]` with per-region URLs).
-- `loadBalancerProviders` constrains the Shoot's `loadBalancerProvider`. Use `amphora` (recommended — Octavia's default provider driver; each load balancer runs in a dedicated Amphora VM) or `ovn` on OVN-based networks. The `haproxy` name that older docs still use — including in the OpenStack usage documentation — is the legacy spelling from the Neutron-LBaaS era: the `cloud-provider-openstack` versions Gardener deploys log a warning for it. If you use it anyway, keep the same provider name in the CloudProfile constraint and in every Shoot.
+- `loadBalancerProviders` constrains the Shoot's `loadBalancerProvider`. Use the name of a provider driver your Octavia deployment actually exposes — typically `amphora` (recommended; each load balancer runs in a dedicated Amphora VM) or `ovn` if your Octavia is configured for the OVN driver. Check with `openstack load balancer flavor list` (see the preflight checks below). The `haproxy` name that older docs still use — including in the OpenStack usage documentation — is the legacy spelling from the Neutron-LBaaS era: the `cloud-provider-openstack` versions Gardener deploys log a warning for it. If you use it anyway, keep the same provider name in the CloudProfile constraint and in every Shoot.
 - Prefer **image IDs** over image names; the name fallback only works for amd64 and is discouraged.
 - Optional knobs: `dnsServers`, `requestTimeout`, `serverGroupPolicies`, `storageClasses` (Cinder volume types), `useSNAT`, region-specific floating pools — all documented in the [OpenStack operations documentation](/docs/integrations/extensions/infrastructure-extensions/gardener-extension-provider-openstack/operations/), including the newer `machineCapabilities` format.
 
@@ -191,11 +211,11 @@ Follow [Set Up Your First Seed](/docs/getting-started/seed/#register-the-first-s
 spec:
   provider:
     type: openstack
-    region: europe
+    region: europe-1
     zones: [europe-1a, europe-1b, europe-1c]
   backup:
     provider: openstack      # Swift container for control-plane etcd backups
-    region: europe
+    region: europe-1
     credentialsRef:
       name: openstack-seed-credentials
       namespace: garden
