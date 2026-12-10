@@ -21,47 +21,37 @@ export function generateWeightSortedSidebar(config: VitePressSidebarOptions): an
 }
 
 /**
- * Groups a subset of sidebar items under a non-collapsible parent label.
+ * Makes a single sidebar group permanently open by removing its `collapsed`
+ * key. VitePress renders no toggle button when `collapsed` is absent.
  *
- * Items whose `link` appears in `groupLinks` are extracted from the flat list
- * and wrapped in a new group object with no `collapsed` property — which is
- * how VitePress renders a permanently-open group with no toggle button.
- * The group is inserted at the position of the first matched item.
+ * Required because vitepress-sidebar@1.33.1 applies `collapsed` globally —
+ * there is no per-folder override. Use this after generation for the one
+ * group that must stay open.
  *
- * Item links use the format produced by vitepress-sidebar with
- * `useFolderLinkFromIndexFile: true`, e.g. `'extensions/index.md'`.
+ * Only searches the direct children of `sidebar[sectionKey]` — does not recurse into nested groups.
+ *
+ * @param sidebar  The full sidebar object (mutated in-place and returned).
+ * @param sectionKey  e.g. '/contribute/'
+ * @param groupLink  Link as produced by useFolderLinkFromIndexFile, e.g. 'existing-projects/index.md'
  */
-export function groupSidebarItems(
-  sidebar: any,
-  sectionKey: string,
-  groupLinks: string[],
-  groupLabel: string,
-): any {
+export function uncollapseGroup(sidebar: any, sectionKey: string, groupLink: string): any {
   const section = sidebar[sectionKey];
-  const items: any[] = section.items;
+  if (!section?.items) return sidebar;
 
-  const groupItems: any[] = [];
-  const remainingItems: any[] = [];
-  let insertIndex = -1;
-
-  for (const item of items) {
-    if (groupLinks.includes(item.link)) {
-      if (insertIndex === -1) insertIndex = remainingItems.length;
-      groupItems.push(item);
-    } else {
-      remainingItems.push(item);
+  let found = false;
+  for (const item of section.items) {
+    if (item.link === groupLink) {
+      delete item.collapsed;
+      found = true;
+      break;
     }
   }
 
-  if (groupItems.length > 0) {
-    remainingItems.splice(insertIndex, 0, {
-      text: groupLabel,
-      items: groupItems,
-      // collapsed intentionally absent — VitePress renders no toggle button
-    });
+  if (!found) {
+    console.warn(`[uncollapseGroup] No item found with link "${groupLink}" in section "${sectionKey}"`);
   }
 
-  return { [sectionKey]: { ...section, items: remainingItems } };
+  return sidebar;
 }
 
 /**
