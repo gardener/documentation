@@ -1,5 +1,5 @@
 ---
-title: Introduction to Gardener
+title: Gardener Concepts
 weight: 10
 prev: false
 next: false
@@ -20,7 +20,7 @@ next: false
 -->
 
 
-# Introduction to Gardener
+# Gardener Concepts
 
 ## Problem Space
 
@@ -81,7 +81,7 @@ Of course, there are plenty more reasons — from acquiring operational knowledg
 
 ## What exactly is Gardener?
 
-![universal-kubernetes](/docs/getting-started/images/universal-kubernetes.webp)
+![Universal Kubernetes](/docs/getting-started/images/universal-kubernetes.webp)
 
 Gardener is a system to manage Kubernetes clusters. It is driven by the same "desired state" pattern as Kubernetes itself. In fact, it is using Kubernetes to run Kubernetes.
 
@@ -93,9 +93,13 @@ Whether you need fleet management at minimal TCO or to look for a highly customi
 
 On top of that, Gardener-managed Kubernetes clusters fulfill the conformance standard set out by the CNCF and we submit our test results for certification.
 
-Have a look at the [CNCF map](https://cncf.landscape2.io/?item=platform--certified-kubernetes--installer--gardener) for more information or dive into the [testgrid](https://testgrid.k8s.io/conformance-gardener) directly.
+Have a look at these resources:
 
-Gardener itself is open-source. Under the umbrella of [github.com/gardener](https://github.com/gardener) we develop the core functionalities as well as the extensions and you are welcome to contribute (by opening issues, feature requests or submitting code).
+- The [CNCF map](https://cncf.landscape2.io/?item=platform--certified-kubernetes--installer--gardener)
+- The [conformance testgrid](https://testgrid.k8s.io/conformance-gardener)
+
+Gardener itself is open-source.
+The [Gardener GitHub organization](https://github.com/gardener) hosts the core functionalities as well as the extensions, and you are welcome to contribute (by opening issues, feature requests or submitting code).
 
 Last time we counted, there were already 131 projects. That's actually more projects than members of the organization.
 

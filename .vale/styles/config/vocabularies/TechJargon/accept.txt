@@ -1094,6 +1094,7 @@ PoC
 (?i)suid
 (?i)superset
 (?i)supertest
+(?i)testgrid
 (?i)supervisorctl
 (?i)svg
 (?i)sw
