@@ -100,7 +100,7 @@ spec:
   - kind: Worker
     type: gcp
   - kind: DNSRecord
-    type: gcp-dns
+    type: google-clouddns
 ```
 
 Verify the extension is registered in the virtual Garden:
