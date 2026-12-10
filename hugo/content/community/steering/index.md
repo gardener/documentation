@@ -33,7 +33,6 @@ A GEP provides sufficient context, motivation, and a concrete ask or decision re
 
 | Date | GEP | Title |
 | --- | --- | --- |
-| 2026-12-10 | [GEP-0083](0083-unify-gardenlet-lifecycle) | Unify `gardenlet` Lifecycle |
 | 2026-12-17 | [GEP-0080](0080-introduce-gardenstate-resource-for-garden-restoration) | Introduce `GardenState` resource for `Garden` restoration |
 
 
@@ -44,6 +43,7 @@ A GEP provides sufficient context, motivation, and a concrete ask or decision re
 
 | Date | GEP | Title |
 | --- | --- | --- |
+| 2026-12-10 | [GEP-0083](0083-unify-gardenlet-lifecycle) | Unify `gardenlet` Lifecycle |
 | 2026-11-05 | [GEP-0084](0084-observability-extension-for-gardener) | Observability Extension for Gardener |
 | 2026-10-01 | [GEP-0078](0078-a-homogeneous-version-profile-for-extension-managed-components) | A Homogeneous Version Profile for Extension-Managed Components |
 | 2026-08-27 | [GEP-0066](0066-make-shoot-domains-mutable) | Make Shoot Domains Mutable |
