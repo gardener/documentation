@@ -45,7 +45,7 @@ eval "$(gardenctl kubectl-env bash)"
 kubectl get nodes
 ```
 
-Use `gardenctl rc` in your shell profile for completions and convenience aliases. The full command reference is in the [gardenctl documentation](/docs/guides/gardenctl/).
+Add `source <(gardenctl rc bash)` to your shell profile for completions and convenience aliases. The full command reference is in the [gardenctl documentation](/docs/guides/gardenctl/).
 
 ## The Gardener Dashboard
 
@@ -72,7 +72,7 @@ The operator deploys a monitoring stack into the `garden` namespace of the runti
 
 | Resource | Where | Purpose |
 | --- | --- | --- |
-| `Garden` | runtime cluster, `garden` ns | The landscape itself (operator configuration) |
+| `Garden` | runtime cluster (cluster-scoped) | The landscape itself (operator configuration) |
 | `Extension` | runtime cluster | Which extensions are deployed and registered |
 | `Seed` | virtual garden | A cluster that hosts Shoot control planes |
 | `CloudProfile` | virtual garden | What Shoots may use: versions, machine images, machine types, regions |
@@ -82,6 +82,6 @@ The operator deploys a monitoring stack into the `garden` namespace of the runti
 
 ## Where things go wrong
 
-- `Garden` stuck reconciling: `kubectl -n garden describe garden garden` plus operator logs (`kubectl -n garden logs deploy/gardener-operator`).
+- `Garden` stuck reconciling: `kubectl describe garden garden` plus operator logs (`kubectl -n garden logs deploy/gardener-operator`).
 - `Seed` not ready: check the `Gardenlet`/`ManagedSeed` status and the gardenlet logs in the seed cluster.
 - `Shoot` stuck: its `status.lastOperation` names the failing sub-operation — see [Manage your Shoot](/docs/getting-started/manage/#fix-it).
