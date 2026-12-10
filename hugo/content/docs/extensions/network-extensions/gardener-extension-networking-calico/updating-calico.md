@@ -42,14 +42,18 @@ A Calico update touches four areas:
 | Area | Location | How |
 | --- | --- | --- |
 | Image tags | `imagevector/images.yaml` | manual (or Renovate) |
-| CRDs | `charts/internal/calico/templates/custom-resource-definition/` | `hack/update-calico-crds.sh` |
+| CRDs | `charts/internal/calico/templates/custom-resource-definition/` | `hack/update-calico-crds.sh` (run automatically on Renovate PRs) |
 | RBAC, workloads, config | `charts/internal/calico/templates/` | `hack/diff-calico-upstream.sh` + manual porting |
 | Go image wiring (only if images are added/removed) | `pkg/calico/types.go`, `imagevector/image_finders.go`, `pkg/charts/utils.go`, `charts/internal/calico/values.yaml` | manual |
 
 > [!NOTE]
-> Renovate groups all `quay.io/calico/*` images into a single "calico images" PR. Such a PR only
-> bumps the image tags; CRDs, RBAC and the chart are **not** updated. Use it as a starting point
-> and complete it with the steps below, or replace it with a manual update PR.
+> Renovate groups all `quay.io/calico/*` images into a single "calico images" PR. Such a PR
+> bumps the image tags, and the
+> [`renovate-post-upgrade.yaml`](https://github.com/gardener/gardener-extension-networking-calico/blob/master/.github/workflows/renovate-post-upgrade.yaml) workflow then
+> runs `hack/update-calico-crds.sh` and commits the refreshed CRDs back into the PR. RBAC, the
+> workloads and the rest of the chart are **not** updated automatically. Use the Renovate PR as a
+> starting point and complete it with the remaining steps below (step 6 is already done by the
+> workflow, unless it failed because of obsolete CRD files), or replace it with a manual update PR.
 
 ## Prerequisites
 
@@ -213,8 +217,12 @@ The script is idempotent.
 
 > [!WARNING]
 > The script **never deletes files**. If a release drops a CRD (e.g. v3.32 removed the
-> `AdminNetworkPolicy` CRDs), the old file stays behind and has to be removed manually.
-> Compare the files in the directory against the CRDs in the upstream manifest:
+> `AdminNetworkPolicy` CRDs), the old file stays behind and the script **fails with an error**
+> listing the obsolete files. This is intentional: it makes the Renovate post-upgrade workflow
+> fail, so the dropped CRDs are inspected manually instead of being silently kept (deleting a
+> CRD file removes the CRD and all of its custom resources on the next deployment). After
+> confirming nothing relies on them, remove the files with `git rm` and re-run the script.
+> To compare the files in the directory against the CRDs in the upstream manifest:
 > ```bash
 > curl -fsSL https://raw.githubusercontent.com/projectcalico/calico/v3.33.1/manifests/crds.yaml \
 >   | yq -N 'select(.kind == "CustomResourceDefinition") | .metadata.name' | sort
@@ -312,6 +320,8 @@ CRDs are not covered, use `update-calico-crds.sh` for them.
   working tree resolve to the same version. Pass both versions explicitly.
 - **`failed to fetch …`** — the tag does not exist upstream (check the leading `v`) or GitHub
   is not reachable.
-- **`mktemp: … Operation not permitted`** — the scripts use `mktemp`, which on macOS always
-  creates files in the per-user temp directory (`/var/folders/…`) and ignores `TMPDIR`. This
-  fails in sandboxed shells that cannot write there; run the scripts in a regular shell.
+- **`mktemp: … Operation not permitted`** — the scripts create temporary files with `mktemp`,
+  which honours `TMPDIR`. Make sure `TMPDIR` (default `/var/folders/…` on macOS, `/tmp` on
+  Linux) points to a writable directory, e.g. `TMPDIR=~/tmp hack/diff-calico-upstream.sh`.
+- **`error: … vendored CRD file(s) are not present in …`** — the target release dropped CRDs,
+  see the warning in [step 6](#6-re-sync-the-crds).

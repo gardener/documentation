@@ -98,6 +98,8 @@ The following table lists known compatibility issues of this extension controlle
 You can run the controller locally on your machine by executing `make start`. Please make sure to have the `kubeconfig` pointed to the cluster you want to connect to.
 Static code checks and tests can be executed by running `make verify`. We are using Go modules for Golang package dependency management and [Ginkgo](https://github.com/onsi/ginkgo)/[Gomega](https://github.com/onsi/gomega) for testing.
 
+To update the Calico version shipped by this extension, follow the guide in [Updating Calico](/docs/extensions/network-extensions/gardener-extension-networking-calico/updating-calico/).
+
 ## Feedback and Support
 
 Feedback and contributions are always welcome!
