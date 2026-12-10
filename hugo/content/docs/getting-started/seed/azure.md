@@ -1,6 +1,6 @@
 ---
 description: Deploy the Azure provider extension and register a Seed on Azure so your landscape can host Azure Shoots.
-persona: Users
+persona: Operators
 title: Set Up a Seed on Azure
 weight: 40
 prev: false

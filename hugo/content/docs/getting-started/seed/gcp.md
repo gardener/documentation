@@ -1,6 +1,6 @@
 ---
 description: Deploy the GCP provider extension and register a Seed on GCP so your landscape can host GCP Shoots.
-persona: Users
+persona: Operators
 title: Set Up a Seed on GCP
 weight: 20
 prev: false

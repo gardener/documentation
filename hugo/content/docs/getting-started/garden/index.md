@@ -1,6 +1,6 @@
 ---
 description: Work with your Gardener landscape day to day — gardenctl, the Dashboard, and the Garden API.
-persona: Users
+persona: Operators
 title: Operate Your Garden
 weight: 10
 prev: false

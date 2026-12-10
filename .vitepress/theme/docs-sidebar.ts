@@ -40,11 +40,28 @@ function requirePath(items: TaxonomySidebarItem[], prefix: string): TaxonomySide
   return match
 }
 
+/**
+ * Optional sidebar dependency: the page is nice to have, and its absence must
+ * not break the build — but it is announced so a silently lost aggregation
+ * target (e.g. a renamed upstream page) is visible in the build output.
+ */
+function optionalPath(
+  items: TaxonomySidebarItem[],
+  prefix: string,
+  where: string,
+): TaxonomySidebarItem | undefined {
+  const match = findPath(items, prefix)
+  if (!match) console.warn(`Optional documentation path missing, not linked in ${where}: ${prefix}`)
+  return match
+}
+
 function findOptionalSection(
   items: TaxonomySidebarItem[],
   section: string,
 ): TaxonomySidebarItem | undefined {
-  return items.find(item => docPath(item.link)?.startsWith(`${section}/`))
+  const match = items.find(item => docPath(item.link)?.startsWith(`${section}/`))
+  if (!match) console.warn(`Optional documentation section missing from sidebar: ${section}`)
+  return match
 }
 
 function relocateItem(item: TaxonomySidebarItem): TaxonomySidebarItem {
@@ -83,6 +100,7 @@ export function generateEnhancedDocsSidebar(): Record<string, any> {
   const faq = findSection(sourceItems, 'faq')
   const glossary = findOptionalSection(sourceItems, 'glossary')
   const resources = findOptionalSection(sourceItems, 'resources')
+  const podrick = optionalPath(sourceItems, 'getting-started/podrick-and-the-infinite-garden', 'Use a Gardener Landscape')
 
   const gardenerTopic = (topic: string) =>
     relocateItem(requirePath(gardenerItems, `gardener/${topic}/`))
@@ -92,49 +110,14 @@ export function generateEnhancedDocsSidebar(): Record<string, any> {
     link: 'index.md',
   }
 
-  // The Get Started section is the end-user journey: concepts -> install ->
-  // seed -> operate the garden -> create a shoot -> manage it. Using someone
-  // else's existing landscape stays available as the alternative path.
+  // The Get Started section leads with the end-user journey: use an existing
+  // landscape to create a Shoot. Running and operating your own platform is
+  // the "Operate a Landscape" journey for operators.
   const getStarted: TaxonomySidebarItem = {
     text: 'Get Started',
     link: 'getting-started/index.md',
     items: [
       { ...relocateItem(requirePath(sourceItems, 'getting-started/introduction')), text: 'Gardener Concepts' },
-      {
-        text: 'Install Gardener',
-        link: 'getting-started/install/index.md',
-        items: [
-          { text: 'Install with the Gardener Operator', link: 'getting-started/install/operator/index.md' },
-          {
-            text: 'Run Gardener Locally',
-            link: 'getting-started/local/index.md',
-            items: [{ text: 'Deploy Gardener Locally', link: 'getting-started/local/setup/index.md' }],
-          },
-        ],
-        collapsed: false,
-      },
-      {
-        text: 'Set Up Your First Seed',
-        link: 'getting-started/seed/index.md',
-        items: [
-          { text: 'A Seed on AWS', link: 'getting-started/seed/aws/index.md' },
-          { text: 'A Seed on GCP', link: 'getting-started/seed/gcp/index.md' },
-          { text: 'A Seed on OpenStack', link: 'getting-started/seed/openstack/index.md' },
-          { text: 'A Seed on Azure', link: 'getting-started/seed/azure/index.md' },
-        ],
-        collapsed: false,
-      },
-      {
-        text: 'Operate Your Garden',
-        link: 'getting-started/garden/index.md',
-        items: [
-          relocateItem(gardenctl),
-          { ...relocateItem(dashboard), text: 'Gardener Dashboard' },
-        ],
-        collapsed: false,
-      },
-      { text: 'Create Your First Shoot', link: 'getting-started/first-shoot/index.md' },
-      { text: 'Manage Your Shoot', link: 'getting-started/manage/index.md' },
       {
         text: 'Use a Gardener Landscape',
         link: 'getting-started/cloud/index.md',
@@ -143,7 +126,48 @@ export function generateEnhancedDocsSidebar(): Record<string, any> {
           { text: 'Create a Shoot', link: 'getting-started/cloud/create-shoot/index.md' },
           { text: 'Get the kubeconfig', link: 'getting-started/cloud/get-kubeconfig/index.md' },
           { text: 'Shoot configuration options', link: 'getting-started/cloud/shoot-options/index.md' },
-          relocateItem(requirePath(sourceItems, 'getting-started/podrick-and-the-infinite-garden')),
+          ...(podrick ? [relocateItem(podrick)] : []),
+        ],
+        collapsed: false,
+      },
+      {
+        text: 'Operate a Landscape',
+        items: [
+          {
+            text: 'Install Gardener',
+            link: 'getting-started/install/index.md',
+            items: [
+              { text: 'Install with the Gardener Operator', link: 'getting-started/install/operator/index.md' },
+              {
+                text: 'Run Gardener Locally',
+                link: 'getting-started/local/index.md',
+                items: [{ text: 'Deploy Gardener Locally', link: 'getting-started/local/setup/index.md' }],
+              },
+            ],
+            collapsed: false,
+          },
+          {
+            text: 'Set Up Your First Seed',
+            link: 'getting-started/seed/index.md',
+            items: [
+              { text: 'A Seed on AWS', link: 'getting-started/seed/aws/index.md' },
+              { text: 'A Seed on GCP', link: 'getting-started/seed/gcp/index.md' },
+              { text: 'A Seed on OpenStack', link: 'getting-started/seed/openstack/index.md' },
+              { text: 'A Seed on Azure', link: 'getting-started/seed/azure/index.md' },
+            ],
+            collapsed: false,
+          },
+          {
+            text: 'Operate Your Garden',
+            link: 'getting-started/garden/index.md',
+            items: [
+              relocateItem(gardenctl),
+              { ...relocateItem(dashboard), text: 'Gardener Dashboard' },
+            ],
+            collapsed: false,
+          },
+          { text: 'Create Your First Shoot', link: 'getting-started/first-shoot/index.md' },
+          { text: 'Manage Your Shoot', link: 'getting-started/manage/index.md' },
         ],
         collapsed: true,
       },
@@ -211,8 +235,8 @@ export function generateEnhancedDocsSidebar(): Record<string, any> {
       relocateItem(faq),
       relocateItem({ text: 'Common Pitfalls', link: 'getting-started/common-pitfalls.md' }),
       // Core day-2 operations, then advanced topics, then reference/optional.
-      // (Dashboard and gardenctl live under Get Started -> Operate Your Garden,
-      // so every page has a single home in the sidebar.)
+      // (Dashboard and gardenctl live under Get Started -> Operate a Landscape
+      // -> Operate Your Garden, so every page has a single home in the sidebar.)
       relocateItem(requirePath(guides.items, 'guides/administer-shoots/')),
       relocateItem(requirePath(guides.items, 'guides/client-tools/')),
       relocateItem(requirePath(guides.items, 'guides/networking/')),
