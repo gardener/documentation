@@ -117,7 +117,7 @@ export function generateEnhancedDocsSidebar(): Record<string, any> {
     text: 'Get Started',
     link: 'getting-started/index.md',
     items: [
-      { ...relocateItem(requirePath(sourceItems, 'getting-started/introduction')), text: 'Gardener Concepts' },
+      relocateItem(requirePath(sourceItems, 'getting-started/introduction')),
       {
         text: 'Use a Gardener Landscape',
         link: 'getting-started/cloud/index.md',
