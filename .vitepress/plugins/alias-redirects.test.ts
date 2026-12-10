@@ -76,22 +76,22 @@ test('createRedirectHtml omits robots meta by default and adds noindex when requ
   }
 })
 
-test('buildNetlifyRedirects emits forced 301s for aliases and prefix rules', () => {
+test('buildNetlifyRedirects emits plain 301s by default (Cloudflare-compatible)', () => {
   const body = buildNetlifyRedirects([{ aliasPath: '/about/', sourcePath: 'STATIC_REDIRECTS', targetPath: '/' }])
-  assert.match(body, /^\/about\/ \/ 301!$/m)
-  assert.match(body, /^\/docs\/proposals\/\* https:\/\/github\.com\/gardener\/enhancements\/tree\/main\/geps 301!$/m)
-  assert.match(body, /^\/documentation\/\* \/docs\/:splat 301!$/m)
+  assert.match(body, /^\/about\/ \/ 301$/m)
+  assert.match(body, /^\/docs\/proposals\/\* https:\/\/github\.com\/gardener\/enhancements\/tree\/main\/geps 301$/m)
+  assert.match(body, /^\/documentation\/\* \/docs\/:splat 301$/m)
+  assert.doesNotMatch(body, /301!/)
 })
 
-test('buildNetlifyRedirects emits plain 301s when the force suffix is disabled', () => {
+test('buildNetlifyRedirects emits forced 301s when force is requested (Netlify)', () => {
   const body = buildNetlifyRedirects(
     [{ aliasPath: '/about/', sourcePath: 'STATIC_REDIRECTS', targetPath: '/' }],
     '/',
-    false,
+    true,
   )
-  assert.match(body, /^\/about\/ \/ 301$/m)
-  assert.match(body, /^\/documentation\/\* \/docs\/:splat 301$/m)
-  assert.doesNotMatch(body, /301!/)
+  assert.match(body, /^\/about\/ \/ 301!$/m)
+  assert.match(body, /^\/documentation\/\* \/docs\/:splat 301!$/m)
 })
 
 test('generated redirect targets resolve to live routes', async () => {
