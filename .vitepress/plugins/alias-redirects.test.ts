@@ -83,6 +83,17 @@ test('buildNetlifyRedirects emits forced 301s for aliases and prefix rules', () 
   assert.match(body, /^\/documentation\/\* \/docs\/:splat 301!$/m)
 })
 
+test('buildNetlifyRedirects emits plain 301s when the force suffix is disabled', () => {
+  const body = buildNetlifyRedirects(
+    [{ aliasPath: '/about/', sourcePath: 'STATIC_REDIRECTS', targetPath: '/' }],
+    '/',
+    false,
+  )
+  assert.match(body, /^\/about\/ \/ 301$/m)
+  assert.match(body, /^\/documentation\/\* \/docs\/:splat 301$/m)
+  assert.doesNotMatch(body, /301!/)
+})
+
 test('generated redirect targets resolve to live routes', async () => {
   const routes = await liveRoutes()
 

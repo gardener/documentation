@@ -2,6 +2,10 @@
   // Deploys the built VitePress site as a static-assets-only Worker.
   // The build command produces .vitepress/dist at the repository root
   // (this repo keeps .vitepress at the root, with srcDir "docs").
+  //
+  // Set the build variable DOCS_REDIRECTS_FORCE=false for this project:
+  // Cloudflare cannot parse Netlify's forced-redirect suffix ("301!") in
+  // _redirects, and the default generation emits it for every alias.
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "gardener-documentation",
   "compatibility_date": "2026-12-01",
