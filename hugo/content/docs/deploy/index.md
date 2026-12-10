@@ -31,6 +31,11 @@ See [Gardener monitoring](/docs/capabilities/observability/operator-reference/),
 
 ## Deeper operational topics
 
-The [Gardener reference](/docs/deploy/gardener-reference/) covers in-depth operational topics such as [managed Seeds](/docs/deploy/gardener-reference/managed_seed/), [Seed settings](/docs/deploy/gardener-reference/seed_settings/), [Garden disaster recovery](/docs/deploy/gardener-reference/disaster_recovery_garden/), and [upgrading Gardener](/docs/deploy/gardener-reference/upgrade-gardener/).
+The [Gardener reference](/docs/deploy/gardener-reference/) covers in-depth operational topics:
+
+- [Managed Seeds](/docs/deploy/gardener-reference/managed_seed/)
+- [Seed settings](/docs/deploy/gardener-reference/seed_settings/)
+- [Garden disaster recovery](/docs/deploy/gardener-reference/disaster_recovery_garden/)
+- [Upgrading Gardener](/docs/deploy/gardener-reference/upgrade-gardener/)
 
 The full [deployment reference](/docs/deploy/operator-reference/) includes image configuration and other advanced topics.

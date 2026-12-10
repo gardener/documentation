@@ -128,6 +128,7 @@
 (?i)nats
 (?i)neovim
 (?i)netcat
+(?i)netlify
 (?i)nextjs
 (?i)numpy
 (?i)nvme

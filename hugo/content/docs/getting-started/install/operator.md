@@ -57,7 +57,7 @@ helm install gardener-operator \
   --set replicaCount=2
 ```
 
-Alternatively, render the chart from the [gardener repository](https://github.com/gardener/gardener/tree/master/charts/gardener/operator):
+Alternatively, render the chart from the [Gardener repository](https://github.com/gardener/gardener/tree/master/charts/gardener/operator):
 
 ```bash
 helm template ./charts/gardener/operator \
@@ -83,7 +83,7 @@ Gardener is provider-agnostic and relies on **extensions**. Every landscape need
 - The **shoot DNS service** (advertises Shoot API servers via DNS)
 - Optionally the **certificate service** (issues and renews TLS certificates)
 
-Extensions are described with `Extension` resources in the **runtime cluster**; the operator deploys them into the runtime cluster and registers them with the virtual Garden. The gardener repository ships [example `Extension` and `Garden` manifests](https://github.com/gardener/gardener/tree/master/example/operator) you can start from. A minimal AWS extension looks like this (see the per-provider [Seed guides](/docs/getting-started/seed/) for the matching manifest):
+Extensions are described with `Extension` resources in the **runtime cluster**; the operator deploys them into the runtime cluster and registers them with the virtual Garden. The Gardener repository ships [example `Extension` and `Garden` manifests](https://github.com/gardener/gardener/tree/master/example/operator) you can start from. A minimal AWS extension looks like this (see the per-provider [Seed guides](/docs/getting-started/seed/) for the matching manifest):
 
 > [!NOTE]
 > **How to read the examples.** The YAML block is a template, not a ready-to-apply manifest: replace every value in `<angle brackets>` with a value from your own environment. `<extension-version>` is the version tag of the extension chart you are deploying — see the [Version Skew Policy](/docs/deploy/operator-reference/version_skew_policy/#supported-gardener-extension-versions) for which versions are supported by your Gardener release.
@@ -134,7 +134,7 @@ spec:
 
 ## Step 3: Create the Garden
 
-The `Garden` resource (runtime cluster, `garden` namespace) is the heart of the installation. Start from the [example in the gardener repository](https://github.com/gardener/gardener/blob/master/example/operator/20-garden.yaml) and, at minimum, configure:
+The `Garden` resource (runtime cluster, `garden` namespace) is the heart of the installation. Start from the [example in the Gardener repository](https://github.com/gardener/gardener/blob/master/example/operator/20-garden.yaml) and, at minimum, configure:
 
 - `.spec.virtualCluster.dns.domains` — the DNS domain of the Garden API (for example `garden.example.com`)
 - `.spec.virtualCluster.networking.services` — an IPv4 CIDR for the virtual cluster's service network (no overlap with your runtime cluster)
