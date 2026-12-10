@@ -1,0 +1,12 @@
+{
+  // Deploys the built VitePress site as a static-assets-only Worker.
+  // The build command produces .vitepress/dist at the repository root
+  // (this repo keeps .vitepress at the root, with srcDir "docs").
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "gardener-documentation",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": ".vitepress/dist",
+    "not_found_handling": "404-page"
+  }
+}

@@ -29,6 +29,7 @@
     "@types/node": "26.6.11",
     "node-addon-api": "8.9.2",
     "node-gyp": "13.1.0",
-    "sharp": "0.35.6"
+    "sharp": "0.35.6",
+    "wrangler": "4.170.0"
   }
 }
