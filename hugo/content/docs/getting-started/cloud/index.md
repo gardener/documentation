@@ -26,7 +26,7 @@ The landscape operator can tell you which providers and regions are available. G
 ## Create and connect
 
 1. Learn the [Gardener concepts](/docs/getting-started/introduction/): Garden, Seed, and Shoot.
-2. [Set up a project](/docs/getting-started/cloud/project/) if you do not already have access to one.
+2. [Create a project](/docs/dashboard/working-with-projects/) if you do not already have access to one — the Dashboard tutorial walks through the flow; via CLI, a project is a [`Project` resource](/docs/getting-started/cloud/project/) that you apply with `kubectl`. If you have neither a project nor permission to create one, ask your landscape's owner — project membership is how access to a landscape is granted.
 3. [Create a Shoot](/docs/getting-started/cloud/create-shoot/) in your project using the Gardener API.
 4. Wait until the Shoot reports that it is healthy and ready.
 5. [Get its kubeconfig](/docs/getting-started/cloud/get-kubeconfig/) and verify access with `kubectl get nodes`.

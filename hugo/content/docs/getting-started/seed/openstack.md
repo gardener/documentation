@@ -168,7 +168,7 @@ spec:
   type: openstack
   kubernetes:
     versions:
-    - version: 1.34.0
+    - version: 1.37.4
   machineImages:
   - name: gardenlinux
     versions:

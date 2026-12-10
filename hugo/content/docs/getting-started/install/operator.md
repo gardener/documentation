@@ -164,7 +164,7 @@ spec:
       region: eu-central-1
   virtualCluster:
     kubernetes:
-      version: 1.33.0   # a supported version (see the example in the repo)
+      version: 1.37.4   # a currently supported Kubernetes version
     dns:
       domains:
       - garden.example.com
