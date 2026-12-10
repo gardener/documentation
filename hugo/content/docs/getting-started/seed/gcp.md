@@ -123,7 +123,7 @@ spec:
   type: gcp
   kubernetes:
     versions:
-    - version: 1.33.4
+    - version: 1.37.4
   machineImages:
   - name: gardenlinux
     versions:

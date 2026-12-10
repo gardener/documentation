@@ -122,7 +122,7 @@ spec:
   type: aws
   kubernetes:
     versions:
-    - version: 1.33.4
+    - version: 1.37.4
   machineImages:
   - name: coreos
     versions:

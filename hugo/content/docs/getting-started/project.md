@@ -28,6 +28,9 @@ next: false
 
 Gardener is all about Kubernetes clusters, which we call shoots. However, Gardener also does user management, delicate permission management and offers technical accounts to integrate its services into other infrastructures. It allows you to create several quotas and it needs credentials to connect to cloud providers. This configuration is grouped in a Project, which belongs to a dedicated user and/or group.
 
+> [!TIP]
+> This page is the deeper reference for the `Project` resource. For the practical flow — creating a project, adding members, and creating infrastructure credentials — follow the [Dashboard tutorial](/docs/dashboard/working-with-projects/), and see [Create your first Shoot](/docs/getting-started/first-shoot/) for how the credentials plug into a `Shoot`.
+
 ## Projects on YAML Level
 
 Projects are a Kubernetes resource which can be expressed as YAML. The resource specification can be found in the [API reference documentation](https://github.com/gardener/gardener/blob/master/docs/api-reference/core.md/#core.gardener.cloud/v1beta1.Project).
@@ -70,6 +73,9 @@ Through the Gardener dashboard, secrets can be created for each supported cloud 
 Inside of a shoot manifest, a reference to that secret is given so that Gardener knows which secret to use for a given shoot. Consequently, different shoots, even though they are in the same project, can be created on different cloud provider accounts. However, instead of referring to the secret directly, Gardener introduces another layer of indirection called a SecretBinding.
 
 In the shoot manifest, you refer to a SecretBinding and the SecretBinding in turn refers to the actual secret.
+
+> [!NOTE] `CredentialsBinding` — the current form
+> Newer Gardener releases provide `CredentialsBinding` (in the `security.gardener.cloud` API group) for the same purpose: a named binding that lets a project use an infrastructure credential `Secret` without access to the secret's contents. The [Create your first Shoot](/docs/getting-started/first-shoot/) guide uses `CredentialsBinding`; `SecretBinding` is the long-standing equivalent in the core API.
 
 ## SecretBindings
 

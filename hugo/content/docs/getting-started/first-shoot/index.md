@@ -106,7 +106,7 @@ spec:
   credentialsBindingName: aws-credentials-binding
   region: eu-central-1
   kubernetes:
-    version: 1.33.4
+    version: 1.37.4
   provider:
     type: aws
     workers:
@@ -149,7 +149,7 @@ Creating a first Shoot takes roughly 10–30 minutes (infrastructure, control pl
 ```bash
 kubectl -n garden-myteam get shoot
 # NAME      CLOUDPROFILE   PROVIDER   REGION        K8S VERSION   LAST OPERATION              STATUS    AGE
-# my-shoot  aws            aws        eu-central-1  1.33.4        Create Succeeded (100%)     healthy   15m
+# my-shoot  aws            aws        eu-central-1  1.37.4        Create Succeeded (100%)     healthy   15m
 ```
 
 `STATUS healthy` and a `100%` last operation mean the cluster is up.
