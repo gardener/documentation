@@ -48,7 +48,7 @@ See [Install Gardener — Prerequisites](/docs/getting-started/install/#prerequi
 The operator is published as a Helm chart (OCI artifact) with every Gardener release. Pick the [latest release](https://github.com/gardener/gardener/releases) and install it:
 
 ```bash
-GARDENER_VERSION=v1.141.0   # or the latest release
+GARDENER_VERSION=v1.155.1   # or the latest release
 
 helm install gardener-operator \
   oci://europe-docker.pkg.dev/gardener-project/releases/charts/gardener/operator \
@@ -70,7 +70,7 @@ Verify the operator is running:
 
 ```bash
 kubectl -n garden get pods
-# gardener-operator-0   1/1   Running
+# gardener-operator-7d9f8b6c4-abcde   1/1   Running
 ```
 
 ## Step 2: Register the extensions
@@ -134,10 +134,11 @@ spec:
 
 ## Step 3: Create the Garden
 
-The `Garden` resource (runtime cluster, `garden` namespace) is the heart of the installation. Start from the [example in the Gardener repository](https://github.com/gardener/gardener/blob/master/example/operator/20-garden.yaml) and, at minimum, configure:
+The `Garden` resource is the heart of the installation: it is cluster-scoped and applied to the runtime cluster.
+Start from the [example in the Gardener repository](https://github.com/gardener/gardener/blob/master/example/operator/20-garden.yaml) and, at minimum, configure:
 
 - `.spec.virtualCluster.dns.domains` — the DNS domain of the Garden API (for example `garden.example.com`)
-- `.spec.virtualCluster.networking.services` — an IPv4 CIDR for the virtual cluster's service network (no overlap with your runtime cluster)
+- `.spec.virtualCluster.networking.services` — IPv4 CIDRs for the virtual cluster's service network (no overlap with your runtime cluster)
 - `.spec.runtimeCluster.provider` — the provider and region of the runtime cluster
 - `.spec.dns.providers` — the primary DNS provider plus credentials (enables automatic DNS records)
 - `.spec.virtualCluster.etcd.main.backup` — the backup bucket plus credentials
@@ -150,7 +151,6 @@ apiVersion: operator.gardener.cloud/v1alpha1
 kind: Garden
 metadata:
   name: garden
-  namespace: garden
 spec:
   dns:
     providers:
@@ -160,16 +160,17 @@ spec:
         name: aws-dns-credentials
   runtimeCluster:
     provider:
-      type: aws
       region: eu-central-1
   virtualCluster:
     kubernetes:
       version: 1.37.4   # a currently supported Kubernetes version
     dns:
       domains:
-      - garden.example.com
+      - name: garden.example.com
+        provider: primary
     networking:
-      services: 100.96.0.0/12
+      services:
+      - 100.96.0.0/12
     etcd:
       main:
         backup:
@@ -184,6 +185,32 @@ spec:
       kind: CertConfig
       generateControlPlaneCertificate: true
 ```
+
+The example references two Secrets that must exist before the `Garden` is applied — DNS credentials for Route 53 and credentials for the etcd backup bucket, both in the `garden` namespace:
+
+```yaml
+apiVersion: v1
+kind: Secret
+metadata:
+  name: aws-dns-credentials
+  namespace: garden
+type: Opaque
+data:
+  accessKeyID: base64(<access-key-id>)
+  secretAccessKey: base64(<secret-access-key>)
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: aws-backup-credentials
+  namespace: garden
+type: Opaque
+data:
+  accessKeyID: base64(<access-key-id>)
+  secretAccessKey: base64(<secret-access-key>)
+```
+
+Replace the `base64(<...>)` placeholders with your base64-encoded AWS credentials. For other providers and DNS types, the [Seed guides](/docs/getting-started/seed/) and the upstream extension repositories have matching Secret templates.
 
 ```bash
 kubectl apply -f garden.yaml
