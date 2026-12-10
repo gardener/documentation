@@ -97,7 +97,7 @@ spec:
 ```
 
 > [!NOTE]
-> Plan the `networks` CIDRs carefully: they must not overlap each other or with your runtime cluster, and `shootDefaults` is what new Shoots will use by default. A complete, ready-to-adapt example is in the [gardener repository](https://github.com/gardener/gardener/blob/master/example/55-gardenlet.yaml).
+> Plan the `networks` CIDRs carefully: they must not overlap each other or with your runtime cluster, and `shootDefaults` is what new Shoots will use by default. A complete, ready-to-adapt example is in the [Gardener repository](https://github.com/gardener/gardener/blob/master/example/55-gardenlet.yaml).
 
 To register a **different cluster** as the Seed, create a kubeconfig secret and reference it:
 
