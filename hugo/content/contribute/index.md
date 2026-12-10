@@ -60,17 +60,17 @@ link: '/contribute/build-extensions/'
 {
 title: 'Work on Existing Extensions',
 details: 'Developer docs for the Gardener extensions for infrastructure providers, DNS, registry cache, and more.',
-link: '/contribute/extensions/'
+link: '/contribute/existing-projects/extensions/'
 },
 {
 title: 'Contribute to Existing Components',
 details: 'Developer docs for Dependency Watchdog, etcd-druid, and Machine Controller Manager.',
-link: '/contribute/other-components/'
+link: '/contribute/existing-projects/other-components/'
 },
 {
 title: 'Contribute to the Dashboard',
 details: 'Architecture, local development setup, and testing guidelines for the Gardener web UI.',
-link: '/contribute/dashboard/'
+link: '/contribute/existing-projects/dashboard/'
 },
 {
 title: 'Write Documentation',
