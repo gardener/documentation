@@ -52,10 +52,8 @@ openstack loadbalancer provider list
 # notably OVN-based ones — define no flavors at all, and an empty list is fine
 openstack loadbalancer flavor list
 
-# The floating IP pool you plan to give the Seed exists in your tenant
-openstack floating ip pool list
-
-# An external network exists for the Seed's infrastructure
+# The floating IP pool you plan to give the Seed exists in your tenant:
+# an external network must be visible to your tenant
 openstack network list --external
 
 # The machine-image ID you plan to put in the CloudProfile exists
@@ -79,6 +77,7 @@ metadata:
   namespace: garden
 type: Opaque
 data:
+  authURL: base64(<keystone-url>)   # Keystone API endpoint — the backup actuator authenticates with it
   domainName: base64(<domain-name>)
   tenantName: base64(<tenant-name>)
   # either username/password ...
@@ -207,7 +206,7 @@ spec:
 Notes:
 
 - `keystoneURL` is **required** (or use `keystoneURLs[]` with per-region URLs).
-- `loadBalancerProviders` constrains the Shoot's `loadBalancerProvider`. Use the name of a provider driver your Octavia deployment actually exposes — typically `amphora` (recommended; each load balancer runs in a dedicated Amphora VM) or `ovn` if your Octavia is configured for the OVN driver. Check with `openstack loadbalancer provider list` (see the preflight checks above). The `haproxy` name that older docs still use — including in the OpenStack usage documentation — is the legacy spelling from the Neutron-LBaaS era: the `cloud-provider-openstack` versions Gardener deploys log a warning for it. If you use it anyway, keep the same provider name in the CloudProfile constraint and in every Shoot.
+- `loadBalancerProviders` constrains the Shoot's `loadBalancerProvider`. Use the name of a provider driver your Octavia deployment actually exposes — typically `amphora` (recommended; each load balancer runs in a dedicated Amphora VM) or `ovn` if your Octavia is configured for the OVN driver. Check with `openstack loadbalancer provider list` (see the preflight checks above). The `haproxy` name that older docs still use — including in the OpenStack usage documentation — is the legacy spelling from the Neutron-LBaaS era; prefer a provider your Octavia deployment actually exposes (`amphora` or `ovn`). If you use `haproxy` anyway, keep the same provider name in the CloudProfile constraint and in every Shoot.
 - Prefer **image IDs** over image names; the name fallback only works for amd64 and is discouraged.
 - Optional knobs: `dnsServers`, `requestTimeout`, `serverGroupPolicies`, `storageClasses` (Cinder volume types), `useSNAT`, region-specific floating pools — all documented in the [OpenStack operations documentation](/docs/integrations/extensions/infrastructure-extensions/gardener-extension-provider-openstack/operations/), including the newer `machineCapabilities` format.
 

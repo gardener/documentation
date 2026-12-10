@@ -173,7 +173,7 @@ spec:
   provider:
     type: azure
     region: westeurope
-    zones: [1, 2, 3]
+    zones: ["1", "2", "3"]
   backup:
     provider: azure           # Blob storage for control-plane etcd backups
     region: westeurope        # defaults to the seed region if omitted

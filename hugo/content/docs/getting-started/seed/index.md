@@ -80,10 +80,12 @@ spec:
             type: aws-route53
             credentialsRef: {name: aws-dns-credentials, namespace: garden}
           internal:
+            type: aws-route53
             domain: internal.garden.example.com
             credentialsRef: {name: aws-dns-credentials, namespace: garden}
           defaults:
-          - domain: shoot.garden.example.com
+          - type: aws-route53
+            domain: shoot.garden.example.com
             credentialsRef: {name: aws-dns-credentials, namespace: garden}
         backup:
           provider: aws
