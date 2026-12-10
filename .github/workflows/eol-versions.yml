@@ -1,8 +1,9 @@
-name: EOL Version Check
+name: Getting-Started Example Checks
 
 # Fails when the getting-started examples reference a Kubernetes version
-# that has reached its end-of-life date (per kubernetes.io/releases).
-# Runs on PRs touching those docs, weekly, and on demand.
+# that has reached its end-of-life date (per kubernetes.io/releases), or
+# when a fenced YAML example no longer parses. Runs on PRs touching those
+# docs, weekly, and on demand.
 
 on:
   schedule:
@@ -12,6 +13,7 @@ on:
     paths:
       - 'hugo/content/docs/getting-started/**'
       - 'hack/check-eol-versions.mjs'
+      - 'hack/check-yaml-examples.mjs'
       - '.github/workflows/eol-versions.yml'
 
 concurrency:
@@ -38,3 +40,6 @@ jobs:
 
       - name: Check for end-of-life versions
         run: node hack/check-eol-versions.mjs
+
+      - name: Check YAML examples parse
+        run: node hack/check-yaml-examples.mjs
