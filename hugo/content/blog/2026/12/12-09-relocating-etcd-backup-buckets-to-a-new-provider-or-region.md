@@ -1,18 +1,36 @@
 ---
-title: "Relocating etcd Backup Buckets to a New Provider or Region"
-linkTitle: "Relocating etcd Backup Buckets to a New Provider or Region"
-newsSubtitle: December 09, 2026
-publishdate: 2026-12-09
+title: Relocating etcd Backup Buckets to a New Provider or Region
+linkTitle: Relocating etcd Backup Buckets to a New Provider or Region
+newsSubtitle: 'December 09, 2026'
+publishdate: 2026-12-09T00:00:00.000Z
 authors:
-- avatar: https://avatars.githubusercontent.com/jan-meis
-  login: jan-meis
-  name: Jan Meis
+  - avatar: 'https://avatars.githubusercontent.com/jan-meis'
+    login: jan-meis
+    name: Jan Meis
 tags:
-- feature-announcement
-- storage
-- etcd
-aliases: ["/blog/2026/12/09/relocating-etcd-backup-buckets-to-a-new-provider-or-region"]
+  - feature-announcement
+  - storage
+  - etcd
+aliases:
+  - /blog/2026/12/09/relocating-etcd-backup-buckets-to-a-new-provider-or-region
 ---
+<!-- BANNER:LOCAL -->
+<!--
+   █▀█ █▄▀
+   █ █ █▀▄
+   ▀▀▀ ▀ ▀
+
+   ┌────────────────────────────────────────────────┐
+   │  LOCAL FILE — maintained in gardener/          │
+   │  documentation                                 │
+   │                                                │
+   │  Go ahead and edit this file directly.         │
+   │  Changes here are the source of truth.         │
+   └────────────────────────────────────────────────┘
+-->
+
+
+# Relocating etcd Backup Buckets to a New Provider or Region
 
 Every `Seed` and every virtual garden can back up its etcd data to a `BackupBucket`. Until now, the backup configuration was effectively fixed once chosen: the provider and region of a `BackupBucket` are immutable, and so was the backup configuration of the `Seed` or `Garden` itself. Operators who wanted to move their etcd backups — for example to a different region for data residency reasons, or to a different infrastructure provider altogether — had no straightforward way to do so.
 

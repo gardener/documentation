@@ -219,7 +219,6 @@ If no `rules` key is specified, the `falco-rules` standard rules are set by defa
 Falco can post events to several internal and external storage providers:
 
 - `stdout`: Write events to the pod log only
-- `central`: Post events to a central storage, if offered by the infrastructure provider
 - `logging`: Post events to the cluster logging stack (Vali and/or OpenTelemetry Collector, depending on what the seed has deployed)
 - `opensearch`: Post events to an OpenSearch cluster for centralized analysis
 - `splunk`: Post events to a Splunk instance via the HTTP Event Collector (HEC)
@@ -588,16 +587,6 @@ Verify events are being indexed in OpenSearch:
 ```bash
 curl -u username:password "https://opensearch.example.com:9200/falco-*/_count"
 ```
-
-## Store Events Centrally (`central` Option)
-
-Note: Central storage is optional and may not be provided as part of the Gardener landscape installation.
-
-Falco events are forwarded to central storage via the Falcosidekick [webhook output](https://github.com/falcosecurity/falcosidekick/blob/master/docs/outputs/webhook.md).
-
-The [Falco event ingestor](https://github.com/gardener/falco-event-ingestor) provides a REST API to receive Falco events, validates event integrity, stores events in an SQL database, and implements configurable rate limiting per cluster to prevent overload.
-
-The [Falco event provider](https://github.com/gardener/falco-event-provider) offers a REST API to access the database. Cluster users must present a valid token (with Viewer access for the Gardener project namespace) to retrieve Falco events for their cluster.
 
 ## Splunk Destination (`splunk` Option)
 

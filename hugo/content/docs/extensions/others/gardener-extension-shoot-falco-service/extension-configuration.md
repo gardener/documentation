@@ -48,12 +48,6 @@ falco:
   certificateLifetime: 2100h
   certificateRenewAfter: 1600h
   priorityClassName: gardener-shoot-system-900
-  centralStorage:
-    tokenLifetime: "720h"
-    url: <ingestor URL>
-    tokenIssuerPrivateKey: |
-      -----BEGIN RSA PRIVATE KEY-----
-      ...
   clusterIdentityToken:
     tokenIssuerPrivateKey: |
       -----BEGIN RSA PRIVATE KEY-----
@@ -81,24 +75,10 @@ falco:
 - `certificateLifetime`: Lifetime of certificates generated for communication between Falco and Falcosidekick.
 - `certificateRenewAfter`: Time period after which certificates are renewed.
 - `priorityClassName`: Priority class used for Falco when deployed.
-- `centralStorage`: Optional configuration for central event storage (see below)
-  - `tokenLifetime`: Lifetime of the JWT token generated during each reconcile for sending events to central storage.
-  - `url`: URL of the Falco event ingestor.
-  - `tokenIssuerPrivateKey`: Private key used for issuing the JWT token.
 - `clusterIdentityToken`: Optional configuration for per-shoot JWT tokens used with the `<<.ClusterIdentityToken>>` template variable in global default destinations.
   - `tokenIssuerPrivateKey`: PEM-encoded RSA private key for signing tokens.
   - `tokenLifetime`: Lifetime of the issued token (default: 168h / 7 days).
 - `globalDefaultDestinations`: Optional list of operator-provided Falcosidekick output destinations (see below).
-
-## Central Storage
-
-Falcosidekick can optionally send events to a central storage location. This requires a central storage setup based on the following projects:
-
-- [falco-event-ingestor](https://github.com/gardener/falco-event-ingestor)
-- [falco-event-provider](https://github.com/gardener/falco-event-provider)
-- [falco-event-db-schema](https://github.com/gardener/falco-event-db-schema)
-
-If central storage is configured, users can set `central` as the destination for Falco events.
 
 ## Global Default Destinations
 
@@ -110,7 +90,7 @@ Each global default destination is defined with:
 
 | Field | Description |
 | --- | --- |
-| `name` | A unique name identifying this destination. Must not conflict with standard destination names (`logging`, `custom`, `central`, `stdout`, `otlp`, `opensearch`, `splunk`). |
+| `name` | A unique name identifying this destination. Must not conflict with standard destination names (`logging`, `custom`, `stdout`, `otlp`, `opensearch`, `splunk`). |
 | `falcosidekickOutput.key` | The Falcosidekick output key (e.g., `splunk`, `webhook`, `elasticsearch`, `loki`, `otlp`). Each key can only be used once across all global defaults. |
 | `falcosidekickOutput.value` | The configuration map passed to Falcosidekick for that output. Supports template variables (see below). |
 
@@ -226,10 +206,4 @@ The webhook can be configured to enforce usage restrictions:
   falco.gardener.cloud/enabled: "true"
   ```
 
-- The "central" storage option may only be configured from shoot clusters if their project namespace is annotated with:
-  
-  ```yaml
-  falco.gardener.cloud/centralized-logging: "true"
-  ```
-
-These restrictions can be enabled by passing the `--restricted-usage` and `--restricted-centralized-logging` flags to the webhook binary.
+These restrictions can be enabled by passing the `--restricted-usage` flag to the webhook binary.
