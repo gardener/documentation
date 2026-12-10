@@ -26,7 +26,7 @@ next: false
 This guide turns a running Gardener landscape into one that can host Shoots on **OpenStack**: the OpenStack provider extension, the OpenStack `CloudProfile`, and a Seed on OpenStack. The same three-part pattern applies to the other providers — see the [Seed overview](/docs/getting-started/seed/) for the generic steps. OpenStack is the provider used in the [landscape setup reference](/docs/deploy/operator-reference/setup_gardener/), so everything here fits together.
 
 > [!NOTE]
-> **How to read the examples.** The YAML blocks in this guide are templates, not ready-to-apply manifests: every value in `<angle brackets>` — including the `base64(<value>)` entries in the credentials `Secret` — must be replaced with a value from your own environment before you apply the block. Shell commands can be run as written, except where they refer to `virtual-garden.kubeconfig`, which must be the kubeconfig of your virtual Garden cluster.
+> **How to read the examples.** The YAML blocks in this guide are templates, not ready-to-apply manifests: every value in `<angle brackets>` — including the `base64(<value>)` entries in the credentials `Secret` — must be replaced with a value from your own environment before you apply the block. Shell commands can be run as written, except where they refer to `virtual-garden.kubeconfig` (which must be the kubeconfig of your virtual Garden cluster) or `<keystone-url>` (which must be the endpoint of your Keystone service — `openstack endpoint list --service keystone` shows it).
 >
 > - `base64(<value>)` — replace with the base64 encoding of your value: `echo -n '<value>' | base64`.
 > - `<extension-version>` — the version tag of the extension chart you are deploying. See the [Version Skew Policy](/docs/deploy/operator-reference/version_skew_policy/#supported-gardener-extension-versions) for which versions are supported by your Gardener release, and use one consistent release for the operator and the extensions.
@@ -44,20 +44,28 @@ This guide turns a running Gardener landscape into one that can host Shoots on *
 Run these against your OpenStack deployment before you deploy anything, so environment gaps surface early:
 
 ```bash
-# Octavia is enabled and which provider drivers (flavors) it exposes
-openstack load balancer flavor list
+# Which load-balancer provider drivers your Octavia deployment exposes
+# (typically Amphora or OVN) — you need at least one the extension supports
+openstack loadbalancer provider list
+
+# The flavors your role is allowed to use. Optional: many deployments —
+# notably OVN-based ones — define no flavors at all, and an empty list is fine
+openstack loadbalancer flavor list
 
 # The floating IP pool you plan to give the Seed exists in your tenant
 openstack floating ip pool list
+
+# An external network exists for the Seed's infrastructure
+openstack network list --external
 
 # The machine-image ID you plan to put in the CloudProfile exists
 openstack image list
 
 # The Keystone endpoint your credentials point at is reachable
-curl -s https://keystone-url/v3/ | head
+curl -s https://<keystone-url>/v3/ | head
 ```
 
-If `openstack load balancer flavor list` shows no flavors, ask your OpenStack administrators to confirm Octavia is enabled and its flavors are visible to your role — nothing in this guide works without a load-balancer provider driver.
+If `openstack loadbalancer provider list` returns nothing (or fails), Octavia is not enabled or not visible to your role — nothing in this guide works without a load-balancer provider driver; ask your OpenStack administrators to confirm. An empty flavor list is not a failure by itself: OVN-based Octavia deployments typically define no flavors at all.
 
 ### Seed credentials
 
@@ -199,7 +207,7 @@ spec:
 Notes:
 
 - `keystoneURL` is **required** (or use `keystoneURLs[]` with per-region URLs).
-- `loadBalancerProviders` constrains the Shoot's `loadBalancerProvider`. Use the name of a provider driver your Octavia deployment actually exposes — typically `amphora` (recommended; each load balancer runs in a dedicated Amphora VM) or `ovn` if your Octavia is configured for the OVN driver. Check with `openstack load balancer flavor list` (see the preflight checks below). The `haproxy` name that older docs still use — including in the OpenStack usage documentation — is the legacy spelling from the Neutron-LBaaS era: the `cloud-provider-openstack` versions Gardener deploys log a warning for it. If you use it anyway, keep the same provider name in the CloudProfile constraint and in every Shoot.
+- `loadBalancerProviders` constrains the Shoot's `loadBalancerProvider`. Use the name of a provider driver your Octavia deployment actually exposes — typically `amphora` (recommended; each load balancer runs in a dedicated Amphora VM) or `ovn` if your Octavia is configured for the OVN driver. Check with `openstack loadbalancer provider list` (see the preflight checks above). The `haproxy` name that older docs still use — including in the OpenStack usage documentation — is the legacy spelling from the Neutron-LBaaS era: the `cloud-provider-openstack` versions Gardener deploys log a warning for it. If you use it anyway, keep the same provider name in the CloudProfile constraint and in every Shoot.
 - Prefer **image IDs** over image names; the name fallback only works for amd64 and is discouraged.
 - Optional knobs: `dnsServers`, `requestTimeout`, `serverGroupPolicies`, `storageClasses` (Cinder volume types), `useSNAT`, region-specific floating pools — all documented in the [OpenStack operations documentation](/docs/integrations/extensions/infrastructure-extensions/gardener-extension-provider-openstack/operations/), including the newer `machineCapabilities` format.
 
@@ -232,4 +240,4 @@ kubectl --kubeconfig virtual-garden.kubeconfig get cloudprofile openstack
 
 ## Next: create a Shoot on OpenStack
 
-Complete example `Shoot` manifests for OpenStack and the OpenStack-specific `Shoot` fields (router, floating pool, load-balancer provider, ...) live in the [OpenStack usage documentation](/docs/integrations/extensions/infrastructure-extensions/gardener-extension-provider-openstack/usage/). Continue with [Create your first Shoot](/docs/getting-started/first-shoot/).
+The [OpenStack usage documentation](/docs/integrations/extensions/infrastructure-extensions/gardener-extension-provider-openstack/usage/) has complete example `Shoot` manifests for OpenStack — including the OpenStack-specific `Shoot` fields (router, floating pool, load-balancer provider, ...). Continue with [Create your first Shoot](/docs/getting-started/first-shoot/).
