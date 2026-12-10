@@ -4,10 +4,14 @@ overrides:
 onlyBuiltDependencies:
   - esbuild
   - sharp
+  # Cloudflare's build environment installs wrangler/workerd; without this
+  # entry pnpm 10+ blocks workerd's build script (ERR_PNPM_IGNORED_BUILDS).
+  - workerd
 
 allowBuilds:
   esbuild: true
   sharp: true
+  workerd: true
 
 trustPolicy: no-downgrade
 trustPolicyExclude:
