@@ -1,0 +1,108 @@
+structure:
+  - dir: developer-starter-kit
+    structure:
+    - file: local_setup.md
+      frontmatter:
+        weight: 10
+      source: https://github.com/gardener/gardener/blob/master/docs/development/local_setup.md
+    - file: getting_started_locally.md
+      frontmatter:
+        weight: 20
+      source: https://github.com/gardener/gardener/blob/master/docs/deployment/getting_started_locally.md
+    - file: getting_started_locally_with_extensions.md
+      frontmatter:
+        weight: 21
+        aliases: ["/docs/gardener/deployment/getting_started_locally_with_extensions/"]
+      source: https://github.com/gardener/gardener/blob/master/docs/deployment/getting_started_locally_with_extensions.md
+    - file: getting_started_locally_with_gardenadm.md
+      frontmatter:
+        weight: 22
+        title: Getting Started Locally with gardenadm
+        aliases: ["/docs/gardener/deployment/getting_started_locally_with_gardenadm/"]
+      source: https://github.com/gardener/gardener/blob/master/docs/deployment/getting_started_locally_with_gardenadm.md
+    - file: getting_started_remotely.md
+      frontmatter:
+        weight: 23
+        aliases: ["/docs/gardener/deployment/getting_started_remotely/"]
+      source: https://github.com/gardener/gardener/blob/master/docs/deployment/getting_started_remotely.md
+    - file: dependencies.md
+      frontmatter:
+        weight: 30
+      source: https://github.com/gardener/gardener/blob/master/docs/development/dependencies.md
+    - file: testing.md
+      frontmatter:
+        weight: 40
+      source: https://github.com/gardener/gardener/blob/master/docs/development/testing.md
+    - file: testmachinery_tests.md
+      frontmatter:
+        weight: 50
+      source: https://github.com/gardener/gardener/blob/master/docs/development/testmachinery_tests.md
+    - file: kubernetes-clients.md
+      frontmatter:
+        weight: 60
+      source: https://github.com/gardener/gardener/blob/master/docs/development/kubernetes-clients.md
+    - file: logging-guidelines.md
+      frontmatter:
+        weight: 70
+      source: https://github.com/gardener/gardener/blob/master/docs/development/logging-guidelines.md
+    - file: changing-the-api.md
+      frontmatter:
+        weight: 80
+      source: https://github.com/gardener/gardener/blob/master/docs/development/changing-the-api.md
+    - file: status.md
+      frontmatter:
+        title: Status Subresource
+        weight: 90
+      source: https://github.com/gardener/gardener/blob/master/docs/development/status.md
+    - file: defaulting.md
+      frontmatter:
+        weight: 100
+      source: https://github.com/gardener/gardener/blob/master/docs/development/defaulting.md
+    - file: validation-guidelines.md
+      frontmatter:
+        weight: 110
+      source: https://github.com/gardener/gardener/blob/master/docs/development/validation-guidelines.md
+
+  - dir: gardener
+    structure:
+    - dir: development
+      structure:
+      - fileTree: https://github.com/gardener/gardener/tree/master/docs/development
+        excludeFiles:
+        - local_setup.md
+        - getting_started_locally.md
+        - testing.md
+        - testmachinery_tests.md
+        - dependencies.md
+        - validation-guidelines.md
+        - ipv6.md
+        - changing-the-api.md
+        - status.md
+        - defaulting.md
+        - kubernetes-clients.md
+        - logging-guidelines.md
+    - file: ipv6.md
+      frontmatter:
+        title: IPv6
+      source: https://github.com/gardener/gardener/blob/master/docs/development/ipv6.md
+
+  - dir: build-extensions
+    structure:
+    - file: _index.md
+      frontmatter:
+        title: Build Extensions
+        weight: 35
+    - fileTree: https://github.com/gardener/gardener/tree/master/docs/extensions
+      excludeFiles:
+      - "resources/"
+    - dir: resources
+      structure:
+      - file: _index.md
+        frontmatter:
+          title: Resources
+          weight: 999
+      - fileTree: https://github.com/gardener/gardener/tree/master/docs/extensions/resources
+
+  - dir: existing-projects
+    structure:
+    - manifest: ./existing-projects.yaml
