@@ -1,6 +1,6 @@
 ---
 description: Register your first Seed cluster so your Gardener landscape can host Shoot control planes.
-persona: Users
+persona: Operators
 title: Set Up Your First Seed
 weight: 10
 prev: false

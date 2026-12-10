@@ -51,33 +51,21 @@ test('upstream articles are relocated under their new audience sections', () => 
   assert.deepEqual(deploy?.items?.map(item => item.text), ['Deployment & Configuration', 'Gardener Reference'])
   assert.ok(byText('Gardener Reference')?.items?.some(item => item.link === 'deploy/gardener-reference/managed_seed/index.md'))
 
-  // New users start with the concepts, then follow the journey to run their
-  // own Gardener: install -> seed -> operate -> create a shoot -> manage it.
+  // New users start with the concepts, then follow the primary path: use an
+  // existing landscape to create a Shoot. Operators run the "Operate a
+  // Landscape" journey: install -> seed -> operate -> create a shoot -> manage.
   const getStarted = root.items.find((item: TaxonomySidebarItem) => item.text === 'Get Started')
   assert.deepEqual(
     getStarted?.items?.map(item => item.text),
     [
-      'Gardener Concepts', 'Install Gardener', 'Set Up Your First Seed',
-      'Operate Your Garden', 'Create Your First Shoot', 'Manage Your Shoot',
-      'Use a Gardener Landscape',
+      'Gardener Concepts', 'Use a Gardener Landscape', 'Operate a Landscape',
     ],
   )
   assert.equal(getStarted?.items?.[0]?.link, 'getting-started/introduction/index.md')
-  assert.deepEqual(
-    getStarted?.items?.find(item => item.text === 'Install Gardener')?.items?.map(item => item.text),
-    ['Install with the Gardener Operator', 'Run Gardener Locally'],
-  )
-  assert.deepEqual(
-    getStarted?.items?.find(item => item.text === 'Set Up Your First Seed')?.items?.map(item => item.text),
-    ['A Seed on AWS', 'A Seed on GCP', 'A Seed on OpenStack', 'A Seed on Azure'],
-  )
-  assert.deepEqual(
-    getStarted?.items?.find(item => item.text === 'Operate Your Garden')?.items?.map(item => item.text),
-    ['Gardenctl', 'Gardener Dashboard'],
-  )
 
-  // Using an existing landscape remains the alternative path, collapsed.
+  // The existing-landscape path is the primary journey, expanded by default.
   const cloud = getStarted?.items?.find((item: TaxonomySidebarItem) => item.text === 'Use a Gardener Landscape')
+  assert.equal(cloud?.collapsed, false)
   assert.deepEqual(
     cloud?.items?.map(item => item.text),
     [
@@ -87,6 +75,30 @@ test('upstream articles are relocated under their new audience sections', () => 
   )
   assert.equal(cloud?.items?.[0]?.link, 'getting-started/cloud/project/index.md')
   assert.ok(!cloud?.items?.some((item: TaxonomySidebarItem) => item.text === 'Dashboard'))
+
+  // The operator journey is collapsed: install -> seed -> operate -> shoot -> manage.
+  const operate = getStarted?.items?.find((item: TaxonomySidebarItem) => item.text === 'Operate a Landscape')
+  assert.equal(operate?.link, undefined)
+  assert.equal(operate?.collapsed, true)
+  assert.deepEqual(
+    operate?.items?.map(item => item.text),
+    [
+      'Install Gardener', 'Set Up Your First Seed', 'Operate Your Garden',
+      'Create Your First Shoot', 'Manage Your Shoot',
+    ],
+  )
+  assert.deepEqual(
+    operate?.items?.find(item => item.text === 'Install Gardener')?.items?.map(item => item.text),
+    ['Install with the Gardener Operator', 'Run Gardener Locally'],
+  )
+  assert.deepEqual(
+    operate?.items?.find(item => item.text === 'Set Up Your First Seed')?.items?.map(item => item.text),
+    ['A Seed on AWS', 'A Seed on GCP', 'A Seed on OpenStack', 'A Seed on Azure'],
+  )
+  assert.deepEqual(
+    operate?.items?.find(item => item.text === 'Operate Your Garden')?.items?.map(item => item.text),
+    ['Gardenctl', 'Gardener Dashboard'],
+  )
 
   // The developer section no longer carries the operator reference.
   const internals = root.items.find((item: TaxonomySidebarItem) => item.text === 'For Developers')
@@ -120,4 +132,18 @@ test('every documentation page has a navigation entry, including moved leaf page
     .filter(link => !links.has(link))
 
   assert.deepEqual(missing, [])
+})
+
+test('every sidebar link resolves to an existing documentation page', async () => {
+  const pages = await collectMarkdownFiles('hugo/content/docs')
+  const existing = new Set(
+    pages
+      .map(file => rewriteDocsPagePath(relative('hugo/content', file)).slice('docs/'.length))
+      .filter(Boolean),
+  )
+  const dead = flatten(root.items)
+    .map(item => item.link)
+    .filter(link => link !== undefined && !existing.has(link))
+
+  assert.deepEqual(dead, [])
 })

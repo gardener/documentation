@@ -1,6 +1,6 @@
 ---
 description: Deploy the OpenStack provider extension and register a Seed on OpenStack so your landscape can host OpenStack Shoots.
-persona: Users
+persona: Operators
 title: Set Up a Seed on OpenStack
 weight: 30
 prev: false

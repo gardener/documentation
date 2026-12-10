@@ -1,6 +1,6 @@
 ---
 description: Step-by-step installation of Gardener on an existing Kubernetes cluster using the Gardener Operator.
-persona: Users
+persona: Operators
 title: Install Gardener with the Operator
 weight: 20
 prev: false
@@ -268,7 +268,7 @@ kubectl -n garden get pods | grep virtual-garden
 
 # virtual garden: the Gardener APIs are reachable
 export KUBECONFIG=virtual-garden.kubeconfig
-kubectl get apiresources | grep gardener     # shoots, seeds, projects, ...
+kubectl api-resources | grep gardener     # shoots, seeds, projects, ...
 kubectl get shoots,seeds,cloudprofiles        # empty for now — that is expected
 ```
 

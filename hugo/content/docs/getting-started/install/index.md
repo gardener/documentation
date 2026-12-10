@@ -1,6 +1,6 @@
 ---
 description: Deploy Gardener into your own Kubernetes cluster with the Gardener Operator, or run it locally with Docker.
-persona: Users
+persona: Operators
 title: Install Gardener
 weight: 10
 prev: false

@@ -1,6 +1,6 @@
 ---
 description: Deploy the AWS provider extension and register a Seed on AWS so your landscape can host AWS Shoots.
-persona: Users
+persona: Operators
 title: Set Up a Seed on AWS
 weight: 10
 prev: false
