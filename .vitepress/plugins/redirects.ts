@@ -134,4 +134,7 @@ export const PREFIX_REDIRECTS: PrefixRedirect[] = [
   { from: '/api-reference/*', to: '/docs/gardener/api-reference/:splat' },
   // Retired Hugo tutorial tree with no 1:1 successor; land on the guides section.
   { from: '/050-tutorials/*', to: '/docs/guides/' },
+  { from: '/contribute/extensions/*', to: '/contribute/existing-projects/extensions/:splat' },
+  { from: '/contribute/other-components/*', to: '/contribute/existing-projects/other-components/:splat' },
+  { from: '/contribute/dashboard/*', to: '/contribute/existing-projects/dashboard/:splat' },
 ]
