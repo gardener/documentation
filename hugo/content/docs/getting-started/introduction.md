@@ -1,5 +1,6 @@
 ---
 title: Gardener Concepts
+description: The Garden, Seed, and Shoot model — Gardener's three core resources — and the background behind them.
 weight: 10
 prev: false
 next: false
@@ -22,7 +23,19 @@ next: false
 
 # Gardener Concepts
 
-## Problem Space
+Gardener runs Kubernetes clusters as a service. Three resources describe the entire model — everything in the Getting Started journey builds on them:
+
+## The Garden, Seed, and Shoot model
+
+- **Shoot** — a Kubernetes cluster, created and managed by Gardener. This is what you use: you get full administrative access to run your workloads. A Shoot consists of worker nodes; its control plane runs elsewhere.
+- **Seed** — a Kubernetes cluster that hosts the control planes of many Shoots, as ordinary pods. One Seed typically serves one provider and region, and hundreds of Shoots can share it. You never touch a Seed directly when using an existing landscape.
+- **Garden** — the management plane: a Kubernetes cluster hosting the Gardener API, where Shoots, Seeds, Projects, and CloudProfiles live as resources. You interact with it through `kubectl`, the Dashboard, or gardenctl — this is where you create a Shoot.
+
+![Gardener overview architecture](/docs/gardener/concepts/images/gardener-architecture-overview.png)
+
+The pattern in one sentence: the Garden's API accepts your desired Shoot configuration, Gardener places that Shoot's control plane as pods on a Seed, and the Seed's machines run your Shoot's worker nodes. For the component-level details, see [Architecture](/docs/internals/concepts/architecture/).
+
+## Background: the problem space
 
 Let's discuss the problem space first. Why does anyone need something like Gardener?
 
