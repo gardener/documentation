@@ -34,24 +34,26 @@ kubectl get seeds                  # at least one with STATUS Ready
 kubectl get cloudprofiles          # at least one, matching your Seed's provider
 ```
 
-## 2. Prepare a project namespace
+## 2. Create a project
 
-Shoots live in **projects** — namespaces in the virtual Garden that group clusters and manage access to them. (Projects also drive user access and quotas when the landscape uses the Garden API with real users — see [Projects](/docs/capabilities/projects/).) Create one — save the manifest as `namespace.yaml` and apply it:
+Shoots live in **projects** — the virtual Garden groups clusters and manages access through `Project` resources. (Projects also drive user access and quotas when the landscape uses the Garden API with real users — see [Projects](/docs/capabilities/projects/).) Create one — save the manifest as `project.yaml` and apply it:
 
 ```yaml
-apiVersion: v1
-kind: Namespace
+apiVersion: core.gardener.cloud/v1beta1
+kind: Project
 metadata:
-  name: garden-myteam
-  labels:
-    gardener.cloud/role: project
-    project.gardener.cloud/name: myteam
+  name: myteam
+spec:
+  namespace: garden-myteam   # optional; a generated namespace is named garden-myteam-<uid>
 ```
 
 ```bash
-kubectl apply -f namespace.yaml
-# namespace/garden-myteam created
+kubectl apply -f project.yaml
+# project.core.gardener.cloud/myteam created
 ```
+
+Applying the `Project` creates the project namespace `garden-myteam`.
+If you pre-create that namespace labeled `gardener.cloud/role=project` and `project.gardener.cloud/name=myteam`, Gardener adopts it instead of creating it — the [Projects](/docs/capabilities/projects/) overview covers namespace adoption and project roles.
 
 ## 3. Provide infrastructure credentials for the Shoot
 
@@ -76,10 +78,13 @@ kind: CredentialsBinding
 metadata:
   name: aws-credentials-binding
   namespace: garden-myteam
-spec:
+provider:
   type: aws
-  secretRef:
-    name: aws-credentials
+credentialsRef:
+  apiVersion: v1
+  kind: Secret
+  name: aws-credentials
+  namespace: garden-myteam
 ```
 
 Save the block as `shoot-credentials.yaml` and apply it:
@@ -148,8 +153,8 @@ Creating a first Shoot takes roughly 10–30 minutes (infrastructure, control pl
 
 ```bash
 kubectl -n garden-myteam get shoot
-# NAME      CLOUDPROFILE   PROVIDER   REGION        K8S VERSION   LAST OPERATION              STATUS    AGE
-# my-shoot  aws            aws        eu-central-1  1.37.4        Create Succeeded (100%)     healthy   15m
+# NAME      CLOUDPROFILE   PROVIDER   REGION        K8S VERSION   HIBERNATION   LAST OPERATION              STATUS    AGE
+# my-shoot  aws            aws        eu-central-1  1.37.4        Awake         Create Succeeded (100%)     healthy   15m
 ```
 
 `STATUS healthy` and a `100%` last operation mean the cluster is up.
