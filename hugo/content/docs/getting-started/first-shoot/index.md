@@ -36,7 +36,7 @@ kubectl get cloudprofiles          # at least one, matching your Seed's provider
 
 ## 2. Prepare a project namespace
 
-Shoots live in **projects** — namespaces in the virtual Garden that group clusters and manage access to them. (Projects also drive user access and quotas when the landscape uses the Garden API with real users — see [Projects](/docs/capabilities/projects/).) Create one:
+Shoots live in **projects** — namespaces in the virtual Garden that group clusters and manage access to them. (Projects also drive user access and quotas when the landscape uses the Garden API with real users — see [Projects](/docs/capabilities/projects/).) Create one — save the manifest as `namespace.yaml` and apply it:
 
 ```yaml
 apiVersion: v1
@@ -46,6 +46,11 @@ metadata:
   labels:
     gardener.cloud/role: project
     project.gardener.cloud/name: myteam
+```
+
+```bash
+kubectl apply -f namespace.yaml
+# namespace/garden-myteam created
 ```
 
 ## 3. Provide infrastructure credentials for the Shoot
@@ -77,9 +82,17 @@ spec:
     name: aws-credentials
 ```
 
+Save the block as `shoot-credentials.yaml` and apply it:
+
+```bash
+kubectl apply -f shoot-credentials.yaml
+# secret/aws-credentials created
+# credentialsbinding.security.gardener.cloud/aws-credentials-binding created
+```
+
 ## 4. Create the Shoot
 
-A `Shoot` is an ordinary resource of the Gardener API. Start from your provider's example manifest and adapt it — the per-provider usage documentation contains complete, validated examples (AWS: [one zone](/docs/integrations/extensions/infrastructure-extensions/gardener-extension-provider-aws/usage/#example-shoot-manifest-one-availability-zone), GCP, OpenStack, and Azure equivalents). A trimmed example for AWS:
+A `Shoot` is an ordinary resource of the Gardener API. The per-provider usage documentation contains complete, provider-specific examples (AWS: [one zone](/docs/integrations/extensions/infrastructure-extensions/gardener-extension-provider-aws/usage/#example-shoot-manifest-one-availability-zone), GCP, OpenStack, and Azure equivalents). A trimmed example for AWS, following the [upstream example manifest](https://github.com/gardener/gardener/blob/master/example/90-shoot.yaml):
 
 ```yaml
 apiVersion: core.gardener.cloud/v1beta1
@@ -88,22 +101,23 @@ metadata:
   name: my-shoot
   namespace: garden-myteam
 spec:
-  cloudProfileName: aws
+  cloudProfile:
+    name: aws
   credentialsBindingName: aws-credentials-binding
   region: eu-central-1
   kubernetes:
     version: 1.33.4
   provider:
     type: aws
-    region: eu-central-1
     workers:
     - name: workers
       minimum: 2
       maximum: 4
-      machine: m5.large
+      machine:
+        type: m5.large
       volume:
         type: gp2
-        size: 50
+        size: 50Gi
       zones:
       - eu-central-1a
       - eu-central-1b
@@ -113,17 +127,19 @@ spec:
     services: 100.98.0.0/16
     nodes: 100.96.0.0/16
   maintenance:
-    timeWindows:
-    - day: Wednesday
-      startTime: "02:00"
-      endTime: "06:00"
+    timeWindow:
+      begin: "020000+0000"
+      end: "060000+0000"
 ```
 
 > [!NOTE]
-> Values above (machine type, CIDRs, image version) must match what your `CloudProfile` offers. The admission webhooks reject anything else and explain what is wrong.
+> The region, zones, machine types, and Kubernetes version must be offered by your `CloudProfile` — the admission webhooks reject anything else and explain what is wrong. `machine.image` is optional: if omitted, the latest version of the first machine image in the `CloudProfile` is used. `region` belongs at the top level of `spec` — there is no `provider.region`.
+
+Save the manifest as `shoot.yaml` and apply it:
 
 ```bash
 kubectl -n garden-myteam apply -f shoot.yaml
+# shoot.gardener.cloud/my-shoot created
 ```
 
 ## 5. Wait until it is healthy
@@ -137,6 +153,8 @@ kubectl -n garden-myteam get shoot
 ```
 
 `STATUS healthy` and a `100%` last operation mean the cluster is up.
+
+If the last operation gets stuck below `100%`, `kubectl -n garden-myteam describe shoot my-shoot` shows the failing step and the controller's error message. Common causes: credentials that lack permission to create the infrastructure (for AWS: IAM permissions for VPCs, subnets, and load balancers), region quota limits, or the DNS provider configuration. The error message names the failing step.
 
 ## 6. Get the kubeconfig
 
