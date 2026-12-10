@@ -6,6 +6,7 @@ on:
     paths:
       - 'post-processing/**'
       - '.vitepress/plugins/**'
+      - 'hack/**'
       - 'package.json'
       - '.github/workflows/test.yml'
 
