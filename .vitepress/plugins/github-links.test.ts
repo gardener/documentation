@@ -55,9 +55,14 @@ test('keeps the anchor', () => {
 
 test('ignores the ref, so other branches and tags resolve too', () => {
   assert.equal(
-    resolveGithubLink(`${gh}/blob/release/v1.100/docs/api-reference/core.md`, map),
+    resolveGithubLink(`${gh}/blob/v1.100.0/docs/api-reference/core.md`, map),
     '/docs/gardener/api-reference/core/',
   )
+})
+
+test('does not match a deeper unknown path by its suffix', () => {
+  assert.equal(resolveGithubLink(`${gh}/blob/master/charts/docs/README.md`, map), null)
+  assert.equal(resolveGithubLink(`${gh}/tree/master/example/docs`, map), null)
 })
 
 test('maps README.md and tree links of its directory to the section index', () => {

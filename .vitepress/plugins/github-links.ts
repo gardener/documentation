@@ -39,7 +39,7 @@ export function buildGithubLinkMap(srcDir: string): GithubLinkMap {
       // First file wins when one upstream file is aggregated twice.
       if (!map.has(`${repo}/${filePath}`)) map.set(`${repo}/${filePath}`, route)
       // Section index pages also answer tree links to their upstream directory.
-      if (route.endsWith('/') && /^_?index\.md$/i.test(path.posix.basename(rel))) {
+      if (/^_?index\.md$/i.test(path.posix.basename(rel))) {
         const dir = path.posix.dirname(filePath)
         if (!map.has(`${repo}/${dir}`)) map.set(`${repo}/${dir}`, route)
       }
@@ -55,14 +55,11 @@ export function resolveGithubLink(href: string, map: GithubLinkMap): string | nu
   const match = GITHUB_LINK.exec(href)
   if (!match) return null
   const [, repo, , refAndPath, hash = ''] = match
-  const segments = refAndPath.replace(/\/+$/, '').split('/')
-
-  // The ref may itself contain slashes (release/v1.100), so try every split.
-  for (let i = 1; i < segments.length; i++) {
-    const route = map.get(`${repoKey(repo)}/${segments.slice(i).join('/')}`)
-    if (route) return route + hash
-  }
-  return null
+  // Refs containing a slash (release/v1.100) stay unresolved: guessing the
+  // split would map unrelated deeper paths onto a page by their suffix.
+  const filePath = refAndPath.replace(/\/+$/, '').split('/').slice(1).join('/')
+  const route = map.get(`${repoKey(repo)}/${filePath}`)
+  return route ? route + hash : null
 }
 
 // Restores what Docforge did before local files stopped being aggregated
