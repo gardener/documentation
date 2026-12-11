@@ -13,6 +13,7 @@ import { hasMarkdownContent, getTaxonomyChildren } from './theme/utils/sidebar.t
 import { generateAliasRedirects, createAliasRedirectDevPlugin } from './plugins/alias-redirects';
 import { createRobotsTxt } from './plugins/robots.ts';
 import { prevNextDefaults } from './theme/utils/prev-next-defaults.ts';
+import { normalizeDocTitle } from './theme/utils/docs-titles.ts';
 
 const siteBase = process.env.VITE_PUBLIC_BASE_PATH || ''
 const siteSrcDir = 'hugo/content'
@@ -45,6 +46,15 @@ export default withMermaid(defineConfig({
   srcDir: siteSrcDir,
   cleanUrls: true,
   transformPageData(pageData) {
+    // Normalize acronym casing in generated browser titles so they match the
+    // sidebar labels for MANAGED pages whose source frontmatter uses "Vpc",
+    // "Gcp", "Api", and similar.
+    if (typeof pageData.title === 'string' && pageData.title) {
+      pageData.title = normalizeDocTitle(pageData.title)
+    }
+    if (pageData.frontmatter && typeof pageData.frontmatter.title === 'string') {
+      pageData.frontmatter.title = normalizeDocTitle(pageData.frontmatter.title)
+    }
     if (
       pageData.relativePath.startsWith('blog/') &&
       pageData.frontmatter &&
@@ -96,7 +106,12 @@ export default withMermaid(defineConfig({
     // (Netlify preview/branch deploys, Cloudflare Workers previews) set
     // DOCS_SITEMAP_HOSTNAME to their own URL so their sitemap.xml does not
     // advertise URLs that are not served there.
-    hostname: sitemapHostname
+    hostname: sitemapHostname,
+    transformItems(items) {
+      // The aggregated legacy documentation index is archived: it is no longer
+      // part of the navigation and its old URL redirects to /docs/.
+      return items.filter(item => item.url !== 'docs/deploy/gardener-reference/')
+    },
   },
   // VitePress 1.6: transformHead receives a context object and its return
   // value is merged over the existing head tags.
@@ -467,6 +482,18 @@ function getHeadConfig(){
         'data-consent-screen-disclaimer': 'This AI assistant uses your questions to provide answers based on Gardener documentation. Your questions and interactions may be anonymously collected and analyzed to improve the search functionality and overall user experience. We don\'t collect any personally identifiable information. By clicking "Accept", you consent to using this AI-powered feature and the collection of your data. AI-generated responses may contain inaccuracies - please verify important information with the official documentation.',
         'data-consent-screen-accept-button-text': 'I agree, let\'s chat!',
         'data-consent-screen-reject-button-text': 'No, not interested',
+        // Keep the floating launcher compact so it does not cover content on
+        // narrower viewports (the default is a 4.5rem x 5rem tile). The widget
+        // reads width/height/position from data-button-*, while image and
+        // animation settings use the data-launcher-button-* prefix.
+        'data-button-width': '56px',
+        'data-button-height': '56px',
+        'data-button-border-radius': '50%',
+        'data-button-position-right': '16px',
+        'data-button-position-bottom': '16px',
+        'data-launcher-button-image-width': '24',
+        'data-launcher-button-image-height': '24',
+        'data-launcher-button-animation-enabled': 'false',
         'data-modal-example-questions': "How do I access my shoot cluster after it's created?,What happens during the daily maintenance window?,How do I configure worker nodes for my cluster?"
       }
     ]

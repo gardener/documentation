@@ -193,6 +193,14 @@ export type AliasCollectionResult = {
   warnings: string[]
 }
 
+// Routes whose legacy source page should not become the redirect target.
+// `/docs/gardener/` used to be the Hugo documentation index. Its rewritten
+// page is an archived link list, so send the old entry point to the current
+// documentation home instead of to that page.
+const LEGACY_ROUTE_TARGETS: Record<string, string> = {
+  '/docs/gardener/': '/docs/',
+}
+
 export async function collectAliasEntries(srcDir: string, basePath: string): Promise<AliasCollectionResult> {
   const markdownFiles = await collectMarkdownFiles(srcDir)
   const redirects = new Map<string, AliasEntry>()
@@ -208,10 +216,11 @@ export async function collectAliasEntries(srcDir: string, basePath: string): Pro
   for (const [aliasPath, routePath] of routes) {
     const aliasKey = aliasPath.toLowerCase()
     if (canonicalRoutes.has(aliasKey)) continue
+    const legacyTarget = LEGACY_ROUTE_TARGETS[aliasPath]
     redirects.set(aliasKey, {
       aliasPath,
-      sourcePath: 'VitePress rewrites',
-      targetPath: normalizeTargetUrl(routePath, basePath),
+      sourcePath: legacyTarget ? 'LEGACY_ROUTE_TARGETS' : 'VitePress rewrites',
+      targetPath: normalizeTargetUrl(legacyTarget ?? routePath, basePath),
     })
   }
 
@@ -251,7 +260,9 @@ export async function collectAliasEntries(srcDir: string, basePath: string): Pro
 
         const existing = redirects.get(aliasKey)
         if (existing && existing.targetPath !== targetPath) {
-          if (existing.sourcePath === 'VitePress rewrites') continue
+          // Automatic rewrite redirects and the pinned legacy entry point take
+          // precedence over per-page Hugo aliases that point at the same URL.
+          if (existing.sourcePath === 'VitePress rewrites' || existing.sourcePath === 'LEGACY_ROUTE_TARGETS') continue
           warnings.push(`Skipping duplicate alias "${normalizedAlias}" in "${sourcePath}". Already mapped to "${existing.targetPath}" by "${existing.sourcePath}".`)
           continue
         }

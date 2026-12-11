@@ -135,6 +135,14 @@ of showing the build date on every page.
 | `DOCS_NOINDEX=true` | Adds `noindex, nofollow` to pages and `Disallow: /` to `robots.txt`. |
 | `VITEPRESS_DISABLE_LAST_UPDATED=true` | Hides **Last updated** even when Git history is available. |
 
+### Search
+
+Search is VitePress's built-in local search; this site does not use Pagefind.
+The generated index is served from
+`/assets/chunks/@localSearchIndexroot.<hash>.js`. To sanity-check a deployment,
+confirm that the asset returns `200` and contains the page titles you expect.
+Interactive search still needs a browser check.
+
 ## 🔧 Command reference
 
 | Command | Purpose |

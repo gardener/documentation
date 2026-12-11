@@ -54,7 +54,7 @@ test('collectAliasEntries resolves smoke-test redirects with zero warnings', asy
   const target = (alias: string) => redirects.get(alias.toLowerCase())?.targetPath
 
   assert.equal(target('/docs/glossary/'), '/docs/guides/glossary/')
-  assert.equal(target('/docs/gardener/'), '/docs/deploy/gardener-reference/')
+  assert.equal(target('/docs/gardener/'), '/docs/')
   assert.equal(target('/docs/gardener/managed_seed/'), '/docs/deploy/gardener-reference/managed_seed/')
   assert.equal(target('/docs/gardener/shoot-operations/'), '/docs/capabilities/shoot-operations/')
   assert.equal(target('/docs/getting-started/shoots/'), '/docs/getting-started/cloud/shoot-options/')

@@ -3,6 +3,7 @@ import { dirname, join } from 'node:path';
 import { load } from 'js-yaml';
 import { generateSidebar } from 'vitepress-sidebar';
 import type { VitePressSidebarOptions } from 'vitepress-sidebar';
+import { normalizeDocTitle } from './docs-titles.ts';
 
 /**
  * Generates a sidebar with weight-based sorting and standard post-processing.
@@ -16,8 +17,25 @@ export function generateWeightSortedSidebar(config: VitePressSidebarOptions): an
   const sorted = sortByWeight(sidebar, base);
   const filtered = removeIndexEntries(sorted);
   const cleaned = removeEmptyItems(filtered);
+  normalizeSidebarTitles(cleaned[resolvePath].items);
   addTrailingSlashToLinks(cleaned[resolvePath].items);
   return cleaned;
+}
+
+/**
+ * Applies consistent acronym and title casing to generated sidebar labels.
+ * MANAGED page files cannot be edited, so this keeps navigation consistent
+ * without touching the upstream source.
+ */
+export function normalizeSidebarTitles(items: any[]): void {
+  for (const item of items) {
+    if (item && typeof item.text === 'string') {
+      item.text = normalizeDocTitle(item.text);
+    }
+    if (item && Array.isArray(item.items)) {
+      normalizeSidebarTitles(item.items);
+    }
+  }
 }
 
 /**

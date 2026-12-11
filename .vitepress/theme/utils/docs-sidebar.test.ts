@@ -7,6 +7,7 @@ import { rewriteDocsPagePath } from './docs-routes.ts'
 import { generateEnhancedDocsSidebar } from '../docs-sidebar.ts'
 import { hasMarkdownContent, getTaxonomyChildren } from './sidebar.ts'
 import type { TaxonomySidebarItem } from './sidebar.ts'
+import { isActive } from 'vitepress/dist/client/shared.js'
 
 const sidebars = generateEnhancedDocsSidebar()
 const root = sidebars['/docs/']
@@ -21,7 +22,7 @@ test('all documentation pages use the seven-section navigation', () => {
     root.items.map((item: TaxonomySidebarItem) => item.text),
     [
       'Documentation Home', 'Get Started', 'Manage & Troubleshoot Clusters',
-      'Cluster Capabilities', 'Integrations', 'For Platform Operators', 'For Developers',
+      'Cluster Capabilities', 'Integrations', 'Operator Reference', 'For Developers',
     ],
   )
   assert.deepEqual(root.items.map((item: TaxonomySidebarItem) => item.collapsed),
@@ -34,7 +35,6 @@ test('upstream articles are relocated under their new audience sections', () => 
 
   assert.ok(destinations.has('capabilities/shoot-operations/index.md'))
   assert.ok(destinations.has('deploy/operator-reference/index.md'))
-  assert.ok(destinations.has('deploy/gardener-reference/index.md'))
   assert.ok(destinations.has('internals/api-reference/index.md'))
   assert.ok(destinations.has('internals/components/index.md'))
   assert.ok(destinations.has('integrations/extensions/index.md'))
@@ -48,18 +48,18 @@ test('upstream articles are relocated under their new audience sections', () => 
 
   // Operator-facing top-level gardener articles live with the platform
   // operators, not with the developers.
-  const deploy = root.items.find((item: TaxonomySidebarItem) => item.text === 'For Platform Operators')
+  const deploy = root.items.find((item: TaxonomySidebarItem) => item.text === 'Operator Reference')
   assert.deepEqual(deploy?.items?.map(item => item.text), ['Deployment & Configuration', 'Gardener Reference'])
   assert.ok(byText('Gardener Reference')?.items?.some(item => item.link === 'deploy/gardener-reference/managed_seed/index.md'))
 
   // New users start with the concepts, then follow the primary path: use an
-  // existing landscape to create a Shoot. Operators run the "Operate a
-  // Landscape" journey: install -> seed -> operate -> create a shoot -> manage.
+  // existing landscape to create a Shoot. Operators run the "Operator
+  // Quickstart" journey: install -> seed -> operate -> create a shoot -> manage.
   const getStarted = root.items.find((item: TaxonomySidebarItem) => item.text === 'Get Started')
   assert.deepEqual(
     getStarted?.items?.map(item => item.text),
     [
-      'Gardener Concepts', 'Use a Gardener Landscape', 'Operate a Landscape',
+      'Gardener Concepts', 'Use a Gardener Landscape', 'Operator Quickstart',
     ],
   )
   assert.equal(getStarted?.items?.[0]?.link, 'getting-started/introduction/index.md')
@@ -70,7 +70,7 @@ test('upstream articles are relocated under their new audience sections', () => 
   assert.deepEqual(
     cloud?.items?.map(item => item.text),
     [
-      'Gardener Projects', 'Create a Shoot', 'Get the kubeconfig',
+      'Get Access to a Project', 'Create a Shoot', 'Get the kubeconfig',
       'Shoot configuration options', 'Podrick and the Infinite Garden',
     ],
   )
@@ -78,7 +78,7 @@ test('upstream articles are relocated under their new audience sections', () => 
   assert.ok(!cloud?.items?.some((item: TaxonomySidebarItem) => item.text === 'Dashboard'))
 
   // The operator journey is collapsed: install -> seed -> operate -> shoot -> manage.
-  const operate = getStarted?.items?.find((item: TaxonomySidebarItem) => item.text === 'Operate a Landscape')
+  const operate = getStarted?.items?.find((item: TaxonomySidebarItem) => item.text === 'Operator Quickstart')
   assert.equal(operate?.link, undefined)
   assert.equal(operate?.collapsed, true)
   assert.deepEqual(
@@ -110,7 +110,7 @@ test('the operator deployment reference is ordered by manifest weights', () => {
   // The deployment pages carry no weight in the page files until the next
   // aggregation run writes the manifest frontmatter in. The sidebar must
   // still sort by the weights declared in .docforge/documentation/.
-  const deploy = root.items.find((item: TaxonomySidebarItem) => item.text === 'For Platform Operators')
+  const deploy = root.items.find((item: TaxonomySidebarItem) => item.text === 'Operator Reference')
   const reference = deploy?.items?.find((item: TaxonomySidebarItem) => item.text === 'Deployment & Configuration')
   const texts = (reference?.items ?? []).map(item => item.text)
 
@@ -118,6 +118,24 @@ test('the operator deployment reference is ordered by manifest weights', () => {
   assert.equal(texts.at(-1), 'Getting Started Locally')
   assert.ok(texts.indexOf('Deploy Gardenlet') > texts.indexOf('Setup Gardener'))
   assert.ok(texts.indexOf('Migration from Gardener v0 to v1') < texts.indexOf('Getting Started Locally'))
+})
+
+test('every sidebar link matches its rewritten page route', () => {
+  // VitePress rewrites leaf pages to `<page>/index.md`. If a sidebar link does
+  // not normalize to the same route, the current page is never highlighted and
+  // its groups never auto-expand.
+  const base = root.base as string
+  const links = flatten(root.items).filter(
+    item => item.link && !/^https?:/.test(item.link),
+  )
+  assert.ok(links.length > 0)
+  for (const item of links) {
+    const relativePath = `docs/${item.link!.replace(/^\//, '')}`
+    assert.ok(
+      isActive(relativePath, `${base}${item.link}`),
+      `sidebar item "${item.text}" (${item.link}) is never marked active`,
+    )
+  }
 })
 
 test('route-specific legacy sidebars are not exposed', () => {
@@ -130,6 +148,9 @@ test('every documentation page has a navigation entry, including moved leaf page
   const links = new Set(flatten(root.items).map(item => item.link))
   const missing = pages
     .map(file => rewriteDocsPagePath(relative('hugo/content', file)).slice('docs/'.length))
+    // The old Hugo documentation index is an archived link list. Its former
+    // URL redirects to /docs/, and the sidebar deliberately does not expose it.
+    .filter(link => link !== 'deploy/gardener-reference/index.md')
     .filter(link => !links.has(link))
 
   assert.deepEqual(missing, [])
