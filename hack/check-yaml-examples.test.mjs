@@ -26,6 +26,25 @@ test('extractYamlBlocks finds yaml fences and their start lines', () => {
   assert.equal(blocks[1].startLine, 12)
 })
 
+test('extractYamlBlocks accepts longer closers and tilde fences', () => {
+  const md = [
+    '````yaml',
+    'a: 1',
+    '````',
+    '',
+    '~~~yaml',
+    'b: 2',
+    '~~~',
+    '',
+    '```yaml',
+    'c: 3',
+    '~~~',
+    '```',
+  ].join('\n')
+  const blocks = extractYamlBlocks(md)
+  assert.deepEqual(blocks.map(b => b.body), ['a: 1', 'b: 2', 'c: 3\n~~~'])
+})
+
 test('extractYamlBlocks reports an unclosed fence', () => {
   const blocks = extractYamlBlocks('```yaml\na: 1')
   assert.equal(blocks.length, 1)
