@@ -132,7 +132,7 @@ of showing the build date on every page.
 | Variable | Effect |
 |---|---|
 | `DOCS_SITEMAP_HOSTNAME` | Absolute URL of the deployment. Set it on preview and staging builds so `sitemap.xml` and `robots.txt` point at the host that actually serves the pages (default: `https://gardener.cloud`). |
-| `DOCS_NOINDEX=true` | Adds `noindex, nofollow` to pages and `Disallow: /` to `robots.txt`. |
+| `DOCS_NOINDEX=true` | Adds `noindex, nofollow` to pages. `robots.txt` still allows crawling (crawlers must be able to read the `noindex` tag) and drops the sitemap directive. |
 | `VITEPRESS_DISABLE_LAST_UPDATED=true` | Hides **Last updated** even when Git history is available. |
 
 ### Search
