@@ -10,7 +10,10 @@ export function createRobotsTxt(sitemapHostname: string, noindex = false): strin
   const hostname = sitemapHostname.replace(/\/+$/, '')
 
   if (noindex) {
-    return ['User-agent: *', 'Disallow: /', ''].join('\n')
+    // Crawling has to stay allowed so crawlers can read the page-level
+    // `noindex` meta tag; blocking them here would let them index the URL
+    // without its content. The sitemap is omitted on purpose.
+    return ['User-agent: *', 'Allow: /', ''].join('\n')
   }
 
   return ['User-agent: *', 'Allow: /', '', `Sitemap: ${hostname}/sitemap.xml`, ''].join('\n')
