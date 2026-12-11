@@ -14,6 +14,7 @@ import { generateAliasRedirects, createAliasRedirectDevPlugin } from './plugins/
 import { createRobotsTxt } from './plugins/robots.ts';
 import { prevNextDefaults } from './theme/utils/prev-next-defaults.ts';
 import { normalizeDocTitle } from './theme/utils/docs-titles.ts';
+import { canonicalUrl } from './theme/utils/docs-canonical.ts';
 
 const siteBase = process.env.VITE_PUBLIC_BASE_PATH || ''
 const siteSrcDir = 'hugo/content'
@@ -116,13 +117,24 @@ export default withMermaid(defineConfig({
   // VitePress 1.6: transformHead receives a context object and its return
   // value is merged over the existing head tags.
   transformHead(ctx: any) {
+    const relativePath: string = ctx.pageData?.relativePath ?? ''
+    const head: any[] = []
+
+    // Every page declares its production URL so duplicate deployments and
+    // moved pages consolidate on one address. The hostname is the same one
+    // used for sitemap.xml and robots.txt.
+    if (relativePath.endsWith('.md') && !relativePath.startsWith('404.')) {
+      head.push(['link', { rel: 'canonical', href: canonicalUrl(relativePath, siteBase, sitemapHostname) }])
+    }
+
     // Staging deployments duplicate the official site's content under
     // different URLs; keep search engines off them. Production builds
     // (default, no env var) stay indexable.
     if (process.env.DOCS_NOINDEX === 'true') {
-      return [['meta', { name: 'robots', content: 'noindex, nofollow' }]]
+      head.push(['meta', { name: 'robots', content: 'noindex, nofollow' }])
     }
-    return undefined
+
+    return head.length > 0 ? head : undefined
   },
   rewrites(id) {
     return rewriteDocsPagePath(id)

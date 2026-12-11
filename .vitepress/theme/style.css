@@ -149,3 +149,32 @@ img[src='/search.png'] {
     padding: 18px 12px;
   }
 }
+
+/* The Ask AI launcher is a fixed 56px control in the bottom-right corner.
+   On phone widths it would sit on top of full-width body text, so keep it
+   off small screens; the assistant stays available from tablet widths up. */
+@media (max-width: 500px) {
+  #kapa-widget-container {
+    display: none !important;
+  }
+}
+
+/* Keep the fixed Ask AI launcher clear of the reading column. Below the
+   outline breakpoint (1280px) reserve its corner in the article, and at every
+   size leave room at the end of the article/outline so nothing is trapped
+   underneath the launcher. */
+@media (min-width: 501px) and (max-width: 1279px) {
+  .vp-doc {
+    padding-right: 80px;
+  }
+}
+
+@media (min-width: 501px) {
+  .vp-doc {
+    padding-bottom: 96px;
+  }
+
+  .VPDocAsideOutline .content {
+    padding-bottom: 96px;
+  }
+}

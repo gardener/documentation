@@ -62,8 +62,16 @@ export function removeIndexEntries(sidebar: any): any {
         // Filter out bare section-root index entries. After the _index.md → index.md
         // rename, vitepress-sidebar folds index.md into the folder entry, so this
         // rarely matches — kept as a guard against stray root-level index links.
-        if (item.link && (item.link === 'index' || item.link.endsWith('/index'))) {
-          return null;
+        // Match both index.md and _index.md, with or without the trailing slash
+        // that is added for clean URLs.
+        if (item.link && /(?:^|\/)_?index\/?$/.test(item.link)) {
+          // Keep the group and its children when the index entry is a folder
+          // link; only the link itself is redundant.
+          if (item.items?.length) {
+            const { link, ...group } = item
+            return removeIndexEntries(group)
+          }
+          return null
         }
         // Recursively process remaining items
         return removeIndexEntries(item);
