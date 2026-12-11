@@ -34,23 +34,29 @@ in_fence := func(pos) {
     return false
 }
 
-tick_found := text.re_find("`", scope, -1)
+// A code span opens with a run of N backticks and closes only at a run of the
+// same length N. Shorter or longer runs inside the span are literal text, so
+// ``<project>`` and ``code with `tick` <x>`` are both protected.
+tick_found := text.re_find("`+", scope, -1)
 if !is_undefined(tick_found) {
     in_span := false
     span_start := 0
+    span_len := 0
     for g in tick_found {
-        pos := g[0].begin
-        if in_fence(pos) {
+        run := g[0]
+        if in_fence(run.begin) {
             continue
         }
+        run_len := run.end - run.begin
         if in_span {
-            if pos - span_start >= 2 {
-                ignored = append(ignored, {s: span_start, e: pos + 1})
+            if run_len == span_len {
+                ignored = append(ignored, {s: span_start, e: run.end})
+                in_span = false
             }
-            in_span = false
         } else {
             in_span = true
-            span_start = pos
+            span_start = run.begin
+            span_len = run_len
         }
     }
 }
