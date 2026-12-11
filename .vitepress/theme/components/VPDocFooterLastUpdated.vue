@@ -20,12 +20,8 @@ const fm = computed(() => frontmatter.value as Record<string, any>)
 
 const isAggregated = computed(() => {
   if (fm.value.local === true) return false
+  if (typeof fm.value.aggregated === 'boolean') return fm.value.aggregated
   return Boolean(fm.value.github_repo) || fm.value.auto_generated === true
-})
-
-const validatedAgainst = computed(() => {
-  const value = fm.value.validatedAgainst
-  return typeof value === 'string' && value.trim() !== '' ? value.trim() : null
 })
 
 const timestamp = computed(() => {
@@ -62,13 +58,10 @@ onMounted(() => {
 </script>
 
 <template>
-  <div v-if="timestamp || validatedAgainst" class="VPLastUpdated">
-    <p v-if="timestamp">
+  <div v-if="timestamp" class="VPLastUpdated">
+    <p>
       {{ isAggregated ? 'Last synchronized' : (theme.lastUpdated?.text || theme.lastUpdatedText || 'Last updated') }}:
       <time :datetime="isoDatetime">{{ datetime }}</time>
-    </p>
-    <p v-if="validatedAgainst" class="VPLastUpdatedValidated">
-      Validated against {{ validatedAgainst }}
     </p>
   </div>
 </template>
@@ -84,19 +77,6 @@ onMounted(() => {
 @media (min-width: 640px) {
   .VPLastUpdated {
     line-height: 32px;
-  }
-}
-
-.VPLastUpdatedValidated {
-  margin-top: -18px;
-  font-size: 13px;
-  font-weight: 400;
-  color: var(--vp-c-text-3);
-}
-
-@media (min-width: 640px) {
-  .VPLastUpdatedValidated {
-    margin-top: -26px;
   }
 }
 </style>

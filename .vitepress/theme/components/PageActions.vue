@@ -16,7 +16,7 @@ Register in .vitepress/theme/index.ts:
 
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
-import { useData } from 'vitepress'
+import { useData, withBase } from 'vitepress'
 
 interface LinkContext {
   filePath: string
@@ -57,7 +57,9 @@ const links = computed<ResolvedLink[]>(() => {
   if (!config || frontmatter.value.editLink === false) return []
 
   const siteHostname = currentOrigin.value || config.siteHostname || ''
-  const pageUrl = `${siteHostname}/${page.value.relativePath.replace(/\.md$/, '').replace(/\/index$/, '/')}`
+  // withBase keeps sub-path deployments (VITE_PUBLIC_BASE_PATH) intact.
+  const pagePath = withBase(`/${page.value.relativePath.replace(/\.md$/, '').replace(/\/index$/, '/')}`)
+  const pageUrl = `${siteHostname}${pagePath}`
   const context: LinkContext = { filePath: page.value.filePath, frontmatter: frontmatter.value, pageTitle: page.value.title, pageUrl }
 
   return (config.links ?? [])
