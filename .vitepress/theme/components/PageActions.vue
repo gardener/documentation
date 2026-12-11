@@ -15,7 +15,7 @@ Register in .vitepress/theme/index.ts:
 -->
 
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import { useData } from 'vitepress'
 
 interface LinkContext {
@@ -44,11 +44,19 @@ interface ResolvedLink {
 
 const { theme, page, frontmatter } = useData()
 
+// Use the host that is actually serving the page (previews, staging) instead
+// of the hard-coded production hostname. Set after hydration so the server and
+// client render the same initial markup.
+const currentOrigin = ref('')
+onMounted(() => {
+  currentOrigin.value = window.location.origin
+})
+
 const links = computed<ResolvedLink[]>(() => {
   const config = theme.value.pageActions as PageActionsConfig | undefined
   if (!config || frontmatter.value.editLink === false) return []
 
-  const siteHostname = config.siteHostname ?? ''
+  const siteHostname = currentOrigin.value || config.siteHostname || ''
   const pageUrl = `${siteHostname}/${page.value.relativePath.replace(/\.md$/, '').replace(/\/index$/, '/')}`
   const context: LinkContext = { filePath: page.value.filePath, frontmatter: frontmatter.value, pageTitle: page.value.title, pageUrl }
 
