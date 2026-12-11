@@ -92,8 +92,10 @@ structure:
       frontmatter:
         title: Build Extensions
         weight: 35
+      source: https://github.com/gardener/gardener/blob/master/docs/extensions/overview.md
     - fileTree: https://github.com/gardener/gardener/tree/master/docs/extensions
       excludeFiles:
+      - "overview.md"
       - "resources/"
     - dir: resources
       structure:
