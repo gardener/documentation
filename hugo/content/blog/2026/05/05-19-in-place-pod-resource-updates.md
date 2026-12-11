@@ -88,7 +88,7 @@ Like any cluster-wide configuration change, migrating the `VerticalPodAutoscaler
 We developed a dedicated `MutatingWebhook` that automatically filters relevant `VerticalPodAutoscaler` resources and applies the *update mode* change, making the migration seamless. The webhook is deployed through the `VPAInPlaceUpdates` *feature gate*, available in both `gardenlet` and [Gardener Operator](/docs/gardener/concepts/operator/).
 In case the feature gate gets disabled, there is also a *rollback* mechanism, present in both components. During the initialization of either the `gardenlet` or the Gardener operator, the *update mode* gets automatically reverted. These changes have been available since Gardener [v1.137](https://github.com/gardener/gardener/releases/tag/v1.137.0), making *in-place* update mode adoption fully operational and ready for production use.
 
-For detailed information on [usage](/docs/gardener/autoscaling/in-place-resource-updates/) and [enablement](/docs/gardener/enabling-in-place-resource-updates/), refer to the official documentation.
+For detailed information on [usage](/docs/capabilities/autoscaling/in-place-resource-updates/) and [enablement](/docs/capabilities/autoscaling/in-place-resource-updates/), refer to the official documentation.
 
 ## How does Gardener benefit from the *in-place* Pod resource updates adoption ?
 
@@ -119,8 +119,8 @@ With sections covering `VerticalPodAutoscaler` resource overviews (segregated by
 - [VPA v1.4.0 Release Notes](https://github.com/kubernetes/autoscaler/releases/tag/vertical-pod-autoscaler-1.4.0) (introduces *update mode* `InPlaceOrRecreate`)
 - [VPA v1.5.0 Release Notes](https://github.com/kubernetes/autoscaler/releases/tag/vertical-pod-autoscaler-1.5.0) (deprecates *update mode*  `Auto`)
 - [VPA In-Place Updates Documentation](https://github.com/kubernetes/autoscaler/blob/master/vertical-pod-autoscaler/docs/features.md#in-place-updates-inplaceorrecreate)
-- [Gardener Usage: In-Place Resource Updates](/docs/gardener/autoscaling/in-place-resource-updates/)
-- [Gardener Operations: Enabling In-Place Resource Updates](/docs/gardener/enabling-in-place-resource-updates/)
+- [Gardener Usage: In-Place Resource Updates](/docs/capabilities/autoscaling/in-place-resource-updates/)
+- [Gardener Operations: Enabling In-Place Resource Updates](/docs/capabilities/autoscaling/in-place-resource-updates/)
 - [Gardener Resource Manager](/docs/gardener/concepts/resource-manager/)
 - [Gardener v1.137](https://github.com/gardener/gardener/releases/tag/v1.137.0)
 - [Linux cgroups v2](https://www.kernel.org/doc/html/latest/admin-guide/cgroup-v2.html)
