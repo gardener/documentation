@@ -36,28 +36,38 @@ in_fence := func(pos) {
 
 // A code span opens with a run of N backticks and closes only at a run of the
 // same length N. Shorter or longer runs inside the span are literal text, so
-// ``<project>`` and ``code with `tick` <x>`` are both protected.
+// ``<project>`` and ``code with `tick` <x>`` are both protected. An opener
+// without a matching closer is literal text too: CommonMark lets a later pair
+// form the span, so skip that opener and keep scanning.
 tick_found := text.re_find("`+", scope, -1)
 if !is_undefined(tick_found) {
-    in_span := false
-    span_start := 0
-    span_len := 0
+    runs := []
     for g in tick_found {
         run := g[0]
         if in_fence(run.begin) {
             continue
         }
-        run_len := run.end - run.begin
-        if in_span {
-            if run_len == span_len {
-                ignored = append(ignored, {s: span_start, e: run.end})
-                in_span = false
+        runs = append(runs, {b: run.begin, e: run.end})
+    }
+
+    i := 0
+    for i < len(runs) {
+        opener := runs[i]
+        close_idx := -1
+        j := i + 1
+        for j < len(runs) {
+            if runs[j].e - runs[j].b == opener.e - opener.b {
+                close_idx = j
+                break
             }
-        } else {
-            in_span = true
-            span_start = run.begin
-            span_len = run_len
+            j++
         }
+        if close_idx < 0 {
+            i++
+            continue
+        }
+        ignored = append(ignored, {s: opener.b, e: runs[close_idx].e})
+        i = close_idx + 1
     }
 }
 
