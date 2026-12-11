@@ -12,6 +12,7 @@ Garden Linux
 GEP
 (?i)kubeception
 Podrick
+gilly
 (?i)secretbinding
 (?i)secretbindings
 Terraformer
