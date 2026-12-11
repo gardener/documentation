@@ -11,11 +11,17 @@ const children = computed(() => frontmatter.value.taxonomyChildren as Array<{ te
 const pageTitle = computed(() => {
   return frontmatter.value.title || page.value.title || ''
 })
+
+const description = computed(() => {
+  const value = frontmatter.value.description
+  return typeof value === 'string' && value.trim() !== '' ? value.trim() : ''
+})
 </script>
 
 <template>
   <div v-if="children?.length" class="taxonomy-index">
     <h1>{{ pageTitle }}</h1>
+    <p v-if="description" class="taxonomy-intro">{{ description }}</p>
     <ul class="taxonomy-list">
       <li v-for="child in children" :key="child.link">
         <VPLink :href="child.link">{{ child.text }}</VPLink>
@@ -34,6 +40,11 @@ const pageTitle = computed(() => {
   font-weight: 600;
   line-height: 1.25;
   margin-bottom: 1rem;
+}
+
+.taxonomy-intro {
+  margin: -0.4rem 0 1rem;
+  color: var(--vp-c-text-2);
 }
 
 .taxonomy-list {

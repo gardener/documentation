@@ -28,16 +28,28 @@ const validatedAgainst = computed(() => {
   return typeof value === 'string' && value.trim() !== '' ? value.trim() : null
 })
 
-const date = computed(
-  () => new Date(page.value.lastUpdated!)
-)
-const isoDatetime = computed(() => date.value.toISOString())
+const timestamp = computed(() => {
+  const value = page.value.lastUpdated
+  const millis = typeof value === 'number'
+    ? value
+    : value
+      ? new Date(value as unknown as string).getTime()
+      : Number.NaN
+  return Number.isFinite(millis) && millis > 0 ? millis : null
+})
+
+const date = computed(() => new Date(timestamp.value ?? 0))
+const isoDatetime = computed(() => (timestamp.value ? date.value.toISOString() : ''))
 const datetime = ref('')
 
 // set time on mounted hook to avoid hydration mismatch due to
 // potential differences in timezones of the server and clients
 onMounted(() => {
   watchEffect(() => {
+    if (!timestamp.value) {
+      datetime.value = ''
+      return
+    }
     datetime.value = new Intl.DateTimeFormat(
       theme.value.lastUpdated?.formatOptions?.forceLocale ? lang.value : undefined,
       theme.value.lastUpdated?.formatOptions ?? {
@@ -50,8 +62,8 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="VPLastUpdated">
-    <p>
+  <div v-if="timestamp || validatedAgainst" class="VPLastUpdated">
+    <p v-if="timestamp">
       {{ isAggregated ? 'Last synchronized' : (theme.lastUpdated?.text || theme.lastUpdatedText || 'Last updated') }}:
       <time :datetime="isoDatetime">{{ datetime }}</time>
     </p>

@@ -5,14 +5,32 @@ import blogSidebar from './theme/blog-sidebar.ts'
 import {communitySidebar} from "./theme/community-sidebar.ts";
 import { contributeSidebar } from "./theme/contribute-sidebar.ts";
 import path from 'path'
+import fs from 'node:fs/promises'
+import { execSync } from 'node:child_process'
 import { generateEnhancedDocsSidebar } from './theme/docs-sidebar.ts';
 import { rewriteDocsPagePath } from './theme/utils/docs-routes.ts';
 import { hasMarkdownContent, getTaxonomyChildren } from './theme/utils/sidebar.ts';
 import { generateAliasRedirects, createAliasRedirectDevPlugin } from './plugins/alias-redirects';
+import { createRobotsTxt } from './plugins/robots.ts';
 import { prevNextDefaults } from './theme/utils/prev-next-defaults.ts';
 
 const siteBase = process.env.VITE_PUBLIC_BASE_PATH || ''
 const siteSrcDir = 'hugo/content'
+const sitemapHostname = process.env.DOCS_SITEMAP_HOSTNAME || 'https://gardener.cloud'
+
+// VitePress reads `lastUpdated` from `git log -1 -- <file>`. A shallow clone
+// (Cloudflare Workers Builds and many CI checkouts) has no per-file history, so
+// every page resolves to the tip commit and the site would claim the same,
+// misleading build date everywhere. Hide the date instead.
+function hasUsableGitHistory(): boolean {
+  try {
+    return execSync('git rev-parse --is-shallow-repository', {
+      stdio: ['ignore', 'pipe', 'ignore'],
+    }).toString().trim() !== 'true'
+  } catch {
+    return true
+  }
+}
 
 // Pre-compute sidebar data at module level (runs once at build start)
 const allSidebars = {
@@ -65,13 +83,20 @@ export default withMermaid(defineConfig({
   },
   async buildEnd(siteConfig: SiteConfig) {
     await generateAliasRedirects(siteConfig)
+    // Cloudflare injects a content-signals prologue when no robots.txt exists,
+    // which leaves crawlers without a Sitemap directive. Ship a real file.
+    await fs.writeFile(
+      path.join(siteConfig.outDir, 'robots.txt'),
+      createRobotsTxt(sitemapHostname, process.env.DOCS_NOINDEX === 'true'),
+      'utf8',
+    )
   },
   sitemap: {
     // The production deployment targets the official domain. Staging builds
-    // (Netlify preview/branch deploys) set DOCS_SITEMAP_HOSTNAME to their own
-    // URL so their sitemap.xml does not advertise URLs that are not served
-    // there.
-    hostname: process.env.DOCS_SITEMAP_HOSTNAME || 'https://gardener.cloud'
+    // (Netlify preview/branch deploys, Cloudflare Workers previews) set
+    // DOCS_SITEMAP_HOSTNAME to their own URL so their sitemap.xml does not
+    // advertise URLs that are not served there.
+    hostname: sitemapHostname
   },
   // VitePress 1.6: transformHead receives a context object and its return
   // value is merged over the existing head tags.
@@ -87,7 +112,7 @@ export default withMermaid(defineConfig({
   rewrites(id) {
     return rewriteDocsPagePath(id)
   },
-  lastUpdated: process.env.VITEPRESS_DISABLE_LAST_UPDATED !== 'true',
+  lastUpdated: process.env.VITEPRESS_DISABLE_LAST_UPDATED !== 'true' && hasUsableGitHistory(),
   ignoreDeadLinks: true, //ToDo enable
   title: "Gardener",
   description: "A Managed Kubernetes Service Done Right",

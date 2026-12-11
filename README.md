@@ -123,6 +123,18 @@ validatedAgainst: v1.141.0
 Any page can opt out of the date entirely with `lastUpdated: false` in its
 frontmatter.
 
+Builds from a shallow Git clone (for example, Cloudflare Workers Builds) have no
+per-file history. In that case the site hides the **Last updated** date instead
+of showing the build date on every page.
+
+### Preview and staging builds
+
+| Variable | Effect |
+|---|---|
+| `DOCS_SITEMAP_HOSTNAME` | Absolute URL of the deployment. Set it on preview and staging builds so `sitemap.xml` and `robots.txt` point at the host that actually serves the pages (default: `https://gardener.cloud`). |
+| `DOCS_NOINDEX=true` | Adds `noindex, nofollow` to pages and `Disallow: /` to `robots.txt`. |
+| `VITEPRESS_DISABLE_LAST_UPDATED=true` | Hides **Last updated** even when Git history is available. |
+
 ## 🔧 Command reference
 
 | Command | Purpose |
