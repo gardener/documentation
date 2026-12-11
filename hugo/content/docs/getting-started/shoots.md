@@ -1,5 +1,5 @@
 ---
-title: Gardener Shoots
+title: Shoot configuration options
 weight: 50
 prev: false
 next: false
@@ -20,7 +20,7 @@ next: false
 -->
 
 
-# Gardener Shoots
+# Shoot configuration options
 
 ## Overview
 

@@ -13,7 +13,7 @@ next: false
 A **Shoot** is a Kubernetes cluster managed by Gardener. Creating one requires access to a Garden API and a project namespace. Your landscape operator must enable the infrastructure provider and give your project access to a cloud profile and a `CredentialsBinding`.
 
 > [!TIP]
-> Installing Gardener on your own infrastructure instead? Follow the [Create your first Shoot](/docs/getting-started/first-shoot/) tutorial in the Operate a Landscape journey.
+> Installing Gardener on your own infrastructure instead? Follow the [Create your first Shoot](/docs/getting-started/first-shoot/) tutorial in the Operator Quickstart journey.
 
 ## 1. Find out what your landscape offers
 
