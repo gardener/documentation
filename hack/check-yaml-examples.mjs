@@ -31,19 +31,27 @@ export function extractYamlBlocks(content) {
   let inBlock = false
   let body = []
   let startLine = 0
+  let fence = ''
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i]
     if (!inBlock) {
-      if (/^```(yaml|yml)\s*$/.test(line)) {
+      const opener = /^ {0,3}(`{3,}|~{3,})(yaml|yml)\s*$/.exec(line)
+      if (opener) {
         inBlock = true
+        fence = opener[1]
         startLine = i + 1
         body = []
       }
-    } else if (/^```\s*$/.test(line)) {
-      blocks.push({ startLine, body: body.join('\n') })
-      inBlock = false
-    } else if (inBlock) {
-      body.push(line)
+    } else {
+      // CommonMark: the closer uses the same character and at least as many
+      // characters as the opener.
+      const closer = /^ {0,3}(`{3,}|~{3,})\s*$/.exec(line)
+      if (closer && closer[1][0] === fence[0] && closer[1].length >= fence.length) {
+        blocks.push({ startLine, body: body.join('\n') })
+        inBlock = false
+      } else {
+        body.push(line)
+      }
     }
   }
   if (inBlock) blocks.push({ startLine, body: body.join('\n'), unclosed: true })
