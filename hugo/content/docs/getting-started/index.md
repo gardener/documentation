@@ -56,6 +56,12 @@ For platform operators: build and run a landscape yourself, from an empty Kubern
 
 ## What you need
 
+To use an existing landscape (the primary path), you need:
+
+- Access to a Gardener landscape — a Garden kubeconfig or Dashboard login from your landscape operator.
+- A project with permission to create Shoots — see [Get access to a project](/docs/getting-started/cloud/project/).
+- `kubectl`; for convenient Shoot access, `gardenctl` and `gardenlogin`.
+
 If you operate your own landscape, you will need:
 
 - A Kubernetes cluster to run Gardener on (the *runtime cluster*) — or a machine with Docker for the [local setup](/docs/getting-started/local/).

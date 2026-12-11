@@ -71,6 +71,7 @@ Verify the operator is running:
 ```bash
 kubectl -n garden get pods
 # gardener-operator-7d9f8b6c4-abcde   1/1   Running
+# gardener-operator-7d9f8b6c4-fghij   1/1   Running
 ```
 
 ## Step 2: Register the extensions

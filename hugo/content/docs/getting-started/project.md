@@ -74,10 +74,14 @@ Inside of a shoot manifest, a reference to that secret is given so that Gardener
 
 In the shoot manifest, you refer to a SecretBinding and the SecretBinding in turn refers to the actual secret.
 
-> [!NOTE] `CredentialsBinding` — the current form
-> Newer Gardener releases provide `CredentialsBinding` (in the `security.gardener.cloud` API group) for the same purpose: a named binding that lets a project use an infrastructure credential `Secret` without access to the secret's contents. The [Create your first Shoot](/docs/getting-started/first-shoot/) guide uses `CredentialsBinding`; `SecretBinding` is the long-standing equivalent in the core API.
+> [!NOTE] CredentialsBinding — the current form
+> The [Create your first Shoot](/docs/getting-started/first-shoot/) guide uses `CredentialsBinding` (in the `security.gardener.cloud` API group): a named binding that lets a project use an infrastructure credential `Secret` without access to the secret's contents.
+> See the [migration guide](/docs/capabilities/shoot-operations/secretbinding-to-credentialsbinding-migration/) — the legacy `SecretBinding` is deprecated, and Shoots on Kubernetes 1.34 or later may not reference it.
 
 ## SecretBindings
+
+> [!WARNING] Legacy API
+> Follow the [migration guide](/docs/capabilities/shoot-operations/secretbinding-to-credentialsbinding-migration/) for new projects: `SecretBinding` is deprecated in favor of `CredentialsBinding`, and Shoots on Kubernetes 1.34 or later cannot reference it. The material below applies to older landscapes.
 
 ![secretbindings](/docs/getting-started/images/secretbindings.webp)
 

@@ -1,14 +1,14 @@
 ---
 description: Create and connect to a Gardener Shoot using a supported cloud infrastructure provider.
 persona: Users
-title: Use Gardener with Cloud Providers
+title: Use a Gardener Landscape
 weight: 10
 prev: false
 next: false
 ---
 <!-- BANNER:LOCAL -->
 
-# Get Started with Cloud Infrastructure
+# Use a Gardener Landscape
 
 Gardener creates Kubernetes clusters called **Shoots** on supported infrastructure providers such as AWS, Azure, and Google Cloud. You need access to an existing Gardener landscape; an operator must configure the provider and grant you access to its Garden API.
 
