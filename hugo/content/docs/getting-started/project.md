@@ -1,5 +1,5 @@
 ---
-title: Gardener Projects
+title: Get Access to a Project
 weight: 40
 prev: false
 next: false
@@ -20,13 +20,21 @@ next: false
 -->
 
 
-# Gardener Projects
+# Get Access to a Project
 
-## Overview
+A Gardener *project* groups your Shoots, members, service accounts, and cloud credentials. You need membership in a project before you can create a Shoot.
+
+## Get access
+
+1. Ask the landscape operator for a Garden kubeconfig and membership in a project. Project membership is how access to a landscape is granted — there is no separate cluster-access step.
+2. If you may create projects yourself, use the Dashboard tutorial [Working with Projects](/docs/dashboard/working-with-projects/) or apply a [`Project` resource](#projects-on-yaml-level) with `kubectl` against the Garden cluster.
+3. Confirm your role: `admin` members can create and delete Shoots, while `viewer` members can only see them.
+
+## Reference
 
 ![overview](/docs/getting-started/images/overview.webp)
 
-Gardener is all about Kubernetes clusters, which we call shoots. However, Gardener also does user management, delicate permission management and offers technical accounts to integrate its services into other infrastructures. It allows you to create several quotas and it needs credentials to connect to cloud providers. This configuration is grouped in a Project, which belongs to a dedicated user and/or group.
+Gardener is all about Kubernetes clusters, which we call shoots. However, Gardener also does user management, fine-grained permission management and offers technical accounts to integrate its services into other infrastructures. It allows you to create several quotas and it needs credentials to connect to cloud providers. This configuration is grouped in a Project, which belongs to a dedicated user and/or group.
 
 > [!TIP]
 > This page is the deeper reference for the `Project` resource. For the practical flow — creating a project, adding members, and creating infrastructure credentials — follow the [Dashboard tutorial](/docs/dashboard/working-with-projects/), and see [Create your first Shoot](/docs/getting-started/first-shoot/) for how the credentials plug into a `Shoot`.
@@ -62,7 +70,7 @@ ResourceQuotas — if any — will be enforced on the project namespace.
 > [!NOTE] Quotas
 > Since all Gardener resources are custom Kubernetes resources, the usual and well-established concept of ResourceQuotas in Kubernetes can also be applied to Gardener resources. With a ResourceQuota that sets a hard limit on, e.g., `count/shoots.core.gardener.cloud`, you can restrict the number of shoot clusters that can be created in a project.
 
-## Infrastructure Secrets
+## Infrastructure credentials
 
 For Gardener to create all relevant infrastructure that a shoot cluster needs inside a cloud provider, it needs to know how to authenticate to the cloud provider's API. This is done through regular secrets.
 
@@ -70,15 +78,12 @@ For Gardener to create all relevant infrastructure that a shoot cluster needs in
 
 Through the Gardener dashboard, secrets can be created for each supported cloud provider (using the dashboard is the preferred way, as it provides interactive help on what information needs to be placed into the secret and how the corresponding user account on the cloud provider should be configured). All of that is stored in a standard, opaque Kubernetes secret.
 
-Inside of a shoot manifest, a reference to that secret is given so that Gardener knows which secret to use for a given shoot. Consequently, different shoots, even though they are in the same project, can be created on different cloud provider accounts. However, instead of referring to the secret directly, Gardener introduces another layer of indirection called a SecretBinding.
+A shoot manifest does not reference that secret directly. It references a `CredentialsBinding`, a named binding that lets a project use an infrastructure credential `Secret` without exposing the secret's contents. Consequently, different shoots in the same project can use different cloud provider accounts, and a central secret can be shared with other projects without granting read access.
 
-In the shoot manifest, you refer to a SecretBinding and the SecretBinding in turn refers to the actual secret.
+> [!NOTE] CredentialsBinding is the current API
+> The [Create your first Shoot](/docs/getting-started/first-shoot/) guide uses `CredentialsBinding` (in the `security.gardener.cloud` API group). The legacy `SecretBinding` is deprecated, and Shoots on Kubernetes 1.34 or later cannot reference it. See the [migration guide](/docs/capabilities/shoot-operations/secretbinding-to-credentialsbinding-migration/).
 
-> [!NOTE] CredentialsBinding — the current form
-> The [Create your first Shoot](/docs/getting-started/first-shoot/) guide uses `CredentialsBinding` (in the `security.gardener.cloud` API group): a named binding that lets a project use an infrastructure credential `Secret` without access to the secret's contents.
-> See the [migration guide](/docs/capabilities/shoot-operations/secretbinding-to-credentialsbinding-migration/) — the legacy `SecretBinding` is deprecated, and Shoots on Kubernetes 1.34 or later may not reference it.
-
-## SecretBindings
+## Legacy SecretBindings
 
 > [!WARNING] Legacy API
 > Follow the [migration guide](/docs/capabilities/shoot-operations/secretbinding-to-credentialsbinding-migration/) for new projects: `SecretBinding` is deprecated in favor of `CredentialsBinding`, and Shoots on Kubernetes 1.34 or later cannot reference it. The material below applies to older landscapes.

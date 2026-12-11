@@ -13,7 +13,7 @@ next: false
 Gardener creates Kubernetes clusters called **Shoots** on supported infrastructure providers such as AWS, Azure, and Google Cloud. You need access to an existing Gardener landscape; an operator must configure the provider and grant you access to its Garden API.
 
 > [!TIP]
-> You don't have an existing landscape? The [Operate a Landscape](/docs/getting-started/#operate-a-landscape) journey installs Gardener on your own infrastructure and registers your first Seed.
+> You don't have an existing landscape? The [Operator Quickstart](/docs/getting-started/#operator-quickstart) journey installs Gardener on your own infrastructure and registers your first Seed.
 
 ## What you need
 

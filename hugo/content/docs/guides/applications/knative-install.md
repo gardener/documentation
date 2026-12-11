@@ -28,7 +28,7 @@ next: false
 
 ## Overview
 
-This guide walks you through the installation of the latest version of Knative using pre-built images on a [Gardener](https://gardener.cloud) created cluster environment. To set up your own Gardener, see the [documentation](/docs/deploy/gardener-reference/) or have a look at the [landscape-setup-template](https://github.com/gardener/landscape-setup-template) project. To learn more about this open source project, read the [blog on kubernetes.io](https://kubernetes.io/blog/2018/05/17/gardener/).
+This guide walks you through the installation of the latest version of Knative using pre-built images on a [Gardener](https://gardener.cloud) created cluster environment. To set up your own Gardener, see the [documentation](/docs/deploy/) or have a look at the [landscape-setup-template](https://github.com/gardener/landscape-setup-template) project. To learn more about this open source project, read the [blog on kubernetes.io](https://kubernetes.io/blog/2018/05/17/gardener/).
 
 ## Prerequisites
 
@@ -55,7 +55,7 @@ Knative requires a Kubernetes cluster v1.15 or newer.
 
 ### Creating a Kubernetes Cluster
 
-You can create your cluster using `kubectl` CLI by providing a cluster specification yaml file. You can find an example for GCP in the [gardener/gardener repository](https://github.com/gardener/gardener/blob/master/example/90-shoot.yaml). Make sure the namespace matches that of your project. Then just apply the prepared so-called "shoot" cluster CRD with kubectl:
+You can create your cluster using `kubectl` CLI by providing a cluster specification yaml file. You can find an example for GCP in the [Gardener repository on GitHub](https://github.com/gardener/gardener/blob/master/example/90-shoot.yaml). Make sure the namespace matches that of your project. Then just apply the prepared so-called "shoot" cluster CRD with kubectl:
 
 ```sh
 kubectl apply --filename my-cluster.yaml

@@ -23,11 +23,11 @@ next: false
 
 # Get Started
 
-Gardener is a Kubernetes-native platform for creating and operating Kubernetes clusters — called **Shoots** — on any supported infrastructure. If you want to run a cluster, the fastest route is an existing Gardener landscape: you get access to a project and create your first Shoot without operating any of Gardener's components yourself. Running your own landscape is the [Operate a Landscape](#operate-a-landscape) journey.
+Gardener is a Kubernetes-native platform for creating and operating Kubernetes clusters — called **Shoots** — on any supported infrastructure. If you want to run a cluster, the fastest route is an existing Gardener landscape: you get access to a project and create your first Shoot without operating any of Gardener's components yourself. Running your own landscape is the [Operator Quickstart](#operator-quickstart) journey.
 
 - **Your organization already runs a landscape** — the primary path: [Using a Gardener landscape](/docs/getting-started/cloud/): get a Garden kubeconfig, join a project, and create clusters there.
 - **You want to understand what Gardener does** — start with [Gardener concepts](/docs/getting-started/introduction/): the Garden, Seed, and Shoot model in about 10 minutes, no setup required.
-- **You want to operate a landscape yourself** — [Operate a Landscape](#operate-a-landscape): install Gardener, register a Seed, and run your own environment, on real clusters or a [local Docker setup](/docs/getting-started/local/setup/).
+- **You want to operate a landscape yourself** — [Operator Quickstart](#operator-quickstart): install Gardener, register a Seed, and run your own environment, on real clusters or a [local Docker setup](/docs/getting-started/local/setup/).
 
 ![Gardener setup](/docs/gardener/deployment/content/gardener-setup.png)
 
@@ -42,7 +42,9 @@ Gardener is a Kubernetes-native platform for creating and operating Kubernetes c
 
 Every step is self-contained in [Using a Gardener landscape](/docs/getting-started/cloud/).
 
-## Operate a Landscape
+<a id="operate-a-landscape"></a>
+
+## Operator Quickstart
 
 For platform operators: build and run a landscape yourself, from an empty Kubernetes cluster (or a [local Docker setup](/docs/getting-started/local/setup/)) to a running environment.
 

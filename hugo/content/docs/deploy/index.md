@@ -1,7 +1,7 @@
 ---
 description: Advanced deployment and operation guidance for Gardener platform operators.
 persona: Operators
-title: Deploy
+title: Deploy Gardener
 weight: 30
 prev: false
 next: false
@@ -31,7 +31,7 @@ See [Gardener monitoring](/docs/capabilities/observability/operator-reference/),
 
 ## Deeper operational topics
 
-The [Gardener reference](/docs/deploy/gardener-reference/) covers in-depth operational topics:
+The Gardener reference covers in-depth operational topics:
 
 - [Managed Seeds](/docs/deploy/gardener-reference/managed_seed/)
 - [Seed settings](/docs/deploy/gardener-reference/seed_settings/)
