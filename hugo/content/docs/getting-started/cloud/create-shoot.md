@@ -74,7 +74,7 @@ spec:
 
 > [!NOTE]
 > `volume.type` is provider-specific (for example `gp2` on AWS) and can be omitted for the provider default. If your operator's Seed injects default network ranges (`shootDefaults`), some or all of the `networking` block may be omitted — the admission webhooks reject any value your `CloudProfile` does not offer, and the error message names the field.
-> See [Create your first Shoot](/docs/getting-started/first-shoot/) for complete provider-specific example manifests, including the `infrastructureConfig` and `controlPlaneConfig` blocks that some providers require or recommend.
+> See the usage documentation of each provider extension for complete, provider-specific examples — including the `infrastructureConfig` and `controlPlaneConfig` blocks that some providers require or recommend. For example: [AWS](/docs/integrations/extensions/infrastructure-extensions/gardener-extension-provider-aws/usage/).
 
 ```bash
 kubectl apply -n garden-<project> -f shoot.yaml

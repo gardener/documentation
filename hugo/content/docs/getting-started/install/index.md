@@ -30,7 +30,7 @@ There are two ways to get a running Gardener:
 | Path | When to use it | Guide |
 | --- | --- | --- |
 | **Your own cluster (recommended)** | You have a Kubernetes cluster — managed (EKS, GKE, OpenShift, ...) or self-managed — where Gardener can run. This is the production-oriented path. | [Install with the Gardener Operator](/docs/getting-started/install/operator/) |
-| **Local, on your machine** | You want to evaluate or develop against Gardener on your laptop. Everything runs in Docker (KinD). Needs roughly 8 CPUs, 16 GiB memory, and 120 GiB of disk. | [Run Gardener locally](/docs/getting-started/local/) |
+| **Local, on your machine** | You want to evaluate or develop against Gardener on your laptop. Everything runs in Docker (KinD). Needs roughly 8 CPUs, 16 GiB memory, and 120 GiB of disk. | [Run Gardener locally](/docs/getting-started/local/setup/) |
 
 Both paths follow the same logical steps:
 

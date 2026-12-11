@@ -97,7 +97,7 @@ kubectl apply -f shoot-credentials.yaml
 
 ## 4. Create the Shoot
 
-A `Shoot` is an ordinary resource of the Gardener API. The per-provider usage documentation contains complete, provider-specific examples (AWS: [one zone](/docs/integrations/extensions/infrastructure-extensions/gardener-extension-provider-aws/usage/#example-shoot-manifest-one-availability-zone), GCP, OpenStack, and Azure equivalents). A trimmed example for AWS, following the [upstream example manifest](https://github.com/gardener/gardener/blob/master/example/90-shoot.yaml):
+A `Shoot` is an ordinary resource of the Gardener API. The per-provider usage documentation contains complete, provider-specific examples (AWS: [one zone](/docs/integrations/extensions/infrastructure-extensions/gardener-extension-provider-aws/usage/#example-shoot-manifest-one-availability-zone); [GCP](/docs/integrations/extensions/infrastructure-extensions/gardener-extension-provider-gcp/usage/#example-shoot-manifest), [OpenStack](/docs/integrations/extensions/infrastructure-extensions/), and [Azure](/docs/integrations/extensions/infrastructure-extensions/gardener-extension-provider-azure/usage/#example-shoot-manifest-zoned) equivalents). A trimmed example for AWS, following the [upstream example manifest](https://github.com/gardener/gardener/blob/master/example/90-shoot.yaml):
 
 ```yaml
 apiVersion: core.gardener.cloud/v1beta1

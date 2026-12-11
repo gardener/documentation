@@ -5,6 +5,8 @@ export const STATIC_REDIRECTS: Record<string, string> = {
   '/about/': '/',
   '/hardend_shoots_report.html': '/hardened_shoots_report.html',
   '/docs/getting-started/cloud/dashboard/': '/docs/dashboard/',
+  // The local-deployment intro was merged into its setup guide.
+  '/docs/getting-started/local/': '/docs/getting-started/local/setup/',
 
   // Typos and a stray trailing dash observed in the wild.
   '/docs/dasboard/automated-resource-management/': '/docs/dashboard/automated-resource-management/',

@@ -10,7 +10,7 @@ next: false
 
 # Internals
 
-Gardener is built around Kubernetes APIs and controllers. These references explain how its management plane and Shoot control planes fit together. For source code work, start with the [local development setup](/docs/getting-started/local/).
+Gardener is built around Kubernetes APIs and controllers. These references explain how its management plane and Shoot control planes fit together. For source code work, start with the [local development setup](/docs/getting-started/local/setup/).
 
 ## Architecture and components
 

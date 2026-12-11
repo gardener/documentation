@@ -138,11 +138,7 @@ export function generateEnhancedDocsSidebar(): Record<string, any> {
             link: 'getting-started/install/index.md',
             items: [
               { text: 'Install with the Gardener Operator', link: 'getting-started/install/operator/index.md' },
-              {
-                text: 'Run Gardener Locally',
-                link: 'getting-started/local/index.md',
-                items: [{ text: 'Deploy Gardener Locally', link: 'getting-started/local/setup/index.md' }],
-              },
+              { text: 'Deploy Gardener Locally', link: 'getting-started/local/setup/index.md' },
             ],
             collapsed: false,
           },
