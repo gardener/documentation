@@ -9,6 +9,7 @@ import { generateEnhancedDocsSidebar } from './theme/docs-sidebar.ts';
 import { hasMarkdownContent, getTaxonomyChildren } from './theme/utils/sidebar.ts';
 import { generateAliasRedirects, createAliasRedirectDevPlugin } from './plugins/alias-redirects';
 import { prevNextDefaults } from './theme/utils/prev-next-defaults.ts';
+import { buildGithubLinkMap, githubLinksPlugin } from './plugins/github-links.ts';
 
 const indexPattern = new RegExp(/\/?_?index\.md$/i);
 const siteBase = process.env.VITE_PUBLIC_BASE_PATH || ''
@@ -101,6 +102,7 @@ export default withMermaid(defineConfig({
         tokens[idx].attrSet('v-pre', '')
         return defaultCodeInline(tokens, idx, options, env, self)
       }
+      githubLinksPlugin(md, buildGithubLinkMap(siteSrcDir))
     },
   },
   mermaid: {
