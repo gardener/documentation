@@ -6,6 +6,7 @@ import {communitySidebar} from "./theme/community-sidebar.ts";
 import { contributeSidebar } from "./theme/contribute-sidebar.ts";
 import path from 'path'
 import fs from 'node:fs/promises'
+import { readFileSync } from 'node:fs'
 import { execSync } from 'node:child_process'
 import { generateEnhancedDocsSidebar } from './theme/docs-sidebar.ts';
 import { rewriteDocsPagePath } from './theme/utils/docs-routes.ts';
@@ -19,6 +20,14 @@ import { canonicalUrl } from './theme/utils/docs-canonical.ts';
 const siteBase = process.env.VITE_PUBLIC_BASE_PATH || ''
 const siteSrcDir = 'hugo/content'
 const sitemapHostname = process.env.DOCS_SITEMAP_HOSTNAME || 'https://gardener.cloud'
+
+function isManagedSource(file: string): boolean {
+  try {
+    return /<!--\s*BANNER:MANAGED\s*-->/.test(readFileSync(file, 'utf8'))
+  } catch {
+    return false
+  }
+}
 
 // VitePress reads `lastUpdated` from `git log -1 -- <file>`. A shallow clone
 // (Cloudflare Workers Builds and many CI checkouts) has no per-file history, so
@@ -77,6 +86,19 @@ export default withMermaid(defineConfig({
     pageData.frontmatter.prev ??= prevNext
     pageData.frontmatter.next ??= prevNext
 
+    // Page head data is what VitePress keeps in sync during client-side
+    // navigation. A canonical emitted by transformHead would stay on the first
+    // page a reader loads.
+    pageData.frontmatter.head = [
+      ...(pageData.frontmatter.head ?? []),
+      ['link', { rel: 'canonical', href: canonicalUrl(pageData.relativePath, siteBase, sitemapHostname) }],
+    ]
+
+    // Aggregated pages say "Last synchronized". The MANAGED banner is the
+    // source of truth, which also covers empty aggregator indexes that have no
+    // github_repo or auto_generated key.
+    pageData.frontmatter.aggregated = isManagedSource(path.join(siteSrcDir, pageData.filePath))
+
     // Only process index pages
     if (!pageData.relativePath.endsWith('index.md')) return
 
@@ -116,25 +138,14 @@ export default withMermaid(defineConfig({
   },
   // VitePress 1.6: transformHead receives a context object and its return
   // value is merged over the existing head tags.
-  transformHead(ctx: any) {
-    const relativePath: string = ctx.pageData?.relativePath ?? ''
-    const head: any[] = []
-
-    // Every page declares its production URL so duplicate deployments and
-    // moved pages consolidate on one address. The hostname is the same one
-    // used for sitemap.xml and robots.txt.
-    if (relativePath.endsWith('.md') && !relativePath.startsWith('404.')) {
-      head.push(['link', { rel: 'canonical', href: canonicalUrl(relativePath, siteBase, sitemapHostname) }])
-    }
-
+  transformHead() {
     // Staging deployments duplicate the official site's content under
     // different URLs; keep search engines off them. Production builds
     // (default, no env var) stay indexable.
     if (process.env.DOCS_NOINDEX === 'true') {
-      head.push(['meta', { name: 'robots', content: 'noindex, nofollow' }])
+      return [['meta', { name: 'robots', content: 'noindex, nofollow' }]]
     }
-
-    return head.length > 0 ? head : undefined
+    return undefined
   },
   rewrites(id) {
     return rewriteDocsPagePath(id)

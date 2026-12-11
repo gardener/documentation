@@ -13,6 +13,6 @@ test('robots.txt normalizes a trailing slash on the hostname', () => {
   assert.match(createRobotsTxt('https://docs.example.com/'), /Sitemap: https:\/\/docs\.example\.com\/sitemap\.xml/)
 })
 
-test('staging builds disallow crawling', () => {
-  assert.equal(createRobotsTxt('https://staging.example.com', true), 'User-agent: *\nDisallow: /\n')
+test('staging builds allow crawling so the noindex meta tag is readable', () => {
+  assert.equal(createRobotsTxt('https://staging.example.com', true), 'User-agent: *\nAllow: /\n')
 })
