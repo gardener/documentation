@@ -12,6 +12,7 @@ import PageFeedback from './components/PageFeedback.vue'
 import VPFeatures from './components/VPFeatures.vue'
 import CardGrid from './components/CardGrid.vue'
 import SidebarActiveItem from './components/SidebarActiveItem.vue'
+import ValidationMeta from './components/ValidationMeta.vue'
 import { initAnalytics } from './utils/analytics'
 import './style.css'
 
@@ -21,6 +22,7 @@ export default {
   Layout() {
     return h(DefaultTheme.Layout, null, {
       'doc-before': () => h(TaxonomyIndex),
+      'doc-footer-before': () => h(ValidationMeta),
       'aside-top': () => h(BlogPostMeta),
       'aside-outline-before': () => [h(PageActions), h(PageFeedback)],
       'home-features-before': () => h(Banner),
