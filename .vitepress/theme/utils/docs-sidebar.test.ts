@@ -97,8 +97,8 @@ test('upstream articles are relocated under their new audience sections', () => 
     ['A Seed on AWS', 'A Seed on GCP', 'A Seed on OpenStack', 'A Seed on Azure'],
   )
   assert.deepEqual(
-    operate?.items?.find(item => item.text === 'Operate Your Garden')?.items?.map(item => item.text),
-    ['Gardenctl', 'Gardener Dashboard'],
+    operate?.items?.find(item => item.text === 'Operate Your Garden')?.items?.map(item => item.link),
+    ['guides/gardenctl/index.md', 'dashboard/index.md'],
   )
 
   // The developer section no longer carries the operator reference.
@@ -112,12 +112,20 @@ test('the operator deployment reference is ordered by manifest weights', () => {
   // still sort by the weights declared in .docforge/documentation/.
   const deploy = root.items.find((item: TaxonomySidebarItem) => item.text === 'Operator Reference')
   const reference = deploy?.items?.find((item: TaxonomySidebarItem) => item.text === 'Deployment & Configuration')
-  const texts = (reference?.items ?? []).map(item => item.text)
+  // Assert on links: the manifest can regenerate display titles, but the
+  // pages they point at stay stable.
+  const links = (reference?.items ?? []).map(item => item.link)
 
-  assert.equal(texts[0], 'Setup Gardener')
-  assert.equal(texts.at(-1), 'Getting Started Locally')
-  assert.ok(texts.indexOf('Deploy Gardenlet') > texts.indexOf('Setup Gardener'))
-  assert.ok(texts.indexOf('Migration from Gardener v0 to v1') < texts.indexOf('Getting Started Locally'))
+  assert.equal(links[0], 'deploy/operator-reference/setup_gardener/index.md')
+  assert.equal(links.at(-1), 'deploy/operator-reference/getting_started_locally/index.md')
+  assert.ok(
+    links.indexOf('deploy/operator-reference/deploy_gardenlet/index.md') >
+      links.indexOf('deploy/operator-reference/setup_gardener/index.md'),
+  )
+  assert.ok(
+    links.indexOf('deploy/operator-reference/migration_v0_to_v1_source_file/index.md') <
+      links.indexOf('deploy/operator-reference/getting_started_locally/index.md'),
+  )
 })
 
 test('every sidebar link matches its rewritten page route', () => {
