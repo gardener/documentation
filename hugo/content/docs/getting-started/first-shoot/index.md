@@ -185,6 +185,15 @@ See [Accessing Shoot Clusters](/docs/capabilities/shoots/shoot_access/) for the 
 
 ## 7. Verify
 
+If you used **Option A (gardenctl)**, your shell already points at the Shoot:
+
+```bash
+kubectl get nodes
+kubectl get pods -A
+```
+
+If you used **Option B (temporary kubeconfig)**, point `KUBECONFIG` at the file you created:
+
 ```bash
 KUBECONFIG=my-shoot.kubeconfig kubectl get nodes
 KUBECONFIG=my-shoot.kubeconfig kubectl get pods -A

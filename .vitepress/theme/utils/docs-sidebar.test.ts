@@ -1,10 +1,11 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { relative } from 'node:path'
+import { relative, join } from 'node:path'
 import { collectMarkdownFiles } from '../../plugins/alias-redirects.ts'
 import { rewriteDocsPagePath } from './docs-routes.ts'
 
 import { generateEnhancedDocsSidebar } from '../docs-sidebar.ts'
+import { hasMarkdownContent, getTaxonomyChildren } from './sidebar.ts'
 import type { TaxonomySidebarItem } from './sidebar.ts'
 
 const sidebars = generateEnhancedDocsSidebar()
@@ -146,4 +147,25 @@ test('every sidebar link resolves to an existing documentation page', async () =
     .filter(link => link !== undefined && !existing.has(link))
 
   assert.deepEqual(dead, [])
+})
+
+// Regression: config.mts transformPageData must resolve pageData.filePath
+// against srcDir before calling hasMarkdownContent. Without the join, the
+// file read fails, hasMarkdownContent returns true via its catch, and empty
+// aggregator indexes (FAQ, Shoot, Shoot Operations, ...) render blank instead
+// of listing their children.
+test('empty aggregator indexes resolve to a non-empty child list', () => {
+  const srcDir = 'hugo/content'
+  const aggregators = [
+    'docs/faq/index.md',
+    'docs/gardener/shoot/index.md',
+    'docs/gardener/shoot-operations/index.md',
+  ]
+  for (const source of aggregators) {
+    const resolved = join(srcDir, source)
+    assert.equal(hasMarkdownContent(resolved), false, `${source} should be an empty aggregator`)
+    const rewritten = rewriteDocsPagePath(source)
+    const children = getTaxonomyChildren(rewritten, sidebars)
+    assert.ok(children && children.length > 0, `${rewritten} should list its children`)
+  }
 })

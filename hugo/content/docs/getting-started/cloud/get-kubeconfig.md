@@ -18,13 +18,18 @@ Install and configure [`gardenctl`](/docs/guides/gardenctl/) and `gardenlogin` w
 
 ```sh
 gardenctl target --garden example-garden --project example-project --shoot example-shoot
+eval "$(gardenctl kubectl-env bash)"
 ```
 
-Set `KUBECONFIG` for your shell as described in the [gardenctl guide](/docs/guides/gardenctl/), then verify the connection:
+The `kubectl-env` command points your shell's `KUBECONFIG` at the targeted Shoot (use `zsh`, `fish`, or `powershell` instead of `bash` for your shell). Then verify the connection:
 
 ```sh
 kubectl get nodes
 ```
+
+## Download from the Dashboard
+
+If your landscape runs the Gardener Dashboard, open the Shoot, choose the access/kubeconfig action, and download a kubeconfig for your user. Save it and point `KUBECONFIG` at the file, then run `kubectl get nodes`.
 
 ## Request a temporary admin kubeconfig
 

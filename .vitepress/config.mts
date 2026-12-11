@@ -52,7 +52,10 @@ export default withMermaid(defineConfig({
     if (!pageData.relativePath.endsWith('index.md')) return
 
     // Build the absolute file path
-    if (hasMarkdownContent(pageData.filePath)) return
+    // filePath is relative to srcDir (hugo/content); resolve it so the file
+    // read works. Without this, readFileSync fails, hasMarkdownContent returns
+    // true via its catch, and empty aggregator indexes never get a child list.
+    if (hasMarkdownContent(path.join(siteSrcDir, pageData.filePath))) return
 
     // Look up sidebar children for this path
     const children = getTaxonomyChildren(pageData.relativePath, allSidebars)
