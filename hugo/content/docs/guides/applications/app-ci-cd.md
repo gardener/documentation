@@ -245,7 +245,7 @@ jobs:
 
 The discovery server URL may vary depending on your Gardener landscape configuration.
 
-For help with `server-ca-discovery-url`, see: [Retrieve the CA of a shoot cluster via Gardener Discovery Server](/docs/other-components/gardener-discovery-server/api/#retrieve-the-ca-of-a-shoot-cluster).
+For help with `server-ca-discovery-url`, see: [Retrieve the CA of a shoot cluster via Gardener Discovery Server](/docs/internals/components/gardener-discovery-server/api/#retrieve-the-ca-of-a-shoot-cluster).
 
 To obtain your `Shoot` cluster's UID, simply run:
 
@@ -257,6 +257,6 @@ Once everything is configured, you can trigger the workflow, and the `kubectl` c
 
 ## References
 
-- [Gardener Structured Authentication](/docs/gardener/shoot/shoot_access/)
+- [Gardener Structured Authentication](/docs/capabilities/shoots/shoot_access/)
 - [GitHub Actions Defining Trust using job_workflow_ref](https://docs.github.com/en/actions/how-tos/secure-your-work/security-harden-deployments/oidc-with-reusable-workflows#defining-the-trust-conditions)
 - [kubernetes-auth github action](https://github.com/gardener/cc-utils/blob/b7e4d874f30171964c5262a0bc20d644f4bcedba/.github/actions/kubernetes-auth/action.yaml#L9-L34)

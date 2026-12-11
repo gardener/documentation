@@ -2,7 +2,7 @@
 aliases:
   - /docs/resources/resources
 description: Interesting and useful content on Kubernetes
-persona: Developers
+persona: Users
 title: Resources
 weight: 100
 prev: false

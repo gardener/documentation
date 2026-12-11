@@ -1,6 +1,6 @@
 ---
-title: Gardener Shoots
-weight: 4
+title: Shoot configuration options
+weight: 50
 prev: false
 next: false
 ---
@@ -20,7 +20,7 @@ next: false
 -->
 
 
-# Gardener Shoots
+# Shoot configuration options
 
 ## Overview
 
@@ -58,7 +58,7 @@ Each data plane runs in an infrastructure account owned by the end user. By sele
 > 
 > Currently, there is no way to move a single cluster to a different account. You would rather have to re-create a cluster and migrate workloads by different means.
 
-As part of the infrastructure you chose, the region for the data plane has to be chosen as well. The Gardener scheduler will try to place the control plane on a seed cluster based on a minimal-distance strategy. See [Gardener Scheduler](/docs/gardener/concepts/scheduler/) for more details.
+As part of the infrastructure you chose, the region for the data plane has to be chosen as well. The Gardener scheduler will try to place the control plane on a seed cluster based on a minimal-distance strategy. See [Gardener Scheduler](/docs/internals/concepts/scheduler/) for more details.
 
 ![basic-configurations-3](/docs/getting-started/images/basic-configurations-3.webp)
 
@@ -111,9 +111,9 @@ An alternative is to use an identity provider and issue OIDC tokens.
 
 In addition to the basic configuration options introduced above, Gardener offers a variety of options to tweak the control plane's behavior. It is possible to define an event TTL (default 1h), add an OIDC configuration or activate some feature gates. You could also alter the scheduling profile or define an audit logging policy. In addition, the control plane can be configured to run in HA mode (applied on a node or zone level), but keep in mind that once you enable HA, you cannot go back.
 
-In case you have specific requirements for the cluster internal DNS, Gardener offers a plugin mechanism for custom core DNS rules or optimization with node-local DNS. For more information, see [Custom DNS Configuration](/docs/gardener/networking/custom-dns-config/) and [NodeLocalDNS Configuration](/docs/gardener/networking/node-local-dns/).
+In case you have specific requirements for the cluster internal DNS, Gardener offers a plugin mechanism for custom core DNS rules or optimization with node-local DNS. For more information, see [Custom DNS Configuration](/docs/capabilities/networking/custom-dns-config/) and [NodeLocalDNS Configuration](/docs/capabilities/networking/node-local-dns/).
 
-Another category of configuration options is dedicated to the nodes and the infrastructure they are running on. Every provider has their own perks and some of them are exposed. Check the [detailed documentation](/docs/extensions/infrastructure-extensions/) of the relevant extension for your infrastructure provider.
+Another category of configuration options is dedicated to the nodes and the infrastructure they are running on. Every provider has their own perks and some of them are exposed. Check the [detailed documentation](/docs/integrations/extensions/infrastructure-extensions/) of the relevant extension for your infrastructure provider.
 
 You can fine-tune the cluster-autoscaler or help the kubelet to cope better with your workload.
 
@@ -127,7 +127,7 @@ A slightly more complex way is to set the configuration through the YAML file it
 
 ![worker-pools-2](/docs/getting-started/images/worker-pools-2.webp)
 
-This allows you to configure more properties of a worker pool, like the timeout after which an unhealthy machine is getting replaced. For more options, see the [Worker](/docs/gardener/api-reference/core/#worker) API reference.
+This allows you to configure more properties of a worker pool, like the timeout after which an unhealthy machine is getting replaced. For more options, see the [Worker](/docs/internals/api-reference/core/#worker) API reference.
 
 ## How to Change Things
 

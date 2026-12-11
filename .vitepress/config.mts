@@ -5,21 +5,50 @@ import blogSidebar from './theme/blog-sidebar.ts'
 import {communitySidebar} from "./theme/community-sidebar.ts";
 import { contributeSidebar } from "./theme/contribute-sidebar.ts";
 import path from 'path'
+import fs from 'node:fs/promises'
+import { readFileSync } from 'node:fs'
+import { execSync } from 'node:child_process'
 import { generateEnhancedDocsSidebar } from './theme/docs-sidebar.ts';
+import { rewriteDocsPagePath } from './theme/utils/docs-routes.ts';
 import { hasMarkdownContent, getTaxonomyChildren } from './theme/utils/sidebar.ts';
 import { generateAliasRedirects, createAliasRedirectDevPlugin } from './plugins/alias-redirects';
+import { createRobotsTxt } from './plugins/robots.ts';
 import { prevNextDefaults } from './theme/utils/prev-next-defaults.ts';
+import { normalizeDocTitle } from './theme/utils/docs-titles.ts';
+import { canonicalUrl } from './theme/utils/docs-canonical.ts';
 
-const indexPattern = new RegExp(/\/?_?index\.md$/i);
 const siteBase = process.env.VITE_PUBLIC_BASE_PATH || ''
 const siteSrcDir = 'hugo/content'
+const sitemapHostname = process.env.DOCS_SITEMAP_HOSTNAME || 'https://gardener.cloud'
+
+function isManagedSource(file: string): boolean {
+  try {
+    return /<!--\s*BANNER:MANAGED\s*-->/.test(readFileSync(file, 'utf8'))
+  } catch {
+    return false
+  }
+}
+
+// VitePress reads `lastUpdated` from `git log -1 -- <file>`. A shallow clone
+// (Cloudflare Workers Builds and many CI checkouts) has no per-file history, so
+// every page resolves to the tip commit and the site would claim the same,
+// misleading build date everywhere. Hide the date instead.
+function hasUsableGitHistory(): boolean {
+  try {
+    return execSync('git rev-parse --is-shallow-repository', {
+      stdio: ['ignore', 'pipe', 'ignore'],
+    }).toString().trim() !== 'true'
+  } catch {
+    return true
+  }
+}
 
 // Pre-compute sidebar data at module level (runs once at build start)
 const allSidebars = {
   '/blog/': blogSidebar()['/blog/'],
   '/community/': communitySidebar()['/community/'],
   '/contribute/': contributeSidebar()['/contribute/'],
-  '/docs/': generateEnhancedDocsSidebar()['/docs/']
+  ...generateEnhancedDocsSidebar(),
 };
 
 export default withMermaid(defineConfig({
@@ -27,6 +56,15 @@ export default withMermaid(defineConfig({
   srcDir: siteSrcDir,
   cleanUrls: true,
   transformPageData(pageData) {
+    // Normalize acronym casing in generated browser titles so they match the
+    // sidebar labels for MANAGED pages whose source frontmatter uses "Vpc",
+    // "Gcp", "Api", and similar.
+    if (typeof pageData.title === 'string' && pageData.title) {
+      pageData.title = normalizeDocTitle(pageData.title)
+    }
+    if (pageData.frontmatter && typeof pageData.frontmatter.title === 'string') {
+      pageData.frontmatter.title = normalizeDocTitle(pageData.frontmatter.title)
+    }
     if (
       pageData.relativePath.startsWith('blog/') &&
       pageData.frontmatter &&
@@ -48,15 +86,27 @@ export default withMermaid(defineConfig({
     pageData.frontmatter.prev ??= prevNext
     pageData.frontmatter.next ??= prevNext
 
+    // Page head data is what VitePress keeps in sync during client-side
+    // navigation. A canonical emitted by transformHead would stay on the first
+    // page a reader loads.
+    pageData.frontmatter.head = [
+      ...(pageData.frontmatter.head ?? []),
+      ['link', { rel: 'canonical', href: canonicalUrl(pageData.relativePath, siteBase, sitemapHostname) }],
+    ]
+
+    // Aggregated pages say "Last synchronized". The MANAGED banner is the
+    // source of truth, which also covers empty aggregator indexes that have no
+    // github_repo or auto_generated key.
+    pageData.frontmatter.aggregated = isManagedSource(path.join(siteSrcDir, pageData.filePath))
+
     // Only process index pages
     if (!pageData.relativePath.endsWith('index.md')) return
 
     // Build the absolute file path
-    const configDir = path.dirname(fileURLToPath(import.meta.url))
-    const filePath = path.resolve(configDir, '..', 'hugo', 'content', pageData.relativePath)
-
-    // Check if the markdown body is empty
-    if (hasMarkdownContent(filePath)) return
+    // filePath is relative to srcDir (hugo/content); resolve it so the file
+    // read works. Without this, readFileSync fails, hasMarkdownContent returns
+    // true via its catch, and empty aggregator indexes never get a child list.
+    if (hasMarkdownContent(path.join(siteSrcDir, pageData.filePath))) return
 
     // Look up sidebar children for this path
     const children = getTaxonomyChildren(pageData.relativePath, allSidebars)
@@ -66,18 +116,41 @@ export default withMermaid(defineConfig({
   },
   async buildEnd(siteConfig: SiteConfig) {
     await generateAliasRedirects(siteConfig)
+    // Cloudflare injects a content-signals prologue when no robots.txt exists,
+    // which leaves crawlers without a Sitemap directive. Ship a real file.
+    await fs.writeFile(
+      path.join(siteConfig.outDir, 'robots.txt'),
+      createRobotsTxt(sitemapHostname, process.env.DOCS_NOINDEX === 'true'),
+      'utf8',
+    )
   },
   sitemap: {
-    hostname: 'https://gardener.cloud'
+    // The production deployment targets the official domain. Staging builds
+    // (Netlify preview/branch deploys, Cloudflare Workers previews) set
+    // DOCS_SITEMAP_HOSTNAME to their own URL so their sitemap.xml does not
+    // advertise URLs that are not served there.
+    hostname: sitemapHostname,
+    transformItems(items) {
+      // The aggregated legacy documentation index is archived: it is no longer
+      // part of the navigation and its old URL redirects to /docs/.
+      return items.filter(item => item.url !== 'docs/deploy/gardener-reference/')
+    },
+  },
+  // VitePress 1.6: transformHead receives a context object and its return
+  // value is merged over the existing head tags.
+  transformHead() {
+    // Staging deployments duplicate the official site's content under
+    // different URLs; keep search engines off them. Production builds
+    // (default, no env var) stay indexable.
+    if (process.env.DOCS_NOINDEX === 'true') {
+      return [['meta', { name: 'robots', content: 'noindex, nofollow' }]]
+    }
+    return undefined
   },
   rewrites(id) {
-    if (!indexPattern.test(id) && id.endsWith('.md')) {
-      return id.slice(0, -3) + '/index.md';
-    }
-
-    return id;
+    return rewriteDocsPagePath(id)
   },
-  lastUpdated: true,
+  lastUpdated: process.env.VITEPRESS_DISABLE_LAST_UPDATED !== 'true' && hasUsableGitHistory(),
   ignoreDeadLinks: true, //ToDo enable
   title: "Gardener",
   description: "A Managed Kubernetes Service Done Right",
@@ -383,6 +456,14 @@ function getViteConfig(basePath: string, srcDir: string) {
               new URL('./theme/components/VPSidebarItem.vue', import.meta.url)
           )
         },
+        // Relabel VitePress's "Last updated" for aggregated content and render
+        // the optional `validatedAgainst` frontmatter field (see the component).
+        {
+          find: /^.*\/VPDocFooterLastUpdated\.vue$/,
+          replacement: fileURLToPath(
+              new URL('./theme/components/VPDocFooterLastUpdated.vue', import.meta.url)
+          )
+        },
       ]
     }
   }
@@ -424,6 +505,18 @@ function getHeadConfig(){
         'data-consent-screen-disclaimer': 'This AI assistant uses your questions to provide answers based on Gardener documentation. Your questions and interactions may be anonymously collected and analyzed to improve the search functionality and overall user experience. We don\'t collect any personally identifiable information. By clicking "Accept", you consent to using this AI-powered feature and the collection of your data. AI-generated responses may contain inaccuracies - please verify important information with the official documentation.',
         'data-consent-screen-accept-button-text': 'I agree, let\'s chat!',
         'data-consent-screen-reject-button-text': 'No, not interested',
+        // Keep the floating launcher compact so it does not cover content on
+        // narrower viewports (the default is a 4.5rem x 5rem tile). The widget
+        // reads width/height/position from data-button-*, while image and
+        // animation settings use the data-launcher-button-* prefix.
+        'data-button-width': '56px',
+        'data-button-height': '56px',
+        'data-button-border-radius': '50%',
+        'data-button-position-right': '16px',
+        'data-button-position-bottom': '16px',
+        'data-launcher-button-image-width': '24',
+        'data-launcher-button-image-height': '24',
+        'data-launcher-button-animation-enabled': 'false',
         'data-modal-example-questions': "How do I access my shoot cluster after it's created?,What happens during the daily maintenance window?,How do I configure worker nodes for my cluster?"
       }
     ]

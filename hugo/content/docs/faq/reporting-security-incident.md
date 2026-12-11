@@ -21,4 +21,4 @@ next: false
 
 # How can you report a security incident?
 
-To report a security incident for Gardener, please follow the steps outlined in the [Reporting a Security Incident](/docs/security-and-compliance/security-incident/) topic.
+To report a security incident for Gardener, please follow the steps outlined in the [Reporting a Security Incident](/docs/capabilities/security/compliance/security-incident/) topic.

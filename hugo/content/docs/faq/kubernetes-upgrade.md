@@ -34,7 +34,7 @@ In order to manually update your cluster, you need to change the value of `kuber
 - Once your cluster has been upgraded, you cannot rollback to a previous version.
 
 > [!WARNING]
-> Before updating a cluster, you should be aware of the [potential errors this might cause](/docs/gardener/shoot/shoot_kubernetes_versions/).
+> Before updating a cluster, you should be aware of the [potential errors this might cause](/docs/capabilities/shoots/shoot_kubernetes_versions/).
 
 The following video will dive into a Kubernetes outage in production that Monzo experienced, its causes and effects, and the architectural and operational lessons learned.
 

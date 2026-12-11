@@ -62,6 +62,7 @@
 (?i)fastapi
 (?i)fasthttp
 (?i)fermiumlabs
+(?i)finanz
 (?i)firefox
 (?i)firehose
 (?i)firestore
@@ -91,6 +92,7 @@
 (?i)ibm
 (?i)influxdb
 (?i)innodb
+(?i)informatik
 (?i)istiod
 (?i)jakarta
 (?i)javadoc
@@ -128,6 +130,7 @@
 (?i)nats
 (?i)neovim
 (?i)netcat
+(?i)netlify
 (?i)nextjs
 (?i)numpy
 (?i)nvme
@@ -171,7 +174,9 @@
 (?i)systemd
 (?i)tailscale
 (?i)taxii
+(?i)technologie
 (?i)telfhash
+(?i)telekom
 (?i)temurin
 (?i)testcontainers
 (?i)tigera

@@ -1,0 +1,51 @@
+name: Getting-Started Example Checks
+
+# Fails when the getting-started examples reference a Kubernetes version
+# that has reached its end-of-life date (per kubernetes.io/releases), or
+# when a fenced YAML example no longer parses. Runs on PRs touching those
+# docs, weekly, and on demand.
+
+on:
+  schedule:
+    - cron: '0 9 * * 1' # Mondays
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'hugo/content/docs/getting-started/**'
+      - 'hack/check-eol-versions.mjs'
+      - 'hack/check-yaml-examples.mjs'
+      - '.github/workflows/eol-versions.yml'
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Getting-started Kubernetes versions
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          persist-credentials: false
+
+      - name: Enable corepack
+        run: corepack enable
+
+      - name: Setup Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 24
+
+      - name: Install deps
+        run: pnpm install --frozen-lockfile
+
+      - name: Check for end-of-life versions
+        run: node hack/check-eol-versions.mjs
+
+      - name: Check YAML examples parse
+        run: node hack/check-yaml-examples.mjs

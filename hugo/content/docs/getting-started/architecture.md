@@ -1,6 +1,6 @@
 ---
 title: Architecture
-weight: 2
+weight: 20
 prev: false
 next: false
 ---

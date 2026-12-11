@@ -100,6 +100,49 @@ tags:
 ---
 ```
 
+## 🕓 Dates and version transparency
+
+Pages can show three different dates. They answer different questions and are
+never mixed up:
+
+| What you see | Meaning |
+|---|---|
+| **Last updated: \<date\>** | LOCAL content: the date of the last commit to that file in this repository. |
+| **Last synchronized: \<date\>** | Aggregated (MANAGED) content: the date the aggregation last wrote a *change* to this file — a sync run that finds no change does not advance it. This is a *synchronization* date: it does **not** say when the content was edited upstream or that the procedure was validated. |
+| **Validated against \<version\>** | Optional. Shown only when a maintainer has set the `validatedAgainst` frontmatter field. Records the Gardener release a procedure was actually tested against. Never assume it: add it only after you have verified the steps. |
+
+`validatedAgainst` is opt-in frontmatter, for example:
+
+```yaml
+---
+title: Your Page
+validatedAgainst: v1.141.0
+---
+```
+
+Any page can opt out of the date entirely with `lastUpdated: false` in its
+frontmatter.
+
+Builds from a shallow Git clone (for example, Cloudflare Workers Builds) have no
+per-file history. In that case the site hides the **Last updated** date instead
+of showing the build date on every page.
+
+### Preview and staging builds
+
+| Variable | Effect |
+|---|---|
+| `DOCS_SITEMAP_HOSTNAME` | Absolute URL of the deployment. Set it on preview and staging builds so `sitemap.xml` and `robots.txt` point at the host that actually serves the pages (default: `https://gardener.cloud`). |
+| `DOCS_NOINDEX=true` | Adds `noindex, nofollow` to pages. `robots.txt` still allows crawling (crawlers must be able to read the `noindex` tag) and drops the sitemap directive. |
+| `VITEPRESS_DISABLE_LAST_UPDATED=true` | Hides **Last updated** even when Git history is available. |
+
+### Search
+
+Search is VitePress's built-in local search; this site does not use Pagefind.
+The generated index is served from
+`/assets/chunks/@localSearchIndexroot.<hash>.js`. To sanity-check a deployment,
+confirm that the asset returns `200` and contains the page titles you expect.
+Interactive search still needs a browser check.
+
 ## 🔧 Command reference
 
 | Command | Purpose |

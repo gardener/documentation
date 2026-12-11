@@ -1,8 +1,9 @@
 import { readFileSync, existsSync } from 'node:fs';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
 import { load } from 'js-yaml';
 import { generateSidebar } from 'vitepress-sidebar';
 import type { VitePressSidebarOptions } from 'vitepress-sidebar';
+import { normalizeDocTitle } from './docs-titles.ts';
 
 /**
  * Generates a sidebar with weight-based sorting and standard post-processing.
@@ -16,8 +17,25 @@ export function generateWeightSortedSidebar(config: VitePressSidebarOptions): an
   const sorted = sortByWeight(sidebar, base);
   const filtered = removeIndexEntries(sorted);
   const cleaned = removeEmptyItems(filtered);
+  normalizeSidebarTitles(cleaned[resolvePath].items);
   addTrailingSlashToLinks(cleaned[resolvePath].items);
   return cleaned;
+}
+
+/**
+ * Applies consistent acronym and title casing to generated sidebar labels.
+ * MANAGED page files cannot be edited, so this keeps navigation consistent
+ * without touching the upstream source.
+ */
+export function normalizeSidebarTitles(items: any[]): void {
+  for (const item of items) {
+    if (item && typeof item.text === 'string') {
+      item.text = normalizeDocTitle(item.text);
+    }
+    if (item && Array.isArray(item.items)) {
+      normalizeSidebarTitles(item.items);
+    }
+  }
 }
 
 /**
@@ -44,8 +62,16 @@ export function removeIndexEntries(sidebar: any): any {
         // Filter out bare section-root index entries. After the _index.md → index.md
         // rename, vitepress-sidebar folds index.md into the folder entry, so this
         // rarely matches — kept as a guard against stray root-level index links.
-        if (item.link && (item.link === 'index' || item.link.endsWith('/index'))) {
-          return null;
+        // Match both index.md and _index.md, with or without the trailing slash
+        // that is added for clean URLs.
+        if (item.link && /(?:^|\/)_?index\/?$/.test(item.link)) {
+          // Keep the group and its children when the index entry is a folder
+          // link; only the link itself is redundant.
+          if (item.items?.length) {
+            const { link, ...group } = item
+            return removeIndexEntries(group)
+          }
+          return null
         }
         // Recursively process remaining items
         return removeIndexEntries(item);
@@ -122,7 +148,7 @@ export function getWeightForItem(item: any, base): number {
   // Directory entries carry their own index.md link (useFolderLinkFromIndexFile),
   // so read the folder weight from the directory item's own link.
   if (item.items && Array.isArray(item.items) && item.link && typeof item.link === 'string') {
-    const weight = getWeightFromFile(item.link, base);
+    const weight = getWeightFromFile(item.link, base) ?? getManifestWeight(item.link);
     if (weight !== null) {
       return weight;
     }
@@ -130,7 +156,7 @@ export function getWeightForItem(item: any, base): number {
   
   // If it's a leaf item with a link, get weight from that file
   if (item.link && typeof item.link === 'string') {
-    const weight = getWeightFromFile(item.link, base);
+    const weight = getWeightFromFile(item.link, base) ?? getManifestWeight(item.link);
     if (weight !== null) {
       return weight;
     }
@@ -138,6 +164,91 @@ export function getWeightForItem(item: any, base): number {
   
   // Default weight if no weight found
   return Number.MAX_SAFE_INTEGER;
+}
+
+// ---------------------------------------------------------------------------
+// Manifest weights
+//
+// The docforge manifests (.docforge/documentation/*.yaml) are the source of
+// truth for section ordering: they declare frontmatter.weight for pages, and
+// the nightly aggregation run writes those values into the page files. Until
+// that run has happened, the page files carry no weight and weight sorting
+// silently falls back to alphabetical order. To keep the navigation ordered
+// from the very first commit, resolve the weights declared in the manifest as
+// a fallback.
+
+type ManifestNode = {
+  dir?: string
+  file?: string
+  fileTree?: string
+  manifest?: string
+  frontmatter?: { weight?: unknown }
+  structure?: ManifestNode[]
+}
+
+const manifestWeights = new Map<string, number>()
+let manifestWeightsLoaded = false
+
+function manifestWeightOf(node: ManifestNode): number | null {
+  return typeof node.frontmatter?.weight === 'number' ? node.frontmatter.weight : null
+}
+
+function readManifestStructure(manifestPath: string): ManifestNode[] {
+  if (!existsSync(manifestPath)) return []
+  try {
+    const doc = load(readFileSync(manifestPath, 'utf-8')) as { structure?: ManifestNode[] }
+    return Array.isArray(doc?.structure) ? doc.structure : []
+  } catch {
+    return []
+  }
+}
+
+function walkManifestNodes(
+  nodes: ManifestNode[],
+  baseDir: string,
+  dirPath: string[],
+  inheritedWeight: number | null,
+): void {
+  for (const node of nodes) {
+    const weight = manifestWeightOf(node)
+    if (node.manifest) {
+      // Included manifests merge their structure into the current directory
+      // (same semantics as docforge's mergeFolders).
+      const includePath = node.manifest.startsWith('/')
+        ? node.manifest
+        : join(baseDir, node.manifest)
+      walkManifestNodes(readManifestStructure(includePath), dirname(includePath), dirPath, inheritedWeight)
+    } else if (node.dir) {
+      walkManifestNodes(node.structure ?? [], baseDir, [...dirPath, node.dir], weight ?? inheritedWeight)
+    } else if (node.file) {
+      // Shorthand form: `file:` holds a URL and the output name is its basename.
+      const fileName = node.file.split('/').pop() ?? node.file
+      const entryName = fileName === '_index.md' ? 'index' : fileName.replace(/\.md$/, '')
+      const declared = weight ?? inheritedWeight
+      if (declared !== null) {
+        manifestWeights.set([...dirPath, entryName].join('/'), declared)
+      }
+    }
+    // fileTree: no per-file weight declarations
+  }
+}
+
+export function getManifestWeight(link: string): number | null {
+  if (!manifestWeightsLoaded) {
+    manifestWeightsLoaded = true
+    const docsManifestDir = join(process.cwd(), '.docforge', 'documentation')
+    walkManifestNodes(
+      readManifestStructure(join(docsManifestDir, 'documentation.yaml')),
+      docsManifestDir,
+      [],
+      null,
+    )
+  }
+  if (!link) return null
+  // Tolerate the trailing-slash form (addTrailingSlashToLinks) as well as the
+  // bare and `.md`/`/index.md` forms the manifest keys are built from.
+  const normalized = link.replace(/^\//, '').replace(/\.md$/, '').replace(/\/+$/, '')
+  return manifestWeights.get(normalized) ?? null
 }
 
 /**
@@ -153,6 +264,17 @@ export function getWeightFromFile(link: string, base?: string): number | null {
       filePath = join(process.cwd(), 'hugo', 'content', base, 'index.md');
     } else if (link.endsWith('/index.md')) {
       // Folder link as produced by useFolderLinkFromIndexFile (e.g. "dashboard/index.md")
+      filePath = join(process.cwd(), 'hugo', 'content', base, link);
+    } else if (link.endsWith('/')) {
+      // Trailing-slash leaf link (as emitted after addTrailingSlashToLinks). The
+      // page is either a folder with an index.md or a same-named leaf file; prefer
+      // the folder index when both could match.
+      const folderIndex = join(process.cwd(), 'hugo', 'content', base, `${link}index.md`);
+      filePath = existsSync(folderIndex)
+        ? folderIndex
+        : join(process.cwd(), 'hugo', 'content', base, `${link.slice(0, -1)}.md`);
+    } else if (link.endsWith('.md')) {
+      // Already a file path (e.g. "glossary.md"); do not append another ".md".
       filePath = join(process.cwd(), 'hugo', 'content', base, link);
     } else {
       // Regular leaf files

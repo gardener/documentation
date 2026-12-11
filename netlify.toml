@@ -1,9 +1,19 @@
+# This Netlify site is staging/mirror: the canonical production deployment
+# lives at https://gardener.cloud. So the primary deployment, like all preview
+# and branch deploys, points its sitemap at its own URL (Netlify's DEPLOY_URL)
+# and sets noindex, so it never competes with the official site for search
+# rankings. If this deploy ever becomes canonical (e.g. gardener.cloud added
+# here as a custom domain), remove DOCS_NOINDEX=true and set
+# DOCS_SITEMAP_HOSTNAME to the canonical URL instead.
 [build]
-    command = "make ci-build"
+    command = "DOCS_NOINDEX=true DOCS_SITEMAP_HOSTNAME=$DEPLOY_URL make ci-build"
     publish = ".vitepress/dist"
 
 [context.deploy-preview]
-    command = "make ci-build-preview"
+    command = "DOCS_NOINDEX=true DOCS_SITEMAP_HOSTNAME=$DEPLOY_URL make ci-build-preview"
+
+[context.branch-deploy]
+    command = "DOCS_NOINDEX=true DOCS_SITEMAP_HOSTNAME=$DEPLOY_URL make ci-build"
 
 # Proxy Plausible event endpoint through our own domain to avoid adblockers.
 # https://plausible.io/docs/proxy/guides/netlify

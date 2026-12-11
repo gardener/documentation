@@ -21,12 +21,13 @@ next: false
 
 # Reconciliation
 
-## What is impacted during a reconciliation?
+## What happens during a reconciliation?
 
-Infrastructure and DNSRecord reconciliation are only done during usual reconciliation if there were relevant changes. Otherwise, they are only done during maintenance.
+Gardener compares the `Shoot` specification with the actual state and runs the operations needed to converge. What that means for the cluster depends on what changed: control-plane components may restart, worker nodes may be rolled, and infrastructure or DNS records may be updated. Check the [Shoot status](/docs/capabilities/shoots/shoot_status/) for the current operation and conditions.
 
-## How do you steer a reconciliation?
+## How is a reconciliation triggered?
 
-Reconciliation is bound to the maintenance time window of a cluster. This means that your shoot will be reconciled regularly, without need for input.
-
-Outside of the maintenance time window your shoot will only reconcile if you change the specification or if you explicitly trigger it. To learn how, see [Trigger shoot operations](/docs/gardener/shoot-operations/shoot_operations/).
+- Changing the `Shoot` specification starts a reconciliation immediately. If `.spec.maintenance.confineSpecUpdateRollout=true`, the change is applied during the next maintenance window instead.
+- By default, `gardenlet` also performs regular reconciliations every `controllers.shoot.syncPeriod` (default `1h`). Operators can set `controllers.shoot.reconcileInMaintenanceOnly=true` to run these regular reconciliations only inside the maintenance window. See the [gardenlet configuration](/docs/internals/concepts/gardenlet/).
+- Gardener runs one maintenance operation per day inside `.spec.maintenance.timeWindow`. It applies Kubernetes and machine-image updates, and it also performs the reconciliation when `reconcileInMaintenanceOnly` or `confineSpecUpdateRollout` is enabled.
+- To trigger a reconciliation explicitly, use the `gardener.cloud/operation=reconcile` annotation. To learn how, see [Trigger shoot operations](/docs/capabilities/shoot-operations/shoot_operations/).
