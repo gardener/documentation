@@ -28,12 +28,12 @@ Gardener runs Kubernetes clusters as a service. Three resources describe the ent
 ## The Garden, Seed, and Shoot model
 
 - **Shoot** — a Kubernetes cluster, created and managed by Gardener. This is what you use: you get full administrative access to run your workloads. A Shoot consists of worker nodes; its control plane runs elsewhere.
-- **Seed** — a Kubernetes cluster that hosts the control planes of many Shoots, as ordinary pods. One Seed typically serves one provider and region, and hundreds of Shoots can share it. You never touch a Seed directly when using an existing landscape.
+- **Seed** — a Kubernetes cluster that hosts the control planes of many Shoots, as ordinary pods. The Seed runs in a specific provider and region, and hundreds of Shoots can share it; those Shoots can use the same infrastructure provider as the Seed or a different one. You never touch a Seed directly when using an existing landscape.
 - **Garden** — the management plane: a Kubernetes cluster hosting the Gardener API, where Shoots, Seeds, Projects, and CloudProfiles live as resources. You interact with it through `kubectl`, the Dashboard, or gardenctl — this is where you create a Shoot.
 
 ![Gardener overview architecture](/docs/gardener/concepts/images/gardener-architecture-overview.png)
 
-The pattern in one sentence: the Garden's API accepts your desired Shoot configuration, Gardener places that Shoot's control plane as pods on a Seed, and the Seed's machines run your Shoot's worker nodes. For the component-level details, see [Architecture](/docs/internals/concepts/architecture/).
+The pattern in one sentence: the Garden's API accepts your desired Shoot configuration, Gardener places that Shoot's control plane as pods on a Seed, and the Shoot's worker nodes run in the Shoot's own infrastructure account and region — which may use a different provider than the Seed. For the component-level details, see [Architecture](/docs/internals/concepts/architecture/).
 
 ## Background: the problem space
 

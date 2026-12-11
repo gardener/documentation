@@ -27,7 +27,7 @@ Gardener is a Kubernetes-native platform for creating and operating Kubernetes c
 
 - **Your organization already runs a landscape** — the primary path: [Using a Gardener landscape](/docs/getting-started/cloud/): get a Garden kubeconfig, join a project, and create clusters there.
 - **You want to understand what Gardener does** — start with [Gardener concepts](/docs/getting-started/introduction/): the Garden, Seed, and Shoot model in about 10 minutes, no setup required.
-- **You want to operate a landscape yourself** — [Operate a Landscape](#operate-a-landscape): install Gardener, register a Seed, and run your own environment, on real clusters or a [local Docker setup](/docs/getting-started/local/).
+- **You want to operate a landscape yourself** — [Operate a Landscape](#operate-a-landscape): install Gardener, register a Seed, and run your own environment, on real clusters or a [local Docker setup](/docs/getting-started/local/setup/).
 
 ![Gardener setup](/docs/gardener/deployment/content/gardener-setup.png)
 
@@ -44,7 +44,7 @@ Every step is self-contained in [Using a Gardener landscape](/docs/getting-start
 
 ## Operate a Landscape
 
-For platform operators: build and run a landscape yourself, from an empty Kubernetes cluster (or a [local Docker setup](/docs/getting-started/local/)) to a running environment.
+For platform operators: build and run a landscape yourself, from an empty Kubernetes cluster (or a [local Docker setup](/docs/getting-started/local/setup/)) to a running environment.
 
 | Step | What you do | You end up with |
 | --- | --- | --- |
@@ -64,7 +64,7 @@ To use an existing landscape (the primary path), you need:
 
 If you operate your own landscape, you will need:
 
-- A Kubernetes cluster to run Gardener on (the *runtime cluster*) — or a machine with Docker for the [local setup](/docs/getting-started/local/).
+- A Kubernetes cluster to run Gardener on (the *runtime cluster*) — or a machine with Docker for the [local setup](/docs/getting-started/local/setup/).
 - A DNS zone you (or your operator) can manage.
 - An object-storage account (S3, GCS, Swift, Blob, ...) for control-plane backups.
 - A cloud account on the infrastructure where your clusters should run.

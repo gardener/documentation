@@ -28,8 +28,8 @@ Your Shoot is up. This page is the map for everything you will do to keep it run
 ## Keep it up to date
 
 - [Shoot operations](/docs/capabilities/shoot-operations/) — Kubernetes version upgrades, worker-pool updates, in-place vs. rolling updates.
-- [Supported versions](/docs/capabilities/shoot-operations/) — which Kubernetes and machine-image versions are supported.
-- [Maintenance windows](/docs/capabilities/shoots/) — Gardener performs updates automatically within the window you configured on the `Shoot`.
+- [Supported versions](/docs/capabilities/shoot-operations/supported_k8s_versions/) — which Kubernetes and machine-image versions are supported.
+- [Maintenance windows](/docs/capabilities/shoots/shoot_maintenance/) — Gardener performs updates automatically within the window you configured on the `Shoot`.
 
 ## Scale it
 
@@ -44,7 +44,7 @@ Your Shoot is up. This page is the map for everything you will do to keep it run
 
 ## Watch it
 
-- [Shoot status](/docs/capabilities/shoots/) — the conditions and last-operation fields to read when something moves.
+- [Shoot status](/docs/capabilities/shoots/shoot_status/) — the conditions and last-operation fields to read when something moves.
 - [Observability](/docs/capabilities/observability/) — per-Shoot logging, metrics, and dashboards.
 - [Landscape monitoring](/docs/capabilities/observability/operator-reference/) — operator-level alerting and connectivity.
 

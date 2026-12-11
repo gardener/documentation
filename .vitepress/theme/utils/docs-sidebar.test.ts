@@ -90,7 +90,7 @@ test('upstream articles are relocated under their new audience sections', () => 
   )
   assert.deepEqual(
     operate?.items?.find(item => item.text === 'Install Gardener')?.items?.map(item => item.text),
-    ['Install with the Gardener Operator', 'Run Gardener Locally'],
+    ['Install with the Gardener Operator', 'Deploy Gardener Locally'],
   )
   assert.deepEqual(
     operate?.items?.find(item => item.text === 'Set Up Your First Seed')?.items?.map(item => item.text),

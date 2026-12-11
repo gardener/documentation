@@ -24,4 +24,4 @@ Running additional Shoot clusters requires more resources. On macOS, the local e
 
 Use the [detailed local deployment guide](/docs/deploy/operator-reference/getting_started_locally/) for the supported KinD, Garden, Seed, and Shoot setup steps.
 
-If you want to create a Kubernetes cluster on a cloud provider through an existing Gardener landscape, follow [Get Started with Cloud Infrastructure](/docs/getting-started/cloud/) instead. To deploy and operate a shared Gardener landscape, see [Deploy Gardener](/docs/deploy/).
+If you want to create a Kubernetes cluster on a cloud provider through an existing Gardener landscape, follow [Get Started with Cloud Infrastructure](/docs/getting-started/cloud/) instead. To deploy and operate a shared Gardener landscape, see [Deploy Gardener](/docs/deploy/). For the broader development environment and contribution workflow, see the [Developer Starter Kit](/contribute/developer-starter-kit/).
