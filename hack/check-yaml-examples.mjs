@@ -29,16 +29,22 @@ export function extractYamlBlocks(content) {
   const lines = content.split('\n')
   const blocks = []
   let inBlock = false
+  let collecting = false
   let body = []
   let startLine = 0
   let fence = ''
+  let indent = 0
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i]
     if (!inBlock) {
-      const opener = /^ {0,3}(`{3,}|~{3,})(yaml|yml)\s*$/.exec(line)
+      const opener = /^( {0,3})(`{3,}|~{3,})(.*)$/.exec(line)
       if (opener) {
         inBlock = true
-        fence = opener[1]
+        fence = opener[2]
+        indent = opener[1].length
+        // Track every fence, including non-YAML ones: a ```yaml example
+        // inside a ````markdown block is literal text, not an example.
+        collecting = /^(yaml|yml)\s*$/.test(opener[3])
         startLine = i + 1
         body = []
       }
@@ -47,14 +53,15 @@ export function extractYamlBlocks(content) {
       // characters as the opener.
       const closer = /^ {0,3}(`{3,}|~{3,})\s*$/.exec(line)
       if (closer && closer[1][0] === fence[0] && closer[1].length >= fence.length) {
-        blocks.push({ startLine, body: body.join('\n') })
+        if (collecting) blocks.push({ startLine, body: body.join('\n') })
         inBlock = false
-      } else {
-        body.push(line)
+      } else if (collecting) {
+        // CommonMark strips up to the opener's indentation from each line.
+        body.push(line.replace(new RegExp(`^ {0,${indent}}`), ''))
       }
     }
   }
-  if (inBlock) blocks.push({ startLine, body: body.join('\n'), unclosed: true })
+  if (inBlock && collecting) blocks.push({ startLine, body: body.join('\n'), unclosed: true })
   return blocks
 }
 

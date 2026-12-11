@@ -45,6 +45,17 @@ test('extractYamlBlocks accepts longer closers and tilde fences', () => {
   assert.deepEqual(blocks.map(b => b.body), ['a: 1', 'b: 2', 'c: 3\n~~~'])
 })
 
+test('extractYamlBlocks ignores yaml-looking text inside other fences', () => {
+  const md = ['````markdown', '```yaml', 'a: [', '```', '````'].join('\n')
+  assert.deepEqual(extractYamlBlocks(md), [])
+})
+
+test('extractYamlBlocks strips the opener indentation from the body', () => {
+  const md = ['  ```yaml', '  a: 1', 'b: 2', '  ```'].join('\n')
+  const [block] = extractYamlBlocks(md)
+  assert.equal(block.body, 'a: 1\nb: 2')
+})
+
 test('extractYamlBlocks reports an unclosed fence', () => {
   const blocks = extractYamlBlocks('```yaml\na: 1')
   assert.equal(blocks.length, 1)
