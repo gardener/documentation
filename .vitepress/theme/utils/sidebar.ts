@@ -26,6 +26,26 @@ export function generateWeightSortedSidebar(config: VitePressSidebarOptions): an
  * MANAGED page files cannot be edited, so this keeps navigation consistent
  * without touching the upstream source.
  */
+export function uncollapseGroup(sidebar: any, sectionKey: string, groupLink: string): any {
+  const section = sidebar[sectionKey];
+  if (!section?.items) return sidebar;
+
+  let found = false;
+  for (const item of section.items) {
+    if (item.link === groupLink) {
+      delete item.collapsed;
+      found = true;
+      break;
+    }
+  }
+
+  if (!found) {
+    console.warn(`[uncollapseGroup] No item found with link "${groupLink}" in section "${sectionKey}"`);
+  }
+
+  return sidebar;
+}
+
 export function normalizeSidebarTitles(items: any[]): void {
   for (const item of items) {
     if (item && typeof item.text === 'string') {
