@@ -45,17 +45,20 @@ See [Install Gardener — Prerequisites](/docs/getting-started/install/#prerequi
 
 ## Step 1: Install the Gardener Operator
 
-The operator is published as a Helm chart (OCI artifact) with every Gardener release. Pick the [latest release](https://github.com/gardener/gardener/releases) and install it:
+The operator is published as a Helm chart (OCI artifact) with every Gardener release. Pick the [latest release](https://github.com/gardener/gardener/releases) and install it. The chart version matches the Gardener release tag, so pin it together with the operator image:
 
 ```bash
 GARDENER_VERSION=v1.155.1   # or the latest release
 
 helm install gardener-operator \
   oci://europe-docker.pkg.dev/gardener-project/releases/charts/gardener/operator \
+  --version "${GARDENER_VERSION}" \
   --namespace garden --create-namespace \
   --set image.tag=${GARDENER_VERSION} \
   --set replicaCount=2
 ```
+
+Without `--version`, Helm installs the newest chart, which may not match the operator image you selected.
 
 Alternatively, render the chart from the [Gardener repository](https://github.com/gardener/gardener/tree/master/charts/gardener/operator):
 
@@ -234,6 +237,9 @@ All four health columns must read `True`.
 
 The virtual Garden is a Kubernetes cluster with its own API at `api.<domain>`. For humans, the recommended access is OIDC (see [control-plane authentication](/docs/deploy/operator-reference/authentication_gardener_control_plane/)). For `kubectl` and automation, create an auto-rotated token:
 
+> [!WARNING] This is privileged bootstrap access
+> The example below binds the token to `cluster-admin` in the virtual Garden. Treat it as a break-glass credential: use it to finish the installation and to configure durable access, do not commit it to a repository or share it, and keep the token expiration short. Token rotation renews the credential but does not reduce its privileges.
+
 ```yaml
 apiVersion: v1
 kind: Secret
@@ -287,6 +293,23 @@ kubectl -n garden get secret virtual-garden-access -o jsonpath='{.data.token}' |
 ```
 
 Point a kubeconfig at `https://api.garden.example.com` with that token and the Garden's CA (the `hack/usage/generate-kubeconfig.sh virtual-garden` helper in the [gardener repository](https://github.com/gardener/gardener) assembles exactly this). From here on, [gardenctl](/docs/getting-started/garden/) and the [Dashboard](/docs/dashboard/) make daily work much easier than raw `kubectl`.
+
+### Replace bootstrap access
+
+Remove the `cluster-admin` bootstrap binding once durable access works:
+
+1. Set up OIDC for people ([control-plane authentication](/docs/deploy/operator-reference/authentication_gardener_control_plane/)) and scoped ServiceAccounts for automation, granting only the roles each one needs (for example the project roles in [Projects](/docs/capabilities/projects/projects/)).
+2. Verify that the new credentials can access the Garden API.
+3. Delete the bootstrap resources. The resource manager removes the `ClusterRoleBinding` when the `ManagedResource` is deleted:
+
+   ```bash
+   kubectl -n garden delete managedresource virtual-garden-access
+   kubectl -n garden delete secret virtual-garden-access managedresource-virtual-garden-access
+   # Verify that the binding is gone:
+   kubectl --kubeconfig virtual-garden.kubeconfig get clusterrolebinding gardener.cloud.sap:virtual-garden
+   ```
+
+   If the binding was applied outside the `ManagedResource`, delete it explicitly with `kubectl --kubeconfig virtual-garden.kubeconfig delete clusterrolebinding gardener.cloud.sap:virtual-garden`.
 
 ## Step 5: Verify
 
