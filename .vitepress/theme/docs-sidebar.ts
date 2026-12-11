@@ -112,7 +112,7 @@ export function generateEnhancedDocsSidebar(): Record<string, any> {
 
   // The Get Started section leads with the end-user journey: use an existing
   // landscape to create a Shoot. Running and operating your own platform is
-  // the "Operate a Landscape" journey for operators.
+  // the "Operator Quickstart" journey for operators.
   const getStarted: TaxonomySidebarItem = {
     text: 'Get Started',
     link: 'getting-started/index.md',
@@ -131,7 +131,7 @@ export function generateEnhancedDocsSidebar(): Record<string, any> {
         collapsed: false,
       },
       {
-        text: 'Operate a Landscape',
+        text: 'Operator Quickstart',
         items: [
           {
             text: 'Install Gardener',
@@ -172,13 +172,15 @@ export function generateEnhancedDocsSidebar(): Record<string, any> {
   }
 
   const deployment = gardenerTopic('deployment')
+  // The aggregated `docs/gardener/index.md` is the old Hugo documentation index.
+  // It is not a landing page for the new navigation: keep the useful reference
+  // articles, but do not make visitors start from the stale link list.
   const gardenerReferences: TaxonomySidebarItem = {
-    ...relocateItem(gardener),
     text: 'Gardener Reference',
     items: directGardenerArticles(gardenerItems).map(relocateItem),
   }
   const deploy: TaxonomySidebarItem = {
-    text: 'For Platform Operators',
+    text: 'Operator Reference',
     link: 'deploy/index.md',
     items: [
       { ...deployment, text: 'Deployment & Configuration' },
@@ -231,7 +233,7 @@ export function generateEnhancedDocsSidebar(): Record<string, any> {
       relocateItem(faq),
       relocateItem({ text: 'Common Pitfalls', link: 'getting-started/common-pitfalls.md' }),
       // Core day-2 operations, then advanced topics, then reference/optional.
-      // (Dashboard and gardenctl live under Get Started -> Operate a Landscape
+      // (Dashboard and gardenctl live under Get Started -> Operator Quickstart
       // -> Operate Your Garden, so every page has a single home in the sidebar.)
       relocateItem(requirePath(guides.items, 'guides/administer-shoots/')),
       relocateItem(requirePath(guides.items, 'guides/client-tools/')),

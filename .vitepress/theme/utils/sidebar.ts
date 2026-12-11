@@ -3,6 +3,7 @@ import { dirname, join } from 'node:path';
 import { load } from 'js-yaml';
 import { generateSidebar } from 'vitepress-sidebar';
 import type { VitePressSidebarOptions } from 'vitepress-sidebar';
+import { normalizeDocTitle } from './docs-titles.ts';
 
 /**
  * Generates a sidebar with weight-based sorting and standard post-processing.
@@ -16,42 +17,24 @@ export function generateWeightSortedSidebar(config: VitePressSidebarOptions): an
   const sorted = sortByWeight(sidebar, base);
   const filtered = removeIndexEntries(sorted);
   const cleaned = removeEmptyItems(filtered);
+  normalizeSidebarTitles(cleaned[resolvePath].items);
   addTrailingSlashToLinks(cleaned[resolvePath].items);
   return cleaned;
 }
 
 /**
- * Makes a single sidebar group permanently open by removing its `collapsed`
- * key. VitePress renders no toggle button when `collapsed` is absent.
- *
- * Required because vitepress-sidebar@1.33.1 applies `collapsed` globally —
- * there is no per-folder override. Use this after generation for the one
- * group that must stay open.
- *
- * Only searches the direct children of `sidebar[sectionKey]` — does not recurse into nested groups.
- *
- * @param sidebar  The full sidebar object (mutated in-place and returned).
- * @param sectionKey  e.g. '/contribute/'
- * @param groupLink  Link as produced by useFolderLinkFromIndexFile, e.g. 'existing-projects/index.md'
+ * MANAGED page files cannot be edited, so this keeps navigation consistent
+ * without touching the upstream source.
  */
-export function uncollapseGroup(sidebar: any, sectionKey: string, groupLink: string): any {
-  const section = sidebar[sectionKey];
-  if (!section?.items) return sidebar;
-
-  let found = false;
-  for (const item of section.items) {
-    if (item.link === groupLink) {
-      delete item.collapsed;
-      found = true;
-      break;
+export function normalizeSidebarTitles(items: any[]): void {
+  for (const item of items) {
+    if (item && typeof item.text === 'string') {
+      item.text = normalizeDocTitle(item.text);
+    }
+    if (item && Array.isArray(item.items)) {
+      normalizeSidebarTitles(item.items);
     }
   }
-
-  if (!found) {
-    console.warn(`[uncollapseGroup] No item found with link "${groupLink}" in section "${sectionKey}"`);
-  }
-
-  return sidebar;
 }
 
 /**
