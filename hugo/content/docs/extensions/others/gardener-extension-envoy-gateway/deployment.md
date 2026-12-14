@@ -113,7 +113,7 @@ spec:
             minAllowed:
               memory: 128Mi
           updatePolicy:
-            updateMode: Recreate
+            updateMode: InPlaceOrRecreate
   resources:
     - kind: Extension
       type: envoy-gateway
