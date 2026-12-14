@@ -31,16 +31,22 @@ const sortSidebar = (sidebar: any): any => {
         if (yearItem.items[0] && yearItem.items[0].link) {
           yearItem.items = sortByLastSegmentDesc(yearItem.items)
         } else {
-          // Handle nested month folders (like in 2025)
+          // Handle nested month folders (like in 2025+)
+          // Sort months by the numeric month extracted from child post links
           yearItem.items = [...yearItem.items]
-            .sort((a: any, b: any) => parseInt(b.text) - parseInt(a.text))
-          if (yearItem.items) { // Additional check to satisfy TypeScript
-            yearItem.items.forEach((monthItem: any) => {
-              if (monthItem.items) {
-                monthItem.items = sortByLastSegmentDesc(monthItem.items)
+            .sort((a: any, b: any) => {
+              const monthOf = (item: any): number => {
+                const firstLink: string = item.items?.[0]?.link ?? ''
+                const m = firstLink.match(/\d{4}\/(\d{2})\//)
+                return m ? parseInt(m[1]) : 0
               }
-            });
-          }
+              return monthOf(b) - monthOf(a)
+            })
+          yearItem.items.forEach((monthItem: any) => {
+            if (monthItem.items) {
+              monthItem.items = sortByLastSegmentDesc(monthItem.items)
+            }
+          });
         }
       }
     });
