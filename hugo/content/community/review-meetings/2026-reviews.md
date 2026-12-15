@@ -31,6 +31,24 @@ Check back regularly for updates and upcoming topics!
 
 ## Reviews
 
+### 2026/12/16 - Kubernetes v1.37 Special Edition
+
+[📽️ Recording]()
+
+#### Demo Agenda 📋
+
+_Presenters:_ [@shafeeqes](https://github.com/shafeeqes)
+
+| Duration | Topic                                                        | Reference(s)                                                     |
+| -------- | ------------------------------------------------------------ | ------------------------------------------------------- |
+| `15m` | 🎓 Graduation Ceremony<br><small>_Graduated to GA_</small> | [KEP-5207](https://kep.k8s.io/5207), [KEP-1710](https://kep.k8s.io/1710), [KEP-4817](https://kep.k8s.io/4817), [KEP-5004](https://kep.k8s.io/5004), [KEP-5055](https://kep.k8s.io/5055), [KEP-5328](https://kep.k8s.io/5328), [KEP-4192](https://kep.k8s.io/4192), [KEP-4317](https://kep.k8s.io/4317), [KEP-3257](https://kep.k8s.io/3257), [KEP-4951](https://kep.k8s.io/4951), [KEP-3085](https://kep.k8s.io/3085), [KEP-5295](https://kep.k8s.io/5295) |
+| `15m` | 🌸 Beta Bloom<br><small>_Alpha -> Beta Promotions_</small> | [KEP-2021](https://kep.k8s.io/2021), [KEP-5793](https://kep.k8s.io/5793), [KEP-4671](https://kep.k8s.io/4671), [KEP-5710](https://kep.k8s.io/5710), [KEP-5729](https://kep.k8s.io/5729), [KEP-2570](https://kep.k8s.io/2570), [KEP-5030](https://kep.k8s.io/5030), [KEP-4568](https://kep.k8s.io/4568), [KEP-5966](https://kep.k8s.io/5966), [KEP-6178](https://kep.k8s.io/6178), [KEP-3926](https://kep.k8s.io/3926) |
+| `10m` | 🗞️ Fresh Off The Press<br><small>_New Alpha Features_</small> | [KEP-5836](https://kep.k8s.io/5836), [KEP-5683](https://kep.k8s.io/5683), [KEP-6012](https://kep.k8s.io/6012), [KEP-5547](https://kep.k8s.io/5547), [KEP-6032](https://kep.k8s.io/6032) |
+| `5m` | 🧼 Security, Deprecations & Removals | [kubernetes#137556](https://github.com/kubernetes/kubernetes/issues/137556), [KEP-5495](https://kep.k8s.io/5495), [kubernetes#138671](https://github.com/kubernetes/kubernetes/pull/138671), [kubernetes#140226](https://github.com/kubernetes/kubernetes/pull/140226), [KEP-5573](https://kep.k8s.io/5573) |
+| `15m` | 🪴 What's Changing In Gardener | [#15602](https://github.com/gardener/gardener/issues/15602), [#15771](https://github.com/gardener/gardener/pull/15771) |
+
+<hr />
+
 ### 2026/12/09 - [v1.156](https://github.com/gardener/gardener/releases/tag/v1.156.0) Release
 
 [📽️ Recording](https://youtu.be/Mxt93oAHImk)
