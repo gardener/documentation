@@ -1,19 +1,37 @@
 ---
-title: "Policy-Based Multipath Routing for HA VPN"
-linkTitle: "Policy-Based Multipath Routing for HA VPN"
-newsSubtitle: December 09, 2026
-publishdate: 2026-12-09
+title: Policy-Based Multipath Routing for HA VPN
+linkTitle: Policy-Based Multipath Routing for HA VPN
+newsSubtitle: 'December 09, 2026'
+publishdate: 2026-12-09T00:00:00.000Z
 authors:
-- avatar: https://avatars.githubusercontent.com/domdom82
-  email: Dominik.Froehlich@sap.com
-  login: domdom82
-  name: Dominik Froehlich
+  - avatar: 'https://avatars.githubusercontent.com/domdom82'
+    email: Dominik.Froehlich@sap.com
+    login: domdom82
+    name: Dominik Froehlich
 tags:
-- feature-announcement
-- networking
-- high-availability
-aliases: ["/blog/2026/12/09/policy-based-multipath-routing-for-ha-vpn"]
+  - feature-announcement
+  - networking
+  - high-availability
+aliases:
+  - /blog/2026/12/09/policy-based-multipath-routing-for-ha-vpn
 ---
+<!-- BANNER:LOCAL -->
+<!--
+   █▀█ █▄▀
+   █ █ █▀▄
+   ▀▀▀ ▀ ▀
+
+   ┌────────────────────────────────────────────────┐
+   │  LOCAL FILE — maintained in gardener/          │
+   │  documentation                                 │
+   │                                                │
+   │  Go ahead and edit this file directly.         │
+   │  Changes here are the source of truth.         │
+   └────────────────────────────────────────────────┘
+-->
+
+
+# Policy-Based Multipath Routing for HA VPN
 
 In a Gardener shoot cluster, the `kube-apiserver` runs in the seed while nodes, pods, and services live in the shoot. Every connection from the control plane into the cluster — webhooks, `kubectl exec`, logs, port-forwards, proxies — therefore travels through the VPN. With HA VPN, there are two `vpn-shoot` pods in the shoot, but the layer 3 path from the `kube-apiserver` has so far only used one of them at a time. The latest `vpn2` release changes that with policy-based multipath routing.
 
