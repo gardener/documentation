@@ -33,7 +33,7 @@ Check back regularly for updates and upcoming topics!
 
 ### 2026/12/16 - Kubernetes v1.37 Special Edition
 
-[📽️ Recording]()
+[📽️ Recording](https://youtu.be/yl1dMQRbWUw)
 
 #### Demo Agenda 📋
 
