@@ -247,6 +247,7 @@ weight: 30
 * [Getting started locally](/docs/gardener/deployment/getting_started_locally/)
 * [Getting started locally with extensions](/contribute/developer-starter-kit/getting_started_locally_with_extensions/)
 * [Getting started locally with Self-Hosted Shoot Clusters](/contribute/developer-starter-kit/getting_started_locally_with_gardenadm/)
+  * [Destroying Self-Hosted Shoot Clusters with `gardenadm destroy`](/docs/gardener/deployment/gardenadm_destroy/)
 * [Getting started remotely](/contribute/developer-starter-kit/getting_started_remotely/)
 * [Setup Gardener on a Kubernetes cluster](/docs/gardener/deployment/setup_gardener/)
 * [Version Skew Policy](/docs/gardener/deployment/version_skew_policy/)
