@@ -1,39 +1,94 @@
 ---
 aliases:
   - docs/
-redirectUrl: /documentation/home
-title: Docs
+description: Create, connect to, and manage Kubernetes clusters with Gardener.
+title: Gardener Documentation
 prev: false
 next: false
 ---
 <!-- BANNER:LOCAL -->
-<!--
-   █▀█ █▄▀
-   █ █ █▀▄
-   ▀▀▀ ▀ ▀
-
-   ┌────────────────────────────────────────────────┐
-   │  LOCAL FILE — maintained in gardener/            │
-   │  documentation.                                  │
-   │                                                  │
-   │  Go ahead and edit this file directly.           │
-   │  Changes here are the source of truth.           │
-   └────────────────────────────────────────────────┘
--->
-
 
 # Gardener Documentation
 
-## First Steps with Gardener
+Create and manage Kubernetes clusters on your organization's Gardener landscape. Gardener calls each workload cluster a **Shoot**.
 
-If you're new to Gardener, we recommend starting with our [Getting Started](/docs/getting-started/) guide to understand the basic concepts.
+## Find your path
 
-For an easy-to-grasp analogy of how Gardener works, check out [Podrick and the Infinite Garden](/docs/getting-started/podrick-and-the-infinite-garden/).
+<CardGrid :cards="[
+  {
+    title: 'Evaluating Gardener',
+    details: 'Start here: what Garden, Seed, and Shoot mean and how the pieces fit together — no setup required.',
+    link: '/docs/getting-started/introduction/'
+  },
+  {
+    title: 'Deploying your first environment',
+    details: 'From an empty Kubernetes cluster to a running landscape: install Gardener, register a Seed, create a Shoot.',
+    link: '/docs/getting-started/'
+  },
+  {
+    title: 'Creating and operating clusters',
+    details: 'Using an existing landscape: projects, Shoots, kubeconfigs, and day-to-day cluster management.',
+    link: '/docs/getting-started/cloud/'
+  },
+  {
+    title: 'Operating a Gardener landscape',
+    details: 'Platform administration: deployment, configuration, Seeds, upgrades, and the operator reference.',
+    link: '/docs/deploy/'
+  },
+  {
+    title: 'Extending and contributing',
+    details: 'Architecture, API reference, extension contracts, and local development.',
+    link: '/docs/internals/'
+  }
+]"/>
 
-## Support
+## Get started
 
-If you need assistance or have questions:
+If you already have Gardener access, follow these steps to create and connect to your first cluster.
 
-- **Community Support**: Join our [community channels](/community/) to connect with other Gardener users and contributors
-- **GitHub Issues**: Report bugs or request features in our [GitHub repository](https://github.com/gardener/gardener)
-- **Slack**: Join the Gardener community on [Slack](https://join.slack.com/t/gardener-cloud/shared_invite/zt-33c9daems-3oOorhnqOSnldZPWqGmIBw)
+<CardGrid :cards="[
+  {
+    title: 'Set up your project',
+    details: 'Learn how projects organize cluster access, permissions, and infrastructure credentials.',
+    link: '/docs/getting-started/cloud/project/'
+  },
+  {
+    title: 'Create a Shoot cluster',
+    details: 'Choose your infrastructure settings and create a cluster in your project.',
+    link: '/docs/getting-started/cloud/create-shoot/'
+  },
+  {
+    title: 'Connect with kubectl',
+    details: 'Get the Shoot kubeconfig and verify access to your cluster.',
+    link: '/docs/getting-started/cloud/get-kubeconfig/'
+  }
+]"/>
+
+See the [quickstart prerequisites](/docs/getting-started/cloud/) if you need to check what access and tools to have ready.
+
+## Manage and troubleshoot clusters
+
+<CardGrid :cards="[
+  {
+    title: 'Manage cluster settings',
+    details: 'Find guides for maintenance, Kubernetes upgrades, networking, and scaling.',
+    link: '/docs/guides/'
+  },
+  {
+    title: 'Monitor and troubleshoot',
+    details: 'Investigate cluster health, inspect logs, and diagnose common problems.',
+    link: '/docs/guides/monitoring-and-troubleshooting/'
+  },
+  {
+    title: 'Use the Gardener Dashboard',
+    details: 'Manage projects and clusters in the web interface or follow its kubectl setup guides.',
+    link: '/docs/dashboard/'
+  }
+]"/>
+
+Find quick answers in the [FAQ](/docs/guides/faq/) and look up unfamiliar terms in the [glossary](/docs/guides/glossary/).
+
+## Platform and development
+
+- [For platform operators](/docs/deploy/). Deploy and configure Gardener, manage Seed clusters, and plan upgrades.
+- [For developers](/docs/internals/). Explore the architecture, API reference, extension contracts, and local development setup.

@@ -37,4 +37,4 @@ As part of the control plane, the following components are deployed in the seed 
 - kube-controller-manager
 - gardener-resource-manager
 - Logging and monitoring components
-- Extension components (to find out if they support workerless shoots, see the [Extensions](/docs/gardener/extensions/resources/extension/#what-is-required-to-register-and-support-an-extension-type) documentation)
+- Extension components (to find out if they support workerless shoots, see the [Extensions](/docs/internals/extensions/resources/extension/#what-is-required-to-register-and-support-an-extension-type) documentation)

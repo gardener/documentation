@@ -51,14 +51,14 @@ Additionally, authorization in the garden cluster should be configured to grant 
 > [!IMPORTANT]
 > Enabling the managed issuer is irreversible. Switching from:
 > - default issuer: all previously issued tokens remain valid.
-> - custom/external issuer: you must add the custom issuer to `.spec.kubernetes.kubeAPIServer.serviceAccountConfig.acceptedIssuers` before switching, otherwise previously-issued tokens will be invalidated and the control plane, system components, and workload pods may fail. Find more details on [Managed Service Account Issuer documentation](/docs/gardener/security/shoot_serviceaccounts/#managed-service-account-issuer).
+> - custom/external issuer: you must add the custom issuer to `.spec.kubernetes.kubeAPIServer.serviceAccountConfig.acceptedIssuers` before switching, otherwise previously-issued tokens will be invalidated and the control plane, system components, and workload pods may fail. Find more details on [Managed Service Account Issuer documentation](/docs/capabilities/security/shoot_serviceaccounts/#managed-service-account-issuer).
 ### Authentication
 When a request is made, the authentication flow is:
 
 ![Garden Shoot Trusted](/docs/guides/administer-shoots/images/garden-shoot-trust.png)
 The following components help to enable this feature in the garden cluster:
 
-- **[Managed Service Account Issuer](/docs/gardener/security/shoot_serviceaccounts/#managed-service-account-issuer)**: Configures the shoot API server to sign service account tokens with a Gardener-managed key pair. The corresponding OIDC discovery documents and JWKS are served publicly by the Gardener Discovery Server.
+- **[Managed Service Account Issuer](/docs/capabilities/security/shoot_serviceaccounts/#managed-service-account-issuer)**: Configures the shoot API server to sign service account tokens with a Gardener-managed key pair. The corresponding OIDC discovery documents and JWKS are served publicly by the Gardener Discovery Server.
 - **[oidc-webhook-authenticator (OWA)](https://github.com/gardener/oidc-webhook-authenticator)**: A webhook token authenticator deployed in the garden cluster that validates OIDC tokens from trusted issuers.
 - **[garden-shoot-trust-configurator](https://github.com/gardener/garden-shoot-trust-configurator)**: A controller that watches for shoots annotated as trusted and automatically creates the corresponding OIDC resources consumed by OWA.
 
@@ -251,7 +251,7 @@ $ curl -H "Authorization: Bearer $TOKEN" \
 
 ## Related Links
 
-- [Managed Service Account Issuer documentation](/docs/gardener/security/shoot_serviceaccounts/#managed-service-account-issuer)
+- [Managed Service Account Issuer documentation](/docs/capabilities/security/shoot_serviceaccounts/#managed-service-account-issuer)
 - [garden-shoot-trust-configurator](https://github.com/gardener/garden-shoot-trust-configurator)
 - [oidc-webhook-authenticator](https://github.com/gardener/oidc-webhook-authenticator)
 - [GEP-0024: Shoot OIDC Issuer](https://github.com/gardener/enhancements/tree/main/geps/0024-shoot-oidc-issuer)

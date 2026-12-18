@@ -1,6 +1,6 @@
 ---
 title: Shoot Lifecycle
-weight: 6
+weight: 60
 prev: false
 next: false
 ---
@@ -73,7 +73,7 @@ A minor version update is more impactful — it will cause all nodes to be recre
 ![os-update](/docs/getting-started/images/os-update.webp)
 
 The OS version is defined for each worker pool and can be changed per worker pool. You can freely switch back and forth. However, as there is no in-place update, each change will cause the entire worker pool to roll and all nodes to be replaced.
-For OS versions different update strategies can be configured. Please check the [documentation](/docs/gardener/shoot-operations/shoot_versions/#update-path-for-machine-image-versions) for details.
+For OS versions different update strategies can be configured. Please check the [documentation](/docs/capabilities/shoot-operations/shoot_versions/#update-path-for-machine-image-versions) for details.
 
 ## Available Versions
 
@@ -116,7 +116,7 @@ For Kubernetes versions the mechanism is the same, but only applied to patch ver
 
 In case a version used in a cluster expires, there is a force update during the next maintenance window. In a worst case scenario, two minor versions expire simultaneously. Then there will be two consecutive minor updates enforced.
 
-For more information, see [Shoot Kubernetes and Operating System Versioning in Gardener](/docs/gardener/shoot-operations/shoot_versions/).
+For more information, see [Shoot Kubernetes and Operating System Versioning in Gardener](/docs/capabilities/shoot-operations/shoot_versions/).
 
 ## Applying Changes to a Seed
 

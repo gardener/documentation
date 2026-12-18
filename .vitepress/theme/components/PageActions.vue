@@ -15,8 +15,8 @@ Register in .vitepress/theme/index.ts:
 -->
 
 <script setup lang="ts">
-import { computed } from 'vue'
-import { useData } from 'vitepress'
+import { computed, onMounted, ref } from 'vue'
+import { useData, withBase } from 'vitepress'
 
 interface LinkContext {
   filePath: string
@@ -44,12 +44,22 @@ interface ResolvedLink {
 
 const { theme, page, frontmatter } = useData()
 
+// Use the host that is actually serving the page (previews, staging) instead
+// of the hard-coded production hostname. Set after hydration so the server and
+// client render the same initial markup.
+const currentOrigin = ref('')
+onMounted(() => {
+  currentOrigin.value = window.location.origin
+})
+
 const links = computed<ResolvedLink[]>(() => {
   const config = theme.value.pageActions as PageActionsConfig | undefined
   if (!config || frontmatter.value.editLink === false) return []
 
-  const siteHostname = config.siteHostname ?? ''
-  const pageUrl = `${siteHostname}/${page.value.relativePath.replace(/\.md$/, '').replace(/\/index$/, '/')}`
+  const siteHostname = currentOrigin.value || config.siteHostname || ''
+  // withBase keeps sub-path deployments (VITE_PUBLIC_BASE_PATH) intact.
+  const pagePath = withBase(`/${page.value.relativePath.replace(/\.md$/, '').replace(/\/index$/, '/')}`)
+  const pageUrl = `${siteHostname}${pagePath}`
   const context: LinkContext = { filePath: page.value.filePath, frontmatter: frontmatter.value, pageTitle: page.value.title, pageUrl }
 
   return (config.links ?? [])

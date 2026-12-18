@@ -7,8 +7,9 @@ structure:
     - file: _index.md
       frontmatter:
         title: Security and Compliance
-        description: Make sure that your clusters are compliant and secure
-        weight: 36
+        description: Security guidance and compliance workflows for Gardener-managed clusters
+        persona: Operators
+        weight: 60
         aliases: ["/docs/security-and-compliance/"]
       source: https://github.com/gardener/.github/blob/main/SECURITY.md
     - file: https://github.com/gardener/diki/blob/main/docs/usage/disa-k8s-stig-shoot.md
@@ -20,16 +21,17 @@ structure:
     structure:
     - file: _index.md
       frontmatter:
-        title: Gardener
-        description: The core component providing the extension API server of your Kubernetes cluster
-        weight: 30
+        title: Gardener for Operators
+        description: Concepts, usage, deployment, operations, and reference for the Gardener control plane
+        persona: Operators
+        weight: 50
       source: https://github.com/gardener/gardener/blob/master/docs/README.md
     - dir: api-reference
       structure:
       - file: _index.md
         frontmatter:
           title: API Reference
-          weight: 10
+          weight: 130
           aliases:
           - "/api-reference/"
         source: https://github.com/gardener/gardener/blob/master/docs/api-reference/README.md
@@ -42,7 +44,7 @@ structure:
         source: https://github.com/gardener/gardener/blob/master/docs/extensions/overview.md
         frontmatter:
           title: Extensions
-          weight: 30
+          weight: 120
       - dir: resources
         structure:
         - file: _index.md
@@ -56,20 +58,22 @@ structure:
       - file: _index.md
         frontmatter:
           title: Concepts
-          weight: 20
+          weight: 10
           persona: Operators
       - fileTree: https://github.com/gardener/gardener/tree/master/docs/concepts
       - file: https://github.com/gardener/gardener/blob/master/logo/gardenadm-large.png
     - dir: deployment
+      # No _index.md here on purpose: the section index is a locally
+      # maintained page (hugo/content/docs/gardener/deployment/index.md,
+      # BANNER:LOCAL). Declaring it here would make the aggregation run
+      # overwrite the local page.
       structure:
-      - file: _index.md
-        frontmatter:
-          title: Deployment
-          weight: 40
-          persona: Operators
       - file: migration_v0_to_v1_source_file.md
         frontmatter:
           title: Migration from Gardener v0 to v1
+          description: Historical migration guidance for landscapes upgrading from Gardener v0 to v1
+          persona: Operators
+          weight: 130
           aliases: ["/docs/gardener/deployment/migration_v0_to_v1/"]
         source: https://github.com/gardener/gardener/blob/v1.10.1/docs/deployment/migration_v0_to_v1.md
       - fileTree: https://github.com/gardener/gardener/tree/master/docs/deployment
@@ -78,18 +82,115 @@ structure:
         - getting_started_locally_with_gardenadm.md
         - getting_started_remotely.md
         - migration_v0_to_v1.md
+        - setup_gardener.md
+        - getting_started_locally.md
+        - authentication_gardener_control_plane.md
+        - configuring_logging.md
+        - deploy_gardenlet.md
+        - deploy_gardenlet_automatically.md
+        - deploy_gardenlet_manually.md
+        - deploy_gardenlet_via_operator.md
+        - feature_gates.md
+        - gardenlet_api_access.md
+        - image_vector.md
+        - secret_binding_provider_controller.md
+        - version_skew_policy.md
+      - file: deploy_gardenlet.md
+        frontmatter:
+          title: Deploy Gardenlet
+          description: Overview of deploying gardenlets to Seeds
+          persona: Operators
+          weight: 20
+        source: https://github.com/gardener/gardener/blob/master/docs/deployment/deploy_gardenlet.md
+      - file: deploy_gardenlet_automatically.md
+        frontmatter:
+          title: Deploy Gardenlet Automatically
+          persona: Operators
+          weight: 30
+        source: https://github.com/gardener/gardener/blob/master/docs/deployment/deploy_gardenlet_automatically.md
+      - file: deploy_gardenlet_manually.md
+        frontmatter:
+          title: Deploy Gardenlet Manually
+          persona: Operators
+          weight: 40
+        source: https://github.com/gardener/gardener/blob/master/docs/deployment/deploy_gardenlet_manually.md
+      - file: deploy_gardenlet_via_operator.md
+        frontmatter:
+          title: Deploy Gardenlet via Operator
+          persona: Operators
+          weight: 50
+        source: https://github.com/gardener/gardener/blob/master/docs/deployment/deploy_gardenlet_via_operator.md
+      - file: authentication_gardener_control_plane.md
+        frontmatter:
+          title: Authentication for the Gardener Control Plane
+          persona: Operators
+          weight: 60
+        source: https://github.com/gardener/gardener/blob/master/docs/deployment/authentication_gardener_control_plane.md
+      - file: gardenlet_api_access.md
+        frontmatter:
+          title: Scoped API Access for Gardenlets and Extensions
+          persona: Operators
+          weight: 70
+        source: https://github.com/gardener/gardener/blob/master/docs/deployment/gardenlet_api_access.md
+      - file: configuring_logging.md
+        frontmatter:
+          title: Configure Logging
+          persona: Operators
+          weight: 80
+        source: https://github.com/gardener/gardener/blob/master/docs/deployment/configuring_logging.md
+      - file: feature_gates.md
+        frontmatter:
+          title: Feature Gates
+          persona: Operators
+          weight: 90
+        source: https://github.com/gardener/gardener/blob/master/docs/deployment/feature_gates.md
+      - file: image_vector.md
+        frontmatter:
+          title: Image Vector
+          persona: Operators
+          weight: 100
+        source: https://github.com/gardener/gardener/blob/master/docs/deployment/image_vector.md
+      - file: secret_binding_provider_controller.md
+        frontmatter:
+          title: Secret Binding Provider Controller
+          persona: Operators
+          weight: 110
+        source: https://github.com/gardener/gardener/blob/master/docs/deployment/secret_binding_provider_controller.md
+      - file: version_skew_policy.md
+        frontmatter:
+          title: Version Skew Policy
+          persona: Operators
+          weight: 120
+        source: https://github.com/gardener/gardener/blob/master/docs/deployment/version_skew_policy.md
+      - file: setup_gardener.md
+        frontmatter:
+          title: Set Up a Gardener Landscape
+          description: Building blocks and prerequisites for operators; not a complete installation runbook
+          persona: Operators
+          weight: 10
+        source: https://github.com/gardener/gardener/blob/master/docs/deployment/setup_gardener.md
+      - file: getting_started_locally.md
+        frontmatter:
+          title: Run Gardener Locally (Developer Setup)
+          description: Local development setup requiring the Gardener source code; not for production
+          persona: Developers
+          weight: 140
+        source: https://github.com/gardener/gardener/blob/master/docs/deployment/getting_started_locally.md
     - dir: monitoring
       structure:
       - file: _index.md
         frontmatter:
           title: Monitoring
-          weight: 50
+          weight: 60
           persona: Operators
         source: https://github.com/gardener/gardener/blob/master/docs/monitoring/README.md
       - fileTree: https://github.com/gardener/gardener/tree/master/docs/monitoring
         excludeFiles:
         - "README.md"
     - dir: operations
+      frontmatter:
+        title: Operations
+        weight: 110
       structure:
       - fileTree: https://github.com/gardener/gardener/tree/master/docs/operations
     - dir: usage
@@ -101,7 +202,7 @@ structure:
         - file: _index.md
           frontmatter:
             title: Advanced
-            weight: 10
+            weight: 100
       - dir: autoscaling
         frontmatter:
           aliases: ["/docs/gardener"]
@@ -109,7 +210,7 @@ structure:
         - file: _index.md
           frontmatter:
             title: Autoscaling
-            weight: 20
+            weight: 90
       - dir: networking
         frontmatter:
           aliases: ["/docs/gardener"]
@@ -117,7 +218,7 @@ structure:
         - file: _index.md
           frontmatter:
             title: Networking
-            weight: 40
+            weight: 70
       - dir: project
         frontmatter:
           aliases: ["/docs/gardener"]
@@ -125,7 +226,7 @@ structure:
         - file: _index.md
           frontmatter:
             title: Project
-            weight: 60
+            weight: 30
       - dir: security
         frontmatter:
           aliases: ["/docs/gardener"]
@@ -133,7 +234,7 @@ structure:
         - file: _index.md
           frontmatter:
             title: Security
-            weight: 70
+            weight: 80
       - dir: shoot
         frontmatter:
           aliases: ["/docs/gardener"]
@@ -141,7 +242,7 @@ structure:
         - file: _index.md
           frontmatter:
             title: Shoot
-            weight: 80
+            weight: 40
       - dir: shoot-operations
         frontmatter:
           aliases: ["/docs/gardener"]
@@ -149,7 +250,7 @@ structure:
         - file: _index.md
           frontmatter:
             title: Shoot Operations
-            weight: 90
+            weight: 50
       - fileTree: https://github.com/gardener/gardener/tree/master/docs/usage
         excludeFiles:
           - "high-availability/shoot_high_availability_best_practices.md" # already included in ./guides.yaml, avoiding duplicates
@@ -160,8 +261,9 @@ structure:
     - file: _index.md
       frontmatter:
         title: Extensions
-        description: The infrastructure, networking, OS and other extension components for Gardener
-        weight: 40
+        description: Available infrastructure, networking, operating system, and service extensions for Gardener
+        persona: Operators
+        weight: 70
       source: https://github.com/gardener/gardener/blob/master/extensions/README.md
     - manifest: ./gardener-extensions/gardener-extensions.yaml
   - dir: other-components
@@ -173,20 +275,40 @@ structure:
       frontmatter:
         title: Dashboard
         description: The web UI for managing your projects and clusters
-        weight: 60
+        persona: Users
+        weight: 20
       source: https://github.com/gardener/dashboard/blob/master/README.md
     - file: https://github.com/gardener/dashboard/blob/master/logo/logo_gardener_dashboard.png
+    - file: working-with-projects.md
+      frontmatter:
+        title: Working with Projects
+        weight: 10
+      source: https://github.com/gardener/dashboard/blob/master/docs/usage/working-with-projects.md
+    - file: project-operations.md
+      frontmatter:
+        title: Project Operations with kubectl
+        weight: 20
+      source: https://github.com/gardener/dashboard/blob/master/docs/usage/project-operations.md
+    - file: connect-kubectl.md
+      frontmatter:
+        title: Connect to a Shoot
+        weight: 30
+      source: https://github.com/gardener/dashboard/blob/master/docs/usage/connect-kubectl.md
     - fileTree: https://github.com/gardener/dashboard/tree/master/docs
       excludeFiles:
       - "README.md"
       - "development/"
+      - "usage/working-with-projects.md"
+      - "usage/project-operations.md"
+      - "usage/connect-kubectl.md"
   - dir: gardenctl-v2
     structure:
     - file: _index.md
       frontmatter:
-        title: Gardenctl
-        description: The command line interface to control your clusters
-        weight: 70
+        title: Gardenctl CLI
+        description: Command-line tools for accessing and managing Gardener projects and clusters
+        persona: Users
+        weight: 30
         aliases: ["/docs/gardenctl/"]
       source: https://github.com/gardener/gardenctl-v2/blob/master/README.md
     - fileTree: https://github.com/gardener/gardenctl-v2/tree/master/docs
@@ -215,4 +337,4 @@ structure:
       frontmatter:
         title: FAQ
         description: Commonly asked questions about Gardener
-        weight: 80
+        weight: 90

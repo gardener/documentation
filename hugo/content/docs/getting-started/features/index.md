@@ -1,6 +1,6 @@
 ---
 title: Features
-weight: 8
+weight: 70
 prev: false
 next: false
 editLink: false
