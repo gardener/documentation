@@ -22,19 +22,19 @@ export const STATIC_REDIRECTS: Record<string, string> = {
   '/docs/gardener/process/': '/contribute/gardener/process/',
   '/docs/gardener/reversed-vpn-tunnel/': '/contribute/gardener/reversed-vpn-tunnel/',
 
-  // Hugo /docs/other-components/* dev docs moved under /contribute/existing-projects/other-components/*.
-  '/docs/other-components/dependency-watchdog/contribution/': '/contribute/existing-projects/other-components/dependency-watchdog/contribution/',
-  '/docs/other-components/etcd-druid/changing-api/': '/contribute/existing-projects/other-components/etcd-druid/changing-api/',
-  '/docs/other-components/etcd-druid/contribution/': '/contribute/existing-projects/other-components/etcd-druid/contribution/',
-  '/docs/other-components/etcd-druid/controllers/': '/contribute/existing-projects/other-components/etcd-druid/controllers/',
-  '/docs/other-components/etcd-druid/dependency-management/': '/contribute/existing-projects/other-components/etcd-druid/dependency-management/',
-  '/docs/other-components/etcd-druid/getting-started-locally/': '/contribute/existing-projects/other-components/etcd-druid/getting-started-locally/',
-  '/docs/other-components/etcd-druid/implementing-new-etcdopstask/': '/contribute/existing-projects/other-components/etcd-druid/implementing-new-etcdopstask/',
-  '/docs/other-components/etcd-druid/running-e2e-tests/': '/contribute/existing-projects/other-components/etcd-druid/running-e2e-tests/',
-  '/docs/other-components/etcd-druid/testing/': '/contribute/existing-projects/other-components/etcd-druid/testing/',
-  '/docs/other-components/etcd-druid/updating-documentation/': '/contribute/existing-projects/other-components/etcd-druid/updating-documentation/',
-  '/docs/other-components/machine-controller-manager/cp_support_new/': '/contribute/existing-projects/other-components/machine-controller-manager/cp_support_new/',
-  '/docs/other-components/machine-controller-manager/local_setup/': '/contribute/existing-projects/other-components/machine-controller-manager/local_setup/',
+  // Hugo /docs/other-components/* dev docs moved under /contribute/other-components/*.
+  '/docs/other-components/dependency-watchdog/contribution/': '/contribute/other-components/dependency-watchdog/contribution/',
+  '/docs/other-components/etcd-druid/changing-api/': '/contribute/other-components/etcd-druid/changing-api/',
+  '/docs/other-components/etcd-druid/contribution/': '/contribute/other-components/etcd-druid/contribution/',
+  '/docs/other-components/etcd-druid/controllers/': '/contribute/other-components/etcd-druid/controllers/',
+  '/docs/other-components/etcd-druid/dependency-management/': '/contribute/other-components/etcd-druid/dependency-management/',
+  '/docs/other-components/etcd-druid/getting-started-locally/': '/contribute/other-components/etcd-druid/getting-started-locally/',
+  '/docs/other-components/etcd-druid/implementing-new-etcdopstask/': '/contribute/other-components/etcd-druid/implementing-new-etcdopstask/',
+  '/docs/other-components/etcd-druid/running-e2e-tests/': '/contribute/other-components/etcd-druid/running-e2e-tests/',
+  '/docs/other-components/etcd-druid/testing/': '/contribute/other-components/etcd-druid/testing/',
+  '/docs/other-components/etcd-druid/updating-documentation/': '/contribute/other-components/etcd-druid/updating-documentation/',
+  '/docs/other-components/machine-controller-manager/cp_support_new/': '/contribute/other-components/machine-controller-manager/cp_support_new/',
+  '/docs/other-components/machine-controller-manager/local_setup/': '/contribute/other-components/machine-controller-manager/local_setup/',
 
   // GEP steering docs moved under /community/steering/*.
   '/community/0063-diki-extension/': '/community/steering/0063-diki-extension/',
@@ -134,8 +134,4 @@ export const PREFIX_REDIRECTS: PrefixRedirect[] = [
   { from: '/api-reference/*', to: '/docs/gardener/api-reference/:splat' },
   // Retired Hugo tutorial tree with no 1:1 successor; land on the guides section.
   { from: '/050-tutorials/*', to: '/docs/guides/' },
-  { from: '/docs/gardener/extensions/*', to: '/contribute/build-extensions/:splat' },
-  { from: '/contribute/extensions/*', to: '/contribute/existing-projects/extensions/:splat' },
-  { from: '/contribute/other-components/*', to: '/contribute/existing-projects/other-components/:splat' },
-  { from: '/contribute/dashboard/*', to: '/contribute/existing-projects/dashboard/:splat' },
 ]
