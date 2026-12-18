@@ -59,6 +59,12 @@ To tell the k8s scheduler to not over schedule volumes on a node, you can set `n
 Some openstack configurations have different names for volume and compute availability zones, which might cause pods to go into pending state as there are no nodes available in the detected volume AZ. To ignore the volume AZ when scheduling pods, you can set `ignoreVolumeAZ` to `true` (it defaults to `false`). To also create volumes in a zone different from the node's zone, see [below](#volumes-in-a-different-availability-zone-than-the-nodes-cross-az-attachment).
 See [CSI Cinder driver](https://github.com/kubernetes/cloud-provider-openstack/blob/master/docs/cinder-csi-plugin/using-cinder-csi-plugin.md#block-storage).
 
+The csi-attacher periodically reconciles `VolumeAttachment`s against the actual Cinder backend state.
+Each run lists all volumes of the project, which can cause noticeable API load on Cinder backends shared
+between tenants. By default this happens every `1m`. You can lower the frequency by setting
+`attacherReconcileSync` (minimum `1m`), e.g. `1h`. A larger interval delays the detection of out-of-band
+attachment changes.
+
 The cloud profile config also contains constraints for floating pools and load balancer providers that can be used in shoots.
 
 If your OpenStack system supports server groups, the `serverGroupPolicies` property will enable your end-users to create shoots with workers where the nodes are managed by Nova's server groups.
@@ -218,6 +224,7 @@ machineImages:
 # ignoreVolumeAZ: true
 # rootDiskAvailabilityZone: nova
 # nodeVolumeAttachLimit: 30
+# attacherReconcileSync: 1h
 # serverGroupPolicies:
 # - soft-anti-affinity
 # - anti-affinity
