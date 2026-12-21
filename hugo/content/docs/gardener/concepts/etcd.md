@@ -67,9 +67,9 @@ Likewise, when the `Shoot` or `Garden` is deleted, `gardenlet` or `gardener-oper
 
 ## Backup
 
-If `Seed`s specify backups for etcd ([example](https://github.com/gardener/gardener/blob/master/example/50-seed.yaml)), then Gardener and the respective [provider extensions](/docs/gardener/extensions/) are responsible for creating a bucket on the cloud provider's side (modelled through a [BackupBucket resource](/docs/gardener/extensions/resources/backupbucket/)).
+If `Seed`s specify backups for etcd ([example](https://github.com/gardener/gardener/blob/master/example/50-seed.yaml)), then Gardener and the respective [provider extensions](/contribute/build-extensions/) are responsible for creating a bucket on the cloud provider's side (modelled through a [BackupBucket resource](/contribute/build-extensions/resources/backupbucket/)).
 The bucket stores backups of `Shoot`s scheduled on that `Seed`.
-Furthermore, Gardener creates a [BackupEntry](/docs/gardener/extensions/resources/backupentry/), which subdivides the bucket and thus makes it possible to store backups of multiple shoot clusters.
+Furthermore, Gardener creates a [BackupEntry](/contribute/build-extensions/resources/backupentry/), which subdivides the bucket and thus makes it possible to store backups of multiple shoot clusters.
 
 How long backups are stored in the bucket after a shoot has been deleted depends on the configured *retention period* in the `Seed` resource.
 Please see this [example configuration](https://github.com/gardener/gardener/blob/849cd857d0d20e5dde26b9740ca2814603a56dfd/example/20-componentconfig-gardenlet.yaml#L20) for more information.

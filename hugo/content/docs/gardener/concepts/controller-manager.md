@@ -115,7 +115,7 @@ The controller ensures that `NamespacedCloudProfile`s in-use remain present in t
 
 ### [`ControllerDeployment` Controller](https://github.com/gardener/gardener/tree/master/pkg/controllermanager/controller/controllerdeployment)
 
-Extensions are registered in the garden cluster via `ControllerRegistration` and deployment of respective extensions are specified via `ControllerDeployment`. For more info refer to [Registering Extension Controllers](/docs/gardener/extensions/registration/).
+Extensions are registered in the garden cluster via `ControllerRegistration` and deployment of respective extensions are specified via `ControllerDeployment`. For more info refer to [Registering Extension Controllers](/contribute/build-extensions/registration/).
 
 The controller has the following reconcilers:
 
@@ -125,7 +125,7 @@ This controller ensures that `ControllerDeployment` in-use always exists until t
 
 #### ["Reference" Reconciler](https://github.com/gardener/gardener/tree/master/pkg/controllermanager/controller/controllerdeployment/reference)
 
-`ControllerDeployment` objects may reference `Secret`s and `ConfigMap`s in the `garden` namespace of the garden cluster via `.resources[]` to inject their values into the Helm chart values used to deploy the extension (see [Referencing Resources in Helm Values](/docs/gardener/extensions/registration/#referencing-resources-in-helm-values)).
+`ControllerDeployment` objects may reference `Secret`s and `ConfigMap`s in the `garden` namespace of the garden cluster via `.resources[]` to inject their values into the Helm chart values used to deploy the extension (see [Referencing Resources in Helm Values](/contribute/build-extensions/registration/#referencing-resources-in-helm-values)).
 Such objects need a special protection against deletion requests as long as they are still being referenced by one or multiple `ControllerDeployment`s.
 
 Therefore, this reconciler checks `ControllerDeployment`s for referenced objects and adds the finalizer `gardener.cloud/reference-protection` to their `.metadata.finalizers` list.
@@ -139,7 +139,7 @@ This reconciler inspects the following references:
 
 ### [`ControllerRegistration` Controller](https://github.com/gardener/gardener/tree/master/pkg/controllermanager/controller/controllerregistration)
 
-The `ControllerRegistration` controller makes sure that the required [Gardener Extensions](/docs/gardener/#extensions) specified by the [`ControllerRegistration`](/docs/gardener/extensions/registration/#controllerregistrations) resources are present in the seed clusters.
+The `ControllerRegistration` controller makes sure that the required [Gardener Extensions](/docs/gardener/#extensions) specified by the [`ControllerRegistration`](/contribute/build-extensions/registration/#controllerregistrations) resources are present in the seed clusters.
 It also takes care of the creation and deletion of `ControllerInstallation` objects for a given seed cluster or self-hosted shoot.
 The controller has four reconciliation loops.
 
@@ -151,7 +151,7 @@ For this, the controller examines a live list of `ControllerRegistration`s, `Con
 For example, it examines the shoots running on the seed and deducts the kind/type, like `Infrastructure/gcp`.
 The seed (`seed.spec.provider.type`) and DNS (`seed.spec.dns.provider.type`) provider types are considered when calculating the list of required `ControllerRegistration`s, as well.
 It also decides whether they should always be deployed based on the `.spec.deployment.policy`.
-For the configuration options, please see this [section](/docs/gardener/extensions/registration/#deployment-configuration-options).
+For the configuration options, please see this [section](/contribute/build-extensions/registration/#deployment-configuration-options).
 
 Based on these required combinations, each of them are mapped to `ControllerRegistration` objects and then to their corresponding `ControllerInstallation` objects (if existing).
 The controller then creates or updates the required `ControllerInstallation` objects for the given seed.
@@ -208,7 +208,7 @@ Its core task is to maintain a `ClusterRoleBinding` resource referencing the res
 This gets bound to all extension `ServiceAccount`s whose labels match the selector provided via the `authorization.gardener.cloud/extensions-serviceaccount-selector` annotation of such `ClusterRole`s.
 `ServiceAccount`s are considered from seed namespaces (all names), the `garden` namespace, and project namespaces (`garden-*`), but only those whose name is prefixed with `extension-shoot--` in the latter two cases (i.e., extension clients of self-hosted shoot clusters).
 
-You can read more about the purpose of this reconciler in [this document](/docs/gardener/extensions/garden-api-access/#additional-permissions).
+You can read more about the purpose of this reconciler in [this document](/contribute/build-extensions/garden-api-access/#additional-permissions).
 
 ### [`CredentialsBinding` Controller](https://github.com/gardener/gardener/tree/master/pkg/controllermanager/controller/credentialsbinding)
 
@@ -308,7 +308,7 @@ This is to prevent end-users from being able to adopt arbitrary namespaces and e
 
 After the namespace was created/adopted, the controller creates several `ClusterRole`s and `ClusterRoleBinding`s that allow the project members to access related resources based on their roles.
 These RBAC resources are prefixed with `gardener.cloud:system:project{-member,-viewer}:<project-name>`.
-Gardener administrators and extension developers can define their own roles. For more information, see [Extending Project Roles](/docs/gardener/extensions/project-roles/) for more information.
+Gardener administrators and extension developers can define their own roles. For more information, see [Extending Project Roles](/contribute/build-extensions/project-roles/) for more information.
 
 In addition, operators can configure the Project controller to maintain a default [ResourceQuota](https://kubernetes.io/docs/concepts/policy/resource-quotas/) for project namespaces.
 Quotas can especially limit the creation of user facing resources, e.g. `Shoots`, `SecretBindings`, `CredentialsBinding`, `Secrets` and thus protect the garden cluster from massive resource exhaustion but also enable operators to align quotas with respective enterprise policies.

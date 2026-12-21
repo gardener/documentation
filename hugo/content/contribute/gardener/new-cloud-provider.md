@@ -90,6 +90,6 @@ To add a new cloud provider, you need some or all of the following. Each reposit
 
 | Type | Purpose | Location | Documentation |
 | --- | --- | --- | --- |
-| Seed or Shoot | Machine Lifecycle | [machine-controller-manager](https://github.com/gardener/machine-controller-manager) | [MCM new cloud provider](/contribute/other-components/machine-controller-manager/cp_support_new/) |
+| Seed or Shoot | Machine Lifecycle | [machine-controller-manager](https://github.com/gardener/machine-controller-manager) | [MCM new cloud provider](/contribute/existing-projects/other-components/machine-controller-manager/cp_support_new/) |
 | Seed only | etcd backup/restore | [etcd-backup-restore](https://github.com/gardener/etcd-backup-restore/) | In process |
-| All | Extension implementation | [gardener](https://github.com/gardener/gardener) | [Extension controller](/docs/gardener/extensions/) |
+| All | Extension implementation | [gardener](https://github.com/gardener/gardener) | [Extension controller](/contribute/build-extensions/) |

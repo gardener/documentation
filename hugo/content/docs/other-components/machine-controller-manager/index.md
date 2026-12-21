@@ -38,7 +38,7 @@ title: Machine Controller Manager
 [![Go Report Card](https://goreportcard.com/badge/github.com/gardener/machine-controller-manager)](https://goreportcard.com/report/github.com/gardener/machine-controller-manager)
 
 **Note**
-One can add support for a new cloud provider by following [Adding support for new provider](/contribute/other-components/machine-controller-manager/cp_support_new/).
+One can add support for a new cloud provider by following [Adding support for new provider](/contribute/existing-projects/other-components/machine-controller-manager/cp_support_new/).
 
 # Overview
 

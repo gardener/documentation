@@ -218,7 +218,7 @@ The authors propose adding new sub-command to the `etcd-backup-restore` CLI (`et
 
 ##### etcd Controller Enhancements
 
-When a hibernation flow is initiated (by external tooling or higher-level operators), the [etcd controller](/contribute/other-components/etcd-druid/controllers/#etcd-controller) can:
+When a hibernation flow is initiated (by external tooling or higher-level operators), the [etcd controller](/contribute/existing-projects/other-components/etcd-druid/controllers/#etcd-controller) can:
 
 1. Remove etcd’s client ports (2379/2380) from the etcd Service to block application traffic.
 1. Trigger an [on-demand full snapshot](/docs/other-components/etcd-druid/proposals/05-etcdopstask/#trigger-on-demand-fulldelta-snapshot) via an `EtcdOpsTask`.

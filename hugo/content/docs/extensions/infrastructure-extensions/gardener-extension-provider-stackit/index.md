@@ -39,7 +39,7 @@ weight: 90
 
 Project Gardener implements the automated management and operation of
 [Kubernetes](https://kubernetes.io/) clusters as a service. This controller
-implements [Gardener's extension contract](/docs/gardener/extensions/) for the STACKIT provider.
+implements [Gardener's extension contract](/contribute/build-extensions/) for the STACKIT provider.
 
 ## Included provider-openstack components
 
@@ -61,9 +61,9 @@ For information on our workflows, see:
 - [Usage guide](/docs/extensions/infrastructure-extensions/gardener-extension-provider-stackit/usage/)
 - [Operations guide](/docs/extensions/infrastructure-extensions/gardener-extension-provider-stackit/operations/)
 - [Deployment](/docs/extensions/infrastructure-extensions/gardener-extension-provider-stackit/deployment/)
-- [Development guide](/contribute/extensions/infrastructure-extensions/gardener-extension-provider-stackit/development/)
-- [Testing guide](/contribute/extensions/infrastructure-extensions/gardener-extension-provider-stackit/testing/)
-- [Release procedure](/contribute/extensions/infrastructure-extensions/gardener-extension-provider-stackit/releases/)
+- [Development guide](/contribute/existing-projects/extensions/infrastructure-extensions/gardener-extension-provider-stackit/development/)
+- [Testing guide](/contribute/existing-projects/extensions/infrastructure-extensions/gardener-extension-provider-stackit/testing/)
+- [Release procedure](/contribute/existing-projects/extensions/infrastructure-extensions/gardener-extension-provider-stackit/releases/)
 
 ## Feedback and Support
 

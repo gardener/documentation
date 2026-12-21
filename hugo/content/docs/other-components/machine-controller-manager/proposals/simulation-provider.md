@@ -44,7 +44,7 @@ This document proposes enhancing MCM with the capability to:
 
 ## Proposal
 
-In the MCM repository tree, introduce a new package (tentatively named) `provider-simulation` which implements the `Driver` interface required by each supported cloudprovider. Refer to [machine_error_codes.md#machine-provider-interface](/contribute/other-components/machine-controller-manager/machine_error_codes/#machine-provider-interface) for more details.
+In the MCM repository tree, introduce a new package (tentatively named) `provider-simulation` which implements the `Driver` interface required by each supported cloudprovider. Refer to [machine_error_codes.md#machine-provider-interface](/contribute/existing-projects/other-components/machine-controller-manager/machine_error_codes/#machine-provider-interface) for more details.
 
 ### Initialisation
 

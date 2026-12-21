@@ -46,7 +46,7 @@ title: Prerequisite
 
 > All paths are relative to the root location of this project repository.
 
-> Run the Machine Controller Manager either as described in [Setting up a local development environment](/contribute/other-components/machine-controller-manager/local_setup/) or [Deploying the Machine Controller Manager into a Kubernetes cluster](/docs/other-components/machine-controller-manager/deployment/).
+> Run the Machine Controller Manager either as described in [Setting up a local development environment](/contribute/existing-projects/other-components/machine-controller-manager/local_setup/) or [Deploying the Machine Controller Manager into a Kubernetes cluster](/docs/other-components/machine-controller-manager/deployment/).
 
 > Make sure that the following steps are run before managing machines/ machine-sets/ machine-deploys.
 

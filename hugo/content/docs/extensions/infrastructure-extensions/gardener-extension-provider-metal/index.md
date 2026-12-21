@@ -38,7 +38,7 @@ weight: 70
 [![GitHub License](https://img.shields.io/github/license/metal-stack/gardener-extension-provider-metal)](https://github.com/metal-stack/gardener-extension-provider-metal/blob/master/LICENCE)
 [![Build](https://github.com/metal-stack/gardener-extension-provider-metal/actions/workflows/build.yaml/badge.svg)](https://github.com/metal-stack/gardener-extension-provider-metal/actions/workflows/build.yaml)
 
-[Project Gardener](https://gardener.cloud/) implements the automated management and operation of [Kubernetes](https://kubernetes.io/) clusters as a service. This controller implements [Gardener's extension contract](/docs/gardener/extensions/) for the [**metal-stack**](https://metal-stack.io/) provider.
+[Project Gardener](https://gardener.cloud/) implements the automated management and operation of [Kubernetes](https://kubernetes.io/) clusters as a service. This controller implements [Gardener's extension contract](/contribute/build-extensions/) for the [**metal-stack**](https://metal-stack.io/) provider.
 
 It reconciles the `Infrastructure`, `ControlPlane`, and `Worker` resources of `type: metal`, and additionally contains a validator for all metal-specific provider configs as well as mutating webhooks.
 

@@ -76,7 +76,7 @@ For trying it out with the local setup, see [Deploying Self-Hosted Shoot Cluster
    1. It computes the current `ShootState`, which includes the specs of the `DNSRecord`s and the `SelfHostedShootExposure` that are required for restoring them.
 1. It deploys `gardener-resource-manager` and the extensions for the `Infrastructure`, `OperatingSystemConfig`, `Worker`, `DNSRecord`, and `SelfHostedShootExposure` resources to the bootstrap cluster.
 1. It stores the `ShootState` in the bootstrap cluster (see [Re-Running `gardenadm destroy`](#re-running-gardenadm-destroy)).
-1. It restores the `Infrastructure`, the `Worker` with the machines of all worker pools, the `DNSRecord`s, and the `SelfHostedShootExposure` in the bootstrap cluster, using the restore mechanism of the [control plane migration](/docs/gardener/extensions/migration/).
+1. It restores the `Infrastructure`, the `Worker` with the machines of all worker pools, the `DNSRecord`s, and the `SelfHostedShootExposure` in the bootstrap cluster, using the restore mechanism of the [control plane migration](/contribute/build-extensions/migration/).
 1. With `--shoot-kubeconfig`, it [cleans up the shoot cluster](#cleaning-up-the-shoot-cluster) while its control plane is still running (in parallel to steps 2 to 4).
 1. It [checks the `MachineClass`es](#checking-the-machineclasses) of the restored machines and deploys `machine-controller-manager` to the bootstrap cluster.
 1. It deletes the `DNSRecord`s and the `SelfHostedShootExposure`, then the `Worker`, so that `machine-controller-manager` deletes all machines, and finally the `Infrastructure`.

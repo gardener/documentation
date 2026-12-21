@@ -37,7 +37,7 @@ This document will guide you on how to setup `etcd-druid` on your local machine 
 
 ## 00-Prerequisites
 
-Before we can setup `etcd-druid` and use it to provision `Etcd` clusters, we need to prepare the development environment. Follow the [Prepare Dev Environment Guide](/contribute/other-components/etcd-druid/prepare-dev-environment/) for detailed instructions.
+Before we can setup `etcd-druid` and use it to provision `Etcd` clusters, we need to prepare the development environment. Follow the [Prepare Dev Environment Guide](/contribute/existing-projects/other-components/etcd-druid/prepare-dev-environment/) for detailed instructions.
 
 ## 01-Setting up KIND cluster
 

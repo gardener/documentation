@@ -99,7 +99,7 @@ Each project member must have at least one role (currently described in `.spec.m
 * `uam`: This allows to add/modify/remove human users or groups to/from the project member list.
 * `viewer`: This allows to read all resources inside the project except secrets.
 * `owner`: This combines the `admin`, `uam`, and `serviceaccountmanager` roles.
-* Extension roles (prefixed with `extension:`): Please refer to [Extending Project Roles](/docs/gardener/extensions/project-roles/).
+* Extension roles (prefixed with `extension:`): Please refer to [Extending Project Roles](/contribute/build-extensions/project-roles/).
 
 The [project controller](/docs/gardener/concepts/controller-manager/#project-controller) inside the Gardener Controller Manager is managing RBAC resources that grant the described privileges to the respective members.
 

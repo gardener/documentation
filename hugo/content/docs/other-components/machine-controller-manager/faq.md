@@ -470,7 +470,7 @@ Per-run logs and a summary are written to `./logs/<timestamp>/` relative to the 
 
 ### How should I test my code before submitting a PR?
 
-- Developer can locally setup the MCM using following [guide](/contribute/other-components/machine-controller-manager/local_setup/)
+- Developer can locally setup the MCM using following [guide](/contribute/existing-projects/other-components/machine-controller-manager/local_setup/)
 - Developer must also enhance the unit tests related to the incoming changes.
 - Developer can run the unit test locally by executing:
   
@@ -478,7 +478,7 @@ Per-run logs and a summary are written to `./logs/<timestamp>/` relative to the 
   make test-unit
   ```
 
-- Developer can locally run [integration tests](/contribute/other-components/machine-controller-manager/integration_tests/) to ensure basic functionality of MCM is not altered.
+- Developer can locally run [integration tests](/contribute/existing-projects/other-components/machine-controller-manager/integration_tests/) to ensure basic functionality of MCM is not altered.
 
 ### I need to change the APIs, what are the recommended steps?
 

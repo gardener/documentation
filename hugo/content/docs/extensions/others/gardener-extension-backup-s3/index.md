@@ -41,7 +41,7 @@ weight: 190
 
 It reconciles the `BackupBucket` and `BackupEntry` resources of `type: S3` against any [S3](https://aws.amazon.com/s3/) compatible object store (e.g. AWS S3, MinIO, Ceph RGW, ONTAP...).
 
-For more detailed documentation about the extension contract, please refer to the [Gardener docs](/docs/gardener/extensions/).
+For more detailed documentation about the extension contract, please refer to the [Gardener docs](/contribute/build-extensions/).
 
 ## Example
 

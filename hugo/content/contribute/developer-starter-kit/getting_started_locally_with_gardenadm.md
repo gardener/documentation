@@ -57,7 +57,7 @@ In the **unmanaged infrastructure** scenario, there is no programmable infrastru
 Machines must be prepared upfront, and network setup as well as machine management are out of scope.
 In this local setup, we simulate existing machines by running Docker containers directly via [Docker Compose](https://docs.docker.com/compose/).
 
-In the **managed infrastructure** scenario, programmable infrastructure is available and Gardener leverages [`provider-local`](/docs/gardener/extensions/provider-local/) and [`machine-controller-manager`](https://github.com/gardener/machine-controller-manager) to manage the network setup and machines.
+In the **managed infrastructure** scenario, programmable infrastructure is available and Gardener leverages [`provider-local`](/contribute/build-extensions/provider-local/) and [`machine-controller-manager`](https://github.com/gardener/machine-controller-manager) to manage the network setup and machines.
 In this local setup, we start a [KinD](https://kind.sigs.k8s.io/) cluster that acts as the programmable infrastructure hosting the machines.
 
 Based on [Skaffold](https://skaffold.dev/), the container images for all required components will be built and deployed via Docker or into the cluster.

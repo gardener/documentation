@@ -46,7 +46,7 @@ Recently, most of the vendor specific logic has been developed [in-tree](https:/
 
 ## How to use this Controller
 
-This controller operates on the [ContainerRuntime](/docs/gardener/extensions/resources/containerruntime/) resource in the `extensions.gardener.cloud/v1alpha1 API` group.
+This controller operates on the [ContainerRuntime](/contribute/build-extensions/resources/containerruntime/) resource in the `extensions.gardener.cloud/v1alpha1 API` group.
 
 It manages objects that are requesting (`.spec.type=gvisor`) to enable the gVisor container runtime sandbox for a worker pool of a shoot cluster.
 

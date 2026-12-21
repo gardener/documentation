@@ -86,7 +86,7 @@ Scale-in makes progress as long as the cluster has quorum. Any member, including
 
 ### Approach
 
-Scale-in is orchestrated by `etcd-druid` through the existing [etcd controller](/contribute/other-components/etcd-druid/controllers/#etcd-controller). The process is driven by changes to the `Etcd` resource, and progress is tracked explicitly through the `ScaleOperationComplete` condition in the `Etcd.Status` to ensure deterministic coordination across reconcile cycles.
+Scale-in is orchestrated by `etcd-druid` through the existing [etcd controller](/contribute/existing-projects/other-components/etcd-druid/controllers/#etcd-controller). The process is driven by changes to the `Etcd` resource, and progress is tracked explicitly through the `ScaleOperationComplete` condition in the `Etcd.Status` to ensure deterministic coordination across reconcile cycles.
 
 Scale-in is triggered when:
 

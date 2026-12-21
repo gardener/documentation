@@ -92,7 +92,7 @@ For detailed documentation, see our `/docs` folder. Please find the [index](http
 
 ## Contributions
 
-If you wish to contribute then please see our [contributor guidelines](/contribute/other-components/etcd-druid/contribution/).
+If you wish to contribute then please see our [contributor guidelines](/contribute/existing-projects/other-components/etcd-druid/contribution/).
 
 ## Feedback and Support
 
