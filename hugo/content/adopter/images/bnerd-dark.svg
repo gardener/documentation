@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 64" width="210" height="64" role="img" aria-label="b'nerd">
+  <!-- Production note: outline this text (convert to paths) for font-independent rendering.
+       Until then it renders in Inter where available, else a system sans fallback. -->
+  <text x="2" y="48" font-family="Inter, 'Inter var', system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
+        font-size="56" font-weight="800" letter-spacing="-2.4" fill="#ffffff">b<tspan fill="#7dd87d">'</tspan>nerd</text>
+</svg>
