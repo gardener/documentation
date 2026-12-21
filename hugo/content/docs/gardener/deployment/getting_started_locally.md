@@ -404,4 +404,4 @@ k port-forward -n shoot--local--local deployment/plutono 3000
 
 ## Related Links
 
-- [Local Provider Extension](/docs/gardener/extensions/provider-local/)
+- [Local Provider Extension](/contribute/build-extensions/provider-local/)

@@ -457,7 +457,7 @@ stress -ignore "unable to grab random port" -p 16 ./bastion.test
 ## End-to-End (e2e) Tests (Using provider-local)
 
 We run a suite of e2e tests on every pull request and periodically on the `master` branch.
-It uses a [KinD cluster](https://kind.sigs.k8s.io/) and [skaffold](https://skaffold.dev/) to bootstrap a full installation of Gardener based on the current revision, including [provider-local](/docs/gardener/extensions/provider-local/).
+It uses a [KinD cluster](https://kind.sigs.k8s.io/) and [skaffold](https://skaffold.dev/) to bootstrap a full installation of Gardener based on the current revision, including [provider-local](/contribute/build-extensions/provider-local/).
 This allows us to run e2e tests in an isolated test environment and fully locally without any infrastructure interaction.
 The tests perform a set of operations on Shoot clusters, e.g. creating, deleting, hibernating and waking up.
 
@@ -556,7 +556,7 @@ This allows verifying whether the current (unreleased) revision/branch (or a spe
 
 This helps understanding what happens or how the system reacts when Gardener upgrades from versions `vX.X.X` to `vY.Y.Y` for existing shoots in different states (`creation`/`hibernation`/`wakeup`/`deletion`). Gardener upgrade tests also help qualifying releases for all flavors (**non-HA** or **HA** with failure tolerance `node`/`zone`).
 
-Just like E2E tests, upgrade tests also use a [KinD cluster](https://kind.sigs.k8s.io/) and [skaffold](https://skaffold.dev/) for bootstrapping a full Gardener installation based on the current revision/branch, including [provider-local](/docs/gardener/extensions/provider-local/).
+Just like E2E tests, upgrade tests also use a [KinD cluster](https://kind.sigs.k8s.io/) and [skaffold](https://skaffold.dev/) for bootstrapping a full Gardener installation based on the current revision/branch, including [provider-local](/contribute/build-extensions/provider-local/).
 This allows running e2e tests in an isolated test environment, fully locally without any infrastructure interaction.
 The tests perform a set of operations on Shoot clusters, e.g. create, delete, hibernate and wake up.
 

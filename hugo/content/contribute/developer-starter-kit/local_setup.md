@@ -176,7 +176,7 @@ The tools mentioned in the [macOS](#macos) section should be installed according
 
 Ensure that your distribution uses `systemd-resolved` for DNS resolution. If this is not set up, services of type `LoadBalancer` cannot be resolved against the local setup. Some distributions (e.g. Arch Linux) use `NetworkManager` by default, which does not always configure `systemd-resolved`. Therefore, you may need to run a command such as `ln -sf ../run/systemd/resolve/stub-resolv.conf /etc/resolv.conf` to successfully spin up the local setup.
 
-More information on how DNS resolution works in the local setup can be found in the [provider local documentation](/docs/gardener/extensions/provider-local/#bootstrapping).
+More information on how DNS resolution works in the local setup can be found in the [provider local documentation](/contribute/build-extensions/provider-local/#bootstrapping).
 
 #### Filesystem permissions of ETCD backups
 

@@ -206,7 +206,7 @@ This feature helps to automatically solve service denials of controllers due to 
 Please note that these are exceptional cases but they are observed from time to time.
 Gardener, for example, takes this precautionary measure for `kube-controller-manager` pods.
 
-See [Shoot Maintenance](/docs/gardener/extensions/shoot-maintenance/) to see how extension developers can extend this behaviour.
+See [Shoot Maintenance](/contribute/build-extensions/shoot-maintenance/) to see how extension developers can extend this behaviour.
 
 ### Restart Some Core Addons
 

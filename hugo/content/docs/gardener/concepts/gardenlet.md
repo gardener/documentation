@@ -241,7 +241,7 @@ The gardenlet consists out of several controllers which are now described in mor
 The `BackupBucket` controller reconciles those `core.gardener.cloud/v1beta1.BackupBucket` resources whose `.spec.seedName` value is equal to the name of the `Seed` the respective `gardenlet` is responsible for.
 A `core.gardener.cloud/v1beta1.BackupBucket` resource is created by the `Seed` controller if `.spec.backup` is defined in the `Seed`.
 
-The controller adds finalizers to the `BackupBucket` and the secret mentioned in the `.spec.secretRef` of the `BackupBucket`. The controller also copies this secret to the seed cluster. Additionally, it creates an `extensions.gardener.cloud/v1alpha1.BackupBucket` resource (non-namespaced) in the seed cluster and waits until the responsible extension controller reconciles it (see [Contract: BackupBucket Resource](/docs/gardener/extensions/resources/backupbucket/) for more details).
+The controller adds finalizers to the `BackupBucket` and the secret mentioned in the `.spec.secretRef` of the `BackupBucket`. The controller also copies this secret to the seed cluster. Additionally, it creates an `extensions.gardener.cloud/v1alpha1.BackupBucket` resource (non-namespaced) in the seed cluster and waits until the responsible extension controller reconciles it (see [Contract: BackupBucket Resource](/contribute/build-extensions/resources/backupbucket/) for more details).
 The status from the reconciliation is reported in the `.status.lastOperation` field. Once the extension resource is ready and the `.status.generatedSecretRef` is set by the extension controller, the `gardenlet` copies the referenced secret to the `garden` namespace in the garden cluster. An owner reference to the `core.gardener.cloud/v1beta1.BackupBucket` is added to this secret.
 
 If the `core.gardener.cloud/v1beta1.BackupBucket` is deleted, the controller deletes the generated secret in the garden cluster and the `extensions.gardener.cloud/v1alpha1.BackupBucket` resource in the seed cluster and it waits for the respective extension controller to remove its finalizers from the `extensions.gardener.cloud/v1alpha1.BackupBucket`. Then it deletes the secret in the seed cluster and finally removes the finalizers from the `core.gardener.cloud/v1beta1.BackupBucket` and the referred secret.
@@ -254,7 +254,7 @@ When `.controllers.backupBucket.jitterUpdates` is `true` (default: `false`), spe
 The `BackupEntry` controller reconciles those `core.gardener.cloud/v1beta1.BackupEntry` resources whose `.spec.seedName` value is equal to the name of a `Seed` the respective gardenlet is responsible for.
 Those resources are created by the `Shoot` controller (only if backup is enabled for the respective `Seed`) and there is exactly one `BackupEntry` per `Shoot`.
 
-The controller creates an `extensions.gardener.cloud/v1alpha1.BackupEntry` resource (non-namespaced) in the seed cluster and waits until the responsible extension controller reconciled it (see [Contract: BackupEntry Resource](/docs/gardener/extensions/resources/backupentry/) for more details).
+The controller creates an `extensions.gardener.cloud/v1alpha1.BackupEntry` resource (non-namespaced) in the seed cluster and waits until the responsible extension controller reconciled it (see [Contract: BackupEntry Resource](/contribute/build-extensions/resources/backupentry/) for more details).
 The status is populated in the `.status.lastOperation` field.
 
 The `core.gardener.cloud/v1beta1.BackupEntry` resource has an owner reference pointing to the corresponding `Shoot`.
@@ -283,7 +283,7 @@ When `.controllers.backupEntry.jitterUpdates` is `true` (default: `false`), spec
 
 The `Bastion` controller reconciles those `operations.gardener.cloud/v1alpha1.Bastion` resources whose `.spec.seedName` value is equal to the name of a `Seed` the respective gardenlet is responsible for.
 
-The controller creates an `extensions.gardener.cloud/v1alpha1.Bastion` resource in the seed cluster in the shoot namespace with the same name as `operations.gardener.cloud/v1alpha1.Bastion`. Then it waits until the responsible extension controller has reconciled it (see [Contract: Bastion Resource](/docs/gardener/extensions/resources/bastion/) for more details). The status is populated in the `.status.conditions` and `.status.ingress` fields.
+The controller creates an `extensions.gardener.cloud/v1alpha1.Bastion` resource in the seed cluster in the shoot namespace with the same name as `operations.gardener.cloud/v1alpha1.Bastion`. Then it waits until the responsible extension controller has reconciled it (see [Contract: Bastion Resource](/contribute/build-extensions/resources/bastion/) for more details). The status is populated in the `.status.conditions` and `.status.ingress` fields.
 
 During the deletion of `operations.gardener.cloud/v1alpha1.Bastion` resources, the controller first sets the `Ready` condition to `False` and then deletes the `extensions.gardener.cloud/v1alpha1.Bastion` resource in the seed cluster.
 Once this resource is gone, the finalizer of the `operations.gardener.cloud/v1alpha1.Bastion` resource is released, so it finally disappears from the system.
@@ -298,7 +298,7 @@ This reconciler is responsible for `ControllerInstallation`s referencing a `Cont
 
 For each `ControllerInstallation`, it creates a namespace on the seed cluster named `extension-<controller-installation-name>`.
 For [self-hosted shoot clusters](https://github.com/gardener/enhancements/tree/main/geps/0028-self-hosted-shoot-clusters), the namespace is named `extension-<controller-registration-name>` instead (matching the `ManagedResource` name created during bootstrapping).
-Then, it creates a generic garden kubeconfig and garden access secret for the extension for [accessing the garden cluster](/docs/gardener/extensions/garden-api-access/).
+Then, it creates a generic garden kubeconfig and garden access secret for the extension for [accessing the garden cluster](/contribute/build-extensions/garden-api-access/).
 
 After that, it unpacks the Helm chart tarball in the `ControllerDeployment`s `.providerConfig.chart` field and deploys the rendered resources to the seed cluster.
 The Helm chart values in `.providerConfig.values` will be used and extended with some information about the Gardener environment and the seed cluster:
@@ -470,7 +470,7 @@ The `Shoot` controller in the `gardenlet` reconciles `Shoot` objects with the he
 #### ["Main" Reconciler](https://github.com/gardener/gardener/tree/master/pkg/gardenlet/controller/shoot/shoot)
 
 This reconciler is responsible for managing all shoot cluster components and implements the core logic for creating, updating, hibernating, deleting, and migrating shoot clusters.
-It is also responsible for syncing the [`Cluster` cluster](/docs/gardener/extensions/cluster/) to the seed cluster before and after each successful shoot reconciliation.
+It is also responsible for syncing the [`Cluster` cluster](/contribute/build-extensions/cluster/) to the seed cluster before and after each successful shoot reconciliation.
 
 The main reconciliation logic is performed in 3 different task flows dedicated to specific operation types:
 
@@ -518,7 +518,7 @@ Sometimes, `ManagedResource`s can have both `Healthy` and `Progressing` conditio
 
 Each condition can optionally also have error `codes` in order to indicate which type of issue was detected (see [Shoot Status](/docs/gardener/shoot/shoot_status/) for more details).
 
-Apart from the above, extension controllers can also contribute to the `status` or error `codes` of these conditions (see [Contributing to Shoot Health Status Conditions](/docs/gardener/extensions/shoot-health-status-conditions/) for more details).
+Apart from the above, extension controllers can also contribute to the `status` or error `codes` of these conditions (see [Contributing to Shoot Health Status Conditions](/contribute/build-extensions/shoot-health-status-conditions/) for more details).
 
 If all checks for a certain conditions are succeeded, then its `status` will be set to `True`.
 Otherwise, it will be set to `False`.

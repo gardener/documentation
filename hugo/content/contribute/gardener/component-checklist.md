@@ -228,13 +228,13 @@ This document provides a checklist for them that you can walk through.
    
    Components should provide scrape configuration and alerting rules for Prometheus/Alertmanager if appropriate.
    This should be done inside a dedicated `monitoring.go` file.
-   Extensions should follow the guidelines described in [Extensions Monitoring Integration](/docs/gardener/extensions/logging-and-monitoring/#extensions-monitoring-integration).
+   Extensions should follow the guidelines described in [Extensions Monitoring Integration](/contribute/build-extensions/logging-and-monitoring/#extensions-monitoring-integration).
 
 1. **Provide logging parsers and filters** ([example 1](https://github.com/gardener/gardener/blob/b0de7db96ad436fe32c25daae5e8cb552dac351f/pkg/component/coredns/logging.go), [example 2](https://github.com/gardener/gardener/blob/6a0fea86850ffec8937d1956bdf1a8ca6d074f3b/pkg/gardenlet/controller/seed/seed/reconciler_reconcile.go#L563))
    
    Components should provide parsers and filters for fluent-bit, if appropriate.
    This should be done inside a dedicated `logging.go` file.
-   Extensions should follow the guidelines described in [Fluent-bit log parsers and filters](/docs/gardener/extensions/logging-and-monitoring/#fluent-bit-log-parsers-and-filters).
+   Extensions should follow the guidelines described in [Fluent-bit log parsers and filters](/contribute/build-extensions/logging-and-monitoring/#fluent-bit-log-parsers-and-filters).
 
 1. **Set the `revisionHistoryLimit` to `2` for `Deployment`s and `DaemonSet`s** ([example](https://github.com/gardener/gardener/blob/b0de7db96ad436fe32c25daae5e8cb552dac351f/pkg/component/metricsserver/metrics_server.go#L272))
    

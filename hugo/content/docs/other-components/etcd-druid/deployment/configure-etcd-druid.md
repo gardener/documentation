@@ -108,7 +108,7 @@ Following CLI flags are provided to configure the `etcd-components` webhook:
 
 ### Reconcilers *(Deprecated)*
 
-Following set of flags configures the reconcilers running within etcd-druid. To know more about different reconcilers read [this](/contribute/other-components/etcd-druid/controllers/) document.
+Following set of flags configures the reconcilers running within etcd-druid. To know more about different reconcilers read [this](/contribute/existing-projects/other-components/etcd-druid/controllers/) document.
 
 #### Etcd Reconciler *(Deprecated)*
 

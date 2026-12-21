@@ -96,7 +96,7 @@ Assuming the base domain for a Gardener landscape is `crazy-botany.gardener.clou
 Reference documentation:
 
 - [Gardener Configuration](/docs/gardener/configuration/#system-configuration)
-- [DNS records](/docs/gardener/extensions/resources/dnsrecord/)
+- [DNS records](/contribute/build-extensions/resources/dnsrecord/)
 
 ### Certificates
 
@@ -160,7 +160,7 @@ For this example, the following choices are made:
 - [OIDC service](https://github.com/gardener/gardener-extension-shoot-oidc-service)
 
 Reference documentation:
-- [Extension Contract](/docs/gardener/extensions/resources/extension/#contract-extension-resource)
+- [Extension Contract](/contribute/build-extensions/resources/extension/#contract-extension-resource)
 - [GEP 0001 Extensibility](https://github.com/gardener/enhancements/tree/main/geps/0001-gardener-extensibility)
 - [Extension Library](/docs/extensions/#known-extension-implementations)
 
@@ -172,7 +172,7 @@ Typically, only a few extensions are needed on the runtime cluster, and the Gard
 
 To make an extension known to the `Garden`, the Gardener Operator translates the `Extension` into two resources and applies them to the virtual Garden cluster – firstly, a `ControllerDeployment` and secondly, a matching `ControllerRegistration`. With both in place, Gardener-managed `ControllerInstallation`s take care of the actual deployment of the extension to the target environment.
 
-Check the [extension registration documentation](/docs/gardener/extensions/registration/) for more details.
+Check the [extension registration documentation](/contribute/build-extensions/registration/) for more details.
 
 The `ControllerRegistration` is also a useful resource to check, as it declares which resources it implements. An example of such a `ControllerRegistration` can be found in the [provider OpenStack](https://github.com/gardener/gardener-extension-provider-openstack) extension's [example file](https://github.com/gardener/gardener-extension-provider-openstack/blob/master/example/controller-registration.yaml).
 
@@ -440,7 +440,7 @@ Gardener maintains DNS records for a `Shoot` which requires a DNS zone and crede
 
 Reference documentation:
 
-- [`DNSRecord`s](/docs/gardener/extensions/resources/dnsrecord/#what-does-gardener-create-dns-records-for)
+- [`DNSRecord`s](/contribute/build-extensions/resources/dnsrecord/#what-does-gardener-create-dns-records-for)
 - [Default domain example](https://github.com/gardener/gardener/blob/master/example/10-secret-default-domain.yaml)
 - [Internal domain example](https://github.com/gardener/gardener/blob/master/example/10-secret-internal-domain.yaml)
 

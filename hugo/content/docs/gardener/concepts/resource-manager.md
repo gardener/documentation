@@ -1205,8 +1205,8 @@ These values are stored in `istio-internal-load-balancing` configmap in the same
 
 #### Unconfirmed Deletion Prevention For Custom Resources And Definitions
 
-As part of Gardener's [extensibility concepts](/docs/gardener/extensions/), a lot of `CustomResourceDefinition`s are deployed to the seed clusters that serve as extension points for provider-specific controllers.
-For example, the [`Infrastructure` CRD](/docs/gardener/extensions/resources/infrastructure/) triggers the provider extension to prepare the IaaS infrastructure of the underlying cloud provider for a to-be-created shoot cluster.
+As part of Gardener's [extensibility concepts](/contribute/build-extensions/), a lot of `CustomResourceDefinition`s are deployed to the seed clusters that serve as extension points for provider-specific controllers.
+For example, the [`Infrastructure` CRD](/contribute/build-extensions/resources/infrastructure/) triggers the provider extension to prepare the IaaS infrastructure of the underlying cloud provider for a to-be-created shoot cluster.
 Consequently, these extension CRDs have a lot of power and control large portions of the end-user's shoot cluster.
 Accidental or undesired deletions of those resource can cause tremendous and hard-to-recover-from outages and should be prevented.
 

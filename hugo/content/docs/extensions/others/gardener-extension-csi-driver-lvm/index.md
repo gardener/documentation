@@ -43,7 +43,7 @@ weight: 50
 
 It reconciles the `Extension` resources of `type: csi-driver-lvm`.
 
-For more detailed documentation about the extension contract, please refer to the [Gardener docs](/docs/gardener/extensions/).
+For more detailed documentation about the extension contract, please refer to the [Gardener docs](/contribute/build-extensions/).
 
 As a safety measurement, the extension checks for the old [csi-lvm](https://github.com/metal-stack/csi-lvm/tree/master) and stops reconciling if the old driver is still available.
 

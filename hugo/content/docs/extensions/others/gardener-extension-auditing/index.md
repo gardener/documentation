@@ -80,7 +80,7 @@ kube-apiserver -> auditlog-forwarder -> external receiver(s)
 
 ## Local Setup and Development
 
-- [Deploying Auditing Extension Locally](/contribute/extensions/gardener-extension-auditing/getting-started-locally/) - learn how to set up a local development environment
+- [Deploying Auditing Extension Locally](/contribute/existing-projects/extensions/gardener-extension-auditing/getting-started-locally/) - learn how to set up a local development environment
 
 ## Contributing
 

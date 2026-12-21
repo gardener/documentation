@@ -46,7 +46,7 @@ It is a special-purpose admission plugin that specifically limits the Kubernetes
 It can be translated to Gardener and Gardenlets with their `Seed` and `Shoot` resources.
 
 Historically, `gardenlet` has been the only component running in the seed cluster that has access to both the seed cluster and the garden cluster.
-Starting from Gardener [`v1.74.0`](https://github.com/gardener/gardener/releases/v1.74.0), extensions running on seed clusters can also get [access to the garden cluster](/docs/gardener/extensions/garden-api-access/) using a token for a dedicated ServiceAccount.
+Starting from Gardener [`v1.74.0`](https://github.com/gardener/gardener/releases/v1.74.0), extensions running on seed clusters can also get [access to the garden cluster](/contribute/build-extensions/garden-api-access/) using a token for a dedicated ServiceAccount.
 Extensions using this mechanism only get permission to read global resources like `CloudProfiles` (this is granted to all authenticated users) unless the plugins described in this document are enabled.
 
 Generally, the plugins handle extension clients exactly like gardenlet clients with some minor [exceptions](#rule-exceptions-for-extension-clients).

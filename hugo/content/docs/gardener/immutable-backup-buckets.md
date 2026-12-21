@@ -121,7 +121,7 @@ This allows you to proceed with restoring the etcd cluster without being blocked
 
 ## References
 
-* [BackupBucket Resource Contract](/docs/gardener/extensions/resources/backupbucket/)
+* [BackupBucket Resource Contract](/contribute/build-extensions/resources/backupbucket/)
 * [Gardenlet Controller Concepts – BackupBucket Controller](/docs/gardener/concepts/gardenlet/#backupbucket-controller)
 * [GCP BackupBucketConfig](/docs/extensions/infrastructure-extensions/gardener-extension-provider-gcp/usage/#backupbucketconfig)
 * [AWS BackupBucketConfig](/docs/extensions/infrastructure-extensions/gardener-extension-provider-aws/usage/#backupbucketconfig)

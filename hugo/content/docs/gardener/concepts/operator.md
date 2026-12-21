@@ -115,14 +115,14 @@ The `spec.virtualCluster.kubernetes.kubeAPIServer.encryptionConfig` field in the
 ## `Extension` Resource
 
 A Gardener installation relies on extensions to provide support for new cloud providers or to add new capabilities.
-You can find out more about Gardener extensions and how they can be used [here](/docs/gardener/extensions/resources/extension/#contract-extension-resource).
+You can find out more about Gardener extensions and how they can be used [here](/contribute/build-extensions/resources/extension/#contract-extension-resource).
 
 The `Extension` resource is intended to automate the installation and management of extensions in a Gardener landscape.
 It contains configuration for the following scenarios:
 
 - The deployment of the extension chart in the garden runtime cluster.
 - The deployment of `ControllerRegistration` and `ControllerDeployment` resources in the (virtual) garden cluster.
-- The deployment of [extension admissions charts](/docs/gardener/extensions/admission/) in runtime and virtual clusters.
+- The deployment of [extension admissions charts](/contribute/build-extensions/admission/) in runtime and virtual clusters.
 
 With regard to the `Garden` reconciliation process, there are specific types of extensions that are of key interest, namely the `BackupBucket`, `BackupEntry`, `DNSRecord`, and `Extension` types.
 The `BackupBucket` extension is utilized to manage the backup bucket dedicated to the garden's main etcd.
@@ -144,9 +144,9 @@ Each one is described in more details below.
 #### Configuration for Extension Deployment
 
 `.spec.deployment.extension` contains configuration for the registration of an extension in the garden cluster.
-`gardener-operator` follows the same principles described by [this document](/docs/gardener/extensions/registration/):
+`gardener-operator` follows the same principles described by [this document](/contribute/build-extensions/registration/):
 - `.spec.deployment.extension.helm` and `.spec.deployment.extension.values` are used when creating the `ControllerDeployment` in the garden cluster.
-- `.spec.deployment.extension.policy` and `.spec.deployment.extension.seedSelector` define the extension's installation policy as per the [`ControllerDeployment's` respective fields](/docs/gardener/extensions/registration/#deployment-configuration-options)
+- `.spec.deployment.extension.policy` and `.spec.deployment.extension.seedSelector` define the extension's installation policy as per the [`ControllerDeployment's` respective fields](/contribute/build-extensions/registration/#deployment-configuration-options)
 
 ##### Runtime
 
@@ -175,7 +175,7 @@ As soon as a `Garden` object is created and `runtimeValues` are configured, the 
 
 ##### Extension Registration
 
-When the virtual garden cluster is available, the `Extension` controller manages [`ControllerRegistration`/`ControllerDeployment` resources](/docs/gardener/extensions/registration/#controllerregistrations)
+When the virtual garden cluster is available, the `Extension` controller manages [`ControllerRegistration`/`ControllerDeployment` resources](/contribute/build-extensions/registration/#controllerregistrations)
 to register extensions for shoots.  The fields of `.spec.deployment.extension` include their configuration options.
 
 #### Configuration for Admission Deployment
@@ -222,12 +222,12 @@ gardener:
 Extension admissions often need to retrieve additional context from the garden cluster in order to process validating or mutating requests.
 
 For example, the corresponding `CloudProfile` might be needed to perform a provider specific shoot validation.
-Therefore, Gardener automatically injects a kubeconfig into the admission deployment to interact with the (virtual) garden cluster (see [this document](/docs/gardener/extensions/garden-api-access/) for more information).
+Therefore, Gardener automatically injects a kubeconfig into the admission deployment to interact with the (virtual) garden cluster (see [this document](/contribute/build-extensions/garden-api-access/) for more information).
 
 ### Configuration for Extension Resources
 
 The `.spec.resources` field refers to the extension resources as defined by Gardener in the `extensions.gardener.cloud/v1alpha1` API.
-These include both well-known types such as `Infrastructure`, `Worker` etc. and [generic resources](/docs/gardener/extensions/registration/#extension-resource-configurations).
+These include both well-known types such as `Infrastructure`, `Worker` etc. and [generic resources](/contribute/build-extensions/registration/#extension-resource-configurations).
 The field will be used to populate the respective field in the resulting `ControllerRegistration` in the garden cluster.
 
 ## Controllers
@@ -698,7 +698,7 @@ It updates the `RequiredVirtual` condition of `Extension` objects, based on the 
 
 #### [`Reference` Reconciler](https://github.com/gardener/gardener/tree/master/pkg/operator/controller/extension/reference)
 
-`Extension` objects may reference `Secret`s and `ConfigMap`s in the `garden` namespace of the runtime cluster via `.spec.deployment.resources[]` to inject their values into the Helm chart values used to deploy the extension (see [Referencing Resources in Helm Values](/docs/gardener/extensions/registration/#referencing-resources-in-helm-values)).
+`Extension` objects may reference `Secret`s and `ConfigMap`s in the `garden` namespace of the runtime cluster via `.spec.deployment.resources[]` to inject their values into the Helm chart values used to deploy the extension (see [Referencing Resources in Helm Values](/contribute/build-extensions/registration/#referencing-resources-in-helm-values)).
 Such objects need a special protection against deletion requests as long as they are still being referenced by one or multiple `Extension`s.
 
 Therefore, this reconciler checks `Extension`s for referenced objects and adds the finalizer `gardener.cloud/reference-protection` to their `.metadata.finalizers` list.
@@ -769,7 +769,7 @@ The `TokenRequestor` controller is the [`gardener-resource-manager`'s `TokenRequ
 It watches access secrets labeled with `resources.gardener.cloud/purpose=token-requestor` and `resources.gardener.cloud/class=garden` and requests `ServiceAccount` tokens for them from the virtual garden cluster, writing the resulting token into the respective `Secret`'s `.data.token`.
 
 This controller requests tokens for access secrets originating from **all** namespaces in the runtime cluster.
-This allows components deployed anywhere in the runtime cluster (e.g., by extensions) to obtain credentials for the virtual garden cluster via the generic garden kubeconfig, just like it works for `Shoot`s (see [this document](/docs/gardener/extensions/garden-api-access/)).
+This allows components deployed anywhere in the runtime cluster (e.g., by extensions) to obtain credentials for the virtual garden cluster via the generic garden kubeconfig, just like it works for `Shoot`s (see [this document](/contribute/build-extensions/garden-api-access/)).
 
 ## Webhooks
 
@@ -879,7 +879,7 @@ Please refer to [this document](/docs/gardener/shoot-operations/shoot_credential
 
 When the `ServiceAccount` token signing key rotation is in `Preparing` phase, then `gardener-operator` annotates all `Seed`s with `gardener.cloud/operation=renew-garden-access-secrets`.
 This causes `gardenlet` to populate new `ServiceAccount` tokens for the garden cluster to all extensions, which are now signed with the new signing key.
-Read more about it [here](/docs/gardener/extensions/garden-api-access/#renewing-all-garden-access-secrets).
+Read more about it [here](/contribute/build-extensions/garden-api-access/#renewing-all-garden-access-secrets).
 
 Similarly, when the CA certificate rotation is in `Preparing` phase, then `gardener-operator` annotates all `Seed`s with `gardener.cloud/operation=renew-kubeconfig`.
 This causes `gardenlet` to request a new client certificate for its garden cluster kubeconfig, which is now signed with the new client CA, and which also contains the new CA bundle for the server certificate verification.

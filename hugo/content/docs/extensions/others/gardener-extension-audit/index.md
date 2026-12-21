@@ -47,7 +47,7 @@ This sink has the ability to buffer audit logs to a persistent volume and send t
 
 It reconciles the `Extension` resources of `type: audit`.
 
-For more detailed documentation about the extension contract, please refer to the [Gardener docs](/docs/gardener/extensions/).
+For more detailed documentation about the extension contract, please refer to the [Gardener docs](/contribute/build-extensions/).
 
 ## Specifying An Audit Policy
 

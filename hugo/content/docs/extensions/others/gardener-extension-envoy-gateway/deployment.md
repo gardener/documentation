@@ -55,7 +55,7 @@ The rest of this page focuses on path 1.
 
 * An OCI registry reachable from every seed and the garden runtime cluster.
 * The controller image and the three Helm charts pushed to that registry —
-  see the publish steps in [development/local-development.md](/contribute/extensions/gardener-extension-envoy-gateway/local-development/).
+  see the publish steps in [development/local-development.md](/contribute/existing-projects/extensions/gardener-extension-envoy-gateway/local-development/).
 * `kubectl` access to the **virtual garden cluster** of the landscape.
 
 You need URIs for four artefacts:

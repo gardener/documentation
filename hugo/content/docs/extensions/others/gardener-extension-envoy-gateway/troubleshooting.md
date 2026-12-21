@@ -73,7 +73,7 @@ This typically shows up right after a version bump.
 **Fix.** Compare the resources listed in
 `pkg/envoygateway/deployer.go` → `clusterRole()` against the upstream
 Envoy Gateway helm chart's ClusterRole for that version, and add whatever
-is missing. See [Bumping Envoy Gateway](/contribute/extensions/gardener-extension-envoy-gateway/local-development/#bumping-envoy-gateway)
+is missing. See [Bumping Envoy Gateway](/contribute/existing-projects/extensions/gardener-extension-envoy-gateway/local-development/#bumping-envoy-gateway)
 for a checklist that catches this drift.
 
 **Workaround while a fix is in flight.** Extend the ClusterRole in the

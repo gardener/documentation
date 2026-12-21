@@ -43,7 +43,7 @@ title: Deployment
 
 <!-- /TOC -->
 
-As already mentioned, the Machine Controller Manager is designed to run as controller in a Kubernetes cluster. The existing source code can be compiled and tested on a local machine as described in [Setting up a local development environment](/contribute/other-components/machine-controller-manager/local_setup/). You can deploy the Machine Controller Manager using the steps described below.
+As already mentioned, the Machine Controller Manager is designed to run as controller in a Kubernetes cluster. The existing source code can be compiled and tested on a local machine as described in [Setting up a local development environment](/contribute/existing-projects/other-components/machine-controller-manager/local_setup/). You can deploy the Machine Controller Manager using the steps described below.
 
 ## Prepare the cluster
 

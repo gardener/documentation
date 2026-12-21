@@ -56,6 +56,6 @@ Gardener extension controller which deploys pull-through caches for container re
 
 ## Local Setup and Development
 
-- [Deploying Registry Cache Extension Locally](/contribute/extensions/gardener-extension-registry-cache/getting-started-locally/) - learn how to set up a local development environment
-- [Deploying Registry Cache Extension in Gardener's Remote Setup](/contribute/extensions/gardener-extension-registry-cache/getting-started-remotely/) - learn how to set up a remote development environment using an existing Kubernetes cluster
-- [Developer Docs for Gardener Extension Registry Cache](/contribute/extensions/gardener-extension-registry-cache/extension-registry-cache/) - learn about the inner workings
+- [Deploying Registry Cache Extension Locally](/contribute/existing-projects/extensions/gardener-extension-registry-cache/getting-started-locally/) - learn how to set up a local development environment
+- [Deploying Registry Cache Extension in Gardener's Remote Setup](/contribute/existing-projects/extensions/gardener-extension-registry-cache/getting-started-remotely/) - learn how to set up a remote development environment using an existing Kubernetes cluster
+- [Developer Docs for Gardener Extension Registry Cache](/contribute/existing-projects/extensions/gardener-extension-registry-cache/extension-registry-cache/) - learn about the inner workings

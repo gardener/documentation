@@ -80,7 +80,7 @@ The `scope` field instruct lakom which pods to consider for validation.
 
 Lakom, by default, tries to verify only workloads that belong to Gardener. Because of this, the only public keys that it uses to do its job are the ones for the Gardener workload.
 
-If you'd like to use Lakom as a tool for verifying your own workload, you'll need to add your own public keys to the ones that Lakom is already using. This can be achieved using Gardener [referenced resources](/docs/gardener/extensions/referenced-resources/). More information about the keys and their format can be found at [lakom public keys configuration](/docs/extensions/others/gardener-extension-shoot-lakom-service/lakom/#lakom-cosign-public-keys-configuration-file).
+If you'd like to use Lakom as a tool for verifying your own workload, you'll need to add your own public keys to the ones that Lakom is already using. This can be achieved using Gardener [referenced resources](/contribute/build-extensions/referenced-resources/). More information about the keys and their format can be found at [lakom public keys configuration](/docs/extensions/others/gardener-extension-shoot-lakom-service/lakom/#lakom-cosign-public-keys-configuration-file).
 
 Simply:
 

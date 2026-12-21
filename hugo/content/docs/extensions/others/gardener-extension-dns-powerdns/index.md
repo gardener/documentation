@@ -41,7 +41,7 @@ weight: 160
 
 It reconciles the `DNSRecords` resources of `type: powerdns` against a [PowerDNS](https://www.powerdns.com/) server.
 
-For more detailed documentation about the extension contract, please refer to the [Gardener docs](/docs/gardener/extensions/).
+For more detailed documentation about the extension contract, please refer to the [Gardener docs](/contribute/build-extensions/).
 
 ## Example
 
