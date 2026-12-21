@@ -6,4 +6,4 @@ structure:
     - manifest: ./documentation/documentation.yaml
   - dir: contribute
     structure:
-    - manifest: ./contribute.yaml
+    - manifest: ./contribute/contribute.yaml
