@@ -22,5 +22,5 @@ Gardener is built around Kubernetes APIs and controllers. These references expla
 
 - Browse the [Gardener API reference](/docs/internals/api-reference/).
 - Learn about [supporting components](/docs/internals/components/), including etcd-druid, Machine Controller Manager, and Dependency Watchdog.
-- Explore [extension contracts](/docs/internals/extensions/) for the interfaces that connect provider and service implementations to Gardener.
+- Explore [extension contracts](/contribute/build-extensions/) for the interfaces that connect provider and service implementations to Gardener.
 - Work through [advanced topics](/docs/internals/advanced/) for control-plane endpoints, taints and tolerations, and Shoot cleanup.

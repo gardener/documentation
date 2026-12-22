@@ -23,4 +23,4 @@ Gardener uses extensions to connect a landscape to infrastructure providers and 
 
 Browse [other extensions](/docs/integrations/extensions/others/) for DNS, certificates, auditing, registry caching, and additional Shoot services.
 
-For the API contracts used to develop an integration, see [Internals: Extensions](/docs/internals/extensions/). To request an integration in an existing landscape, contact its operator.
+For the API contracts used to develop an integration, see [Build Extensions](/contribute/build-extensions/). To request an integration in an existing landscape, contact its operator.

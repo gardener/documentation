@@ -108,7 +108,7 @@ The cluster autoscaler adds or removes nodes based on current pressure on the cl
 
 The machine controller manager, which lives on the seed in a shoot's control plane namespace, is the key component responsible for provisioning and removing worker nodes for a Kubernetes cluster. It acts on MachineClass, MachineDeployment, and MachineSet resources in the seed (think of them as the equivalent of Deployments and ReplicaSets) and controls the lifecycle of machine objects. Through a system of plugins, the MCM is the component that calls the cloud provider's API and bootstraps virtual machines.
 
-For more information, see [MCM](/docs/internals/components/machine-controller-manager/faq/) and [Cluster-autoscaler](https://github.com/gardener/autoscaler/blob/machine-controller-manager-provider/cluster-autoscaler/FAQ.md).
+For more information, see [MCM](/docs/internals/components/machine-controller-manager/) and [Cluster-autoscaler](https://github.com/gardener/autoscaler/blob/machine-controller-manager-provider/cluster-autoscaler/FAQ.md).
 
 ## ManagedResources
 
@@ -130,7 +130,7 @@ Most importantly, it is pre-defined and not configurable by the end user.
 
 This is why the "external" domain name exists. It is either a user-owned domain or can be predefined for a Gardener landscape. It is used by any end user accessing the cluster's API server.
 
-For more information, see [Contract: DNSRecord Resources](/docs/internals/extensions/resources/dnsrecord/).
+For more information, see [Contract: DNSRecord Resources](/contribute/build-extensions/resources/dnsrecord/).
 
 ## Features and Observability
 

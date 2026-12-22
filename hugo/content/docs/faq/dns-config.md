@@ -29,7 +29,7 @@ Yes, you can. Information on that can be found in [Custom DNS Configuration](/do
 
 ### Creating custom domain names for the Gardener infrastructure DNS records using DNSRecords resources
 
-With DNSRecords internal and external domain names of the kube-apiserver are set, as well as the deprecated ingress domain name and an “owner” [DNS record](/docs/internals/extensions/resources/dnsrecord/) for the owning seed.
+With DNSRecords internal and external domain names of the kube-apiserver are set, as well as the deprecated ingress domain name and an “owner” [DNS record](/contribute/build-extensions/resources/dnsrecord/) for the owning seed.
 
 For this purpose, you need either a provider extension supporting the needed resource kind `DNSRecord/<provider-type>` or a special extension.
 
