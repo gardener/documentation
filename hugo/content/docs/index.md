@@ -16,7 +16,7 @@ Create and manage Kubernetes clusters on your organization's Gardener landscape.
 
 <CardGrid :cards="[
   {
-    title: 'Evaluating Gardener',
+    title: 'Exploring Gardener',
     details: 'Start here: what Garden, Seed, and Shoot mean and how the pieces fit together — no setup required.',
     link: '/docs/getting-started/introduction/'
   },
