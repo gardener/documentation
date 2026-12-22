@@ -25,19 +25,20 @@ export const STATIC_REDIRECTS: Record<string, string> = {
   '/docs/gardener/process/': '/contribute/gardener/process/',
   '/docs/gardener/reversed-vpn-tunnel/': '/contribute/gardener/reversed-vpn-tunnel/',
 
-  // Hugo /docs/other-components/* dev docs moved under /contribute/other-components/*.
-  '/docs/other-components/dependency-watchdog/contribution/': '/contribute/other-components/dependency-watchdog/contribution/',
-  '/docs/other-components/etcd-druid/changing-api/': '/contribute/other-components/etcd-druid/changing-api/',
-  '/docs/other-components/etcd-druid/contribution/': '/contribute/other-components/etcd-druid/contribution/',
-  '/docs/other-components/etcd-druid/controllers/': '/contribute/other-components/etcd-druid/controllers/',
-  '/docs/other-components/etcd-druid/dependency-management/': '/contribute/other-components/etcd-druid/dependency-management/',
-  '/docs/other-components/etcd-druid/getting-started-locally/': '/contribute/other-components/etcd-druid/getting-started-locally/',
-  '/docs/other-components/etcd-druid/implementing-new-etcdopstask/': '/contribute/other-components/etcd-druid/implementing-new-etcdopstask/',
-  '/docs/other-components/etcd-druid/running-e2e-tests/': '/contribute/other-components/etcd-druid/running-e2e-tests/',
-  '/docs/other-components/etcd-druid/testing/': '/contribute/other-components/etcd-druid/testing/',
-  '/docs/other-components/etcd-druid/updating-documentation/': '/contribute/other-components/etcd-druid/updating-documentation/',
-  '/docs/other-components/machine-controller-manager/cp_support_new/': '/contribute/other-components/machine-controller-manager/cp_support_new/',
-  '/docs/other-components/machine-controller-manager/local_setup/': '/contribute/other-components/machine-controller-manager/local_setup/',
+  // Hugo /docs/other-components/* dev docs moved under the Contribute section
+  // (upstream PR #1110), which aggregates them under existing-projects/.
+  '/docs/other-components/dependency-watchdog/contribution/': '/contribute/existing-projects/other-components/dependency-watchdog/contribution/',
+  '/docs/other-components/etcd-druid/changing-api/': '/contribute/existing-projects/other-components/etcd-druid/changing-api/',
+  '/docs/other-components/etcd-druid/contribution/': '/contribute/existing-projects/other-components/etcd-druid/contribution/',
+  '/docs/other-components/etcd-druid/controllers/': '/contribute/existing-projects/other-components/etcd-druid/controllers/',
+  '/docs/other-components/etcd-druid/dependency-management/': '/contribute/existing-projects/other-components/etcd-druid/dependency-management/',
+  '/docs/other-components/etcd-druid/getting-started-locally/': '/contribute/existing-projects/other-components/etcd-druid/getting-started-locally/',
+  '/docs/other-components/etcd-druid/implementing-new-etcdopstask/': '/contribute/existing-projects/other-components/etcd-druid/implementing-new-etcdopstask/',
+  '/docs/other-components/etcd-druid/running-e2e-tests/': '/contribute/existing-projects/other-components/etcd-druid/running-e2e-tests/',
+  '/docs/other-components/etcd-druid/testing/': '/contribute/existing-projects/other-components/etcd-druid/testing/',
+  '/docs/other-components/etcd-druid/updating-documentation/': '/contribute/existing-projects/other-components/etcd-druid/updating-documentation/',
+  '/docs/other-components/machine-controller-manager/cp_support_new/': '/contribute/existing-projects/other-components/machine-controller-manager/cp_support_new/',
+  '/docs/other-components/machine-controller-manager/local_setup/': '/contribute/existing-projects/other-components/machine-controller-manager/local_setup/',
 
   // GEP steering docs moved under /community/steering/*.
   '/community/0063-diki-extension/': '/community/steering/0063-diki-extension/',
@@ -99,11 +100,11 @@ export const STATIC_REDIRECTS: Record<string, string> = {
   '/docs/concepts/': '/docs/internals/concepts/',
   '/docs/gardener/concepts/gardener/': '/docs/internals/concepts/',
   '/docs/gardener/concepts/managed-seed/': '/docs/deploy/gardener-reference/managed_seed/',
-  '/docs/gardener/concepts/worker/': '/docs/internals/extensions/resources/worker/',
+  '/docs/gardener/concepts/worker/': '/contribute/build-extensions/resources/worker/',
   '/docs/gardener/defaulting/': '/contribute/developer-starter-kit/defaulting/',
   '/docs/gardener/kubernetes-clients/': '/contribute/developer-starter-kit/kubernetes-clients/',
   '/docs/gardener/storage/': '/docs/internals/advanced/csi_components/',
-  '/docs/dashboard/architecture/': '/contribute/dashboard/architecture/',
+  '/docs/dashboard/architecture/': '/contribute/existing-projects/dashboard/architecture/',
   '/docs/gardener/autoscaling/shoot_pod_autoscaling_best_practices/': '/docs/guides/applications/shoot-pod-autoscaling-best-practices/',
 
   // Pre-VitePress paths with no 1:1 successor; land on the nearest live section.
@@ -138,4 +139,10 @@ export const PREFIX_REDIRECTS: PrefixRedirect[] = [
   { from: '/api-reference/*', to: '/docs/internals/api-reference/:splat' },
   // Retired Hugo tutorial tree with no 1:1 successor; land on the guides section.
   { from: '/050-tutorials/*', to: '/docs/guides/' },
+  // The extension-contract docs moved to the Contribute section (upstream PR
+  // #1110); the old /docs/gardener/extensions/* paths map 1:1.
+  { from: '/docs/gardener/extensions/*', to: '/contribute/build-extensions/:splat' },
+  // Old pre-reorganization contribute paths observed in the wild.
+  { from: '/contribute/other-components/*', to: '/contribute/existing-projects/other-components/:splat' },
+  { from: '/contribute/extensions/*', to: '/contribute/existing-projects/extensions/:splat' },
 ]
