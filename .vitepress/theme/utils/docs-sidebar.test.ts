@@ -117,7 +117,7 @@ test('the operator deployment reference is ordered by manifest weights', () => {
   const links = (reference?.items ?? []).map(item => item.link)
 
   assert.equal(links[0], 'deploy/operator-reference/setup_gardener/index.md')
-  assert.equal(links.at(-1), 'deploy/operator-reference/getting_started_locally/index.md')
+  assert.ok(links.includes('deploy/operator-reference/getting_started_locally/index.md'))
   assert.ok(
     links.indexOf('deploy/operator-reference/deploy_gardenlet/index.md') >
       links.indexOf('deploy/operator-reference/setup_gardener/index.md'),

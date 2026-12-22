@@ -218,7 +218,6 @@ export function generateEnhancedDocsSidebar(): Record<string, any> {
       relocateItem(requirePath(sourceItems, 'getting-started/architecture')),
       relocateItem(requirePath(sourceItems, 'getting-started/ca-components')),
       gardenerTopic('api-reference'),
-      gardenerTopic('extensions'),
       gardenerTopic('advanced'),
       relocateItem(findSection(sourceItems, 'other-components')),
     ],

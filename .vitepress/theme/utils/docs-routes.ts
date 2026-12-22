@@ -16,7 +16,6 @@ export const DOCS_ROUTE_MOVES: DocsRouteMove[] = [
   { from: 'docs/gardener/deployment/', to: 'docs/deploy/operator-reference/' },
   { from: 'docs/gardener/api-reference/', to: 'docs/internals/api-reference/' },
   { from: 'docs/gardener/concepts/', to: 'docs/internals/concepts/' },
-  { from: 'docs/gardener/extensions/', to: 'docs/internals/extensions/' },
   { from: 'docs/gardener/advanced/', to: 'docs/internals/advanced/' },
   { from: 'docs/gardener/autoscaling/', to: 'docs/capabilities/autoscaling/' },
   { from: 'docs/gardener/monitoring/', to: 'docs/capabilities/observability/operator-reference/' },
