@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import VPLink from 'vitepress/dist/client/theme-default/components/VPLink.vue'
+
 const props = defineProps<{
   cards: {
     title: string
@@ -14,10 +16,10 @@ const props = defineProps<{
     class="card-grid"
     :style="props.columns !== undefined ? { gridTemplateColumns: `repeat(${props.columns}, 1fr)` } : {}"
   >
-    <a v-for="card in props.cards" :key="card.title" :href="card.link" class="card">
+    <VPLink v-for="card in props.cards" :key="card.title" :href="card.link" class="card">
       <h3 class="card-title">{{ card.title }}</h3>
       <p class="card-details">{{ card.details }}</p>
-    </a>
+    </VPLink>
   </div>
 </template>
 

@@ -5,6 +5,7 @@ import fs from 'node:fs/promises'
 import matter from 'gray-matter'
 import path from 'path'
 
+import { rewriteDocsPagePath } from '../theme/utils/docs-routes.ts'
 import { STATIC_REDIRECTS, PREFIX_REDIRECTS } from './redirects.ts'
 export type { PrefixRedirect } from './redirects.ts'
 
@@ -15,15 +16,18 @@ export type AliasEntry = {
   targetPath: string
 }
 
-const createRedirectHtml = (targetPath: string) => {
+export const createRedirectHtml = (targetPath: string, noindex = false) => {
   const escapedTarget = escapeHtml(targetPath)
   const serializedTarget = JSON.stringify(targetPath).replace(/</g, '\\u003c')
+  // Redirect stubs carry no content of their own; on staging builds they must
+  // not be indexed either (same DOCS_NOINDEX switch as transformHead in config.mts).
+  const robotsMeta = noindex ? '\n    <meta name="robots" content="noindex, nofollow">' : ''
 
   return `<!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8">
-    <title>Redirecting...</title>
+    <title>Redirecting...</title>${robotsMeta}
     <meta http-equiv="refresh" content="0; url=${escapedTarget}">
     <link rel="canonical" href="${escapedTarget}">
     <script defer data-domain="gardener.cloud" data-api="/pa/event" src="/pa/script.js"></script>
@@ -189,16 +193,36 @@ export type AliasCollectionResult = {
   warnings: string[]
 }
 
+// Routes whose legacy source page should not become the redirect target.
+// `/docs/gardener/` used to be the Hugo documentation index. Its rewritten
+// page is an archived link list, so send the old entry point to the current
+// documentation home instead of to that page.
+const LEGACY_ROUTE_TARGETS: Record<string, string> = {
+  '/docs/gardener/': '/docs/',
+}
+
 export async function collectAliasEntries(srcDir: string, basePath: string): Promise<AliasCollectionResult> {
   const markdownFiles = await collectMarkdownFiles(srcDir)
   const redirects = new Map<string, AliasEntry>()
   const warnings: string[] = []
-  const canonicalRoutes = new Set(
+  const routes = new Map(
     markdownFiles.map((markdownFile) => {
       const sourcePath = path.relative(srcDir, markdownFile).replace(/\\/g, '/')
-      return normalizeUrlPath(toRoutePath(sourcePath)).toLowerCase()
+      return [toRoutePath(sourcePath), toRoutePath(rewriteDocsPagePath(sourcePath))]
     }),
   )
+  const canonicalRoutes = new Set(Array.from(routes.values(), route => route.toLowerCase()))
+
+  for (const [aliasPath, routePath] of routes) {
+    const aliasKey = aliasPath.toLowerCase()
+    if (canonicalRoutes.has(aliasKey)) continue
+    const legacyTarget = LEGACY_ROUTE_TARGETS[aliasPath]
+    redirects.set(aliasKey, {
+      aliasPath,
+      sourcePath: legacyTarget ? 'LEGACY_ROUTE_TARGETS' : 'VitePress rewrites',
+      targetPath: normalizeTargetUrl(legacyTarget ?? routePath, basePath),
+    })
+  }
 
   const CONCURRENCY = 32
   for (let i = 0; i < markdownFiles.length; i += CONCURRENCY) {
@@ -216,7 +240,8 @@ export async function collectAliasEntries(srcDir: string, basePath: string): Pro
       if (aliases.length === 0) continue
 
       const sourcePath = path.relative(srcDir, markdownFile).replace(/\\/g, '/')
-      const routePath = normalizeUrlPath(toRoutePath(sourcePath))
+      const originalRoute = toRoutePath(sourcePath)
+      const routePath = routes.get(originalRoute) ?? originalRoute
       const targetPath = normalizeTargetUrl(routePath, basePath)
 
       for (const alias of aliases) {
@@ -226,7 +251,7 @@ export async function collectAliasEntries(srcDir: string, basePath: string): Pro
         if (canonicalRoutes.has(aliasKey)) {
           const isAncestorOnIndex =
             /(?:^|\/)_?index\.md$/i.test(sourcePath) &&
-            routePath.toLowerCase().startsWith(aliasKey)
+            originalRoute.toLowerCase().startsWith(aliasKey)
           if (aliasKey !== routePath.toLowerCase() && !isAncestorOnIndex) {
             warnings.push(`Skipping alias "${normalizedAlias}" in "${sourcePath}" because it matches an existing page route.`)
           }
@@ -235,6 +260,9 @@ export async function collectAliasEntries(srcDir: string, basePath: string): Pro
 
         const existing = redirects.get(aliasKey)
         if (existing && existing.targetPath !== targetPath) {
+          // Automatic rewrite redirects and the pinned legacy entry point take
+          // precedence over per-page Hugo aliases that point at the same URL.
+          if (existing.sourcePath === 'VitePress rewrites' || existing.sourcePath === 'LEGACY_ROUTE_TARGETS') continue
           warnings.push(`Skipping duplicate alias "${normalizedAlias}" in "${sourcePath}". Already mapped to "${existing.targetPath}" by "${existing.sourcePath}".`)
           continue
         }
@@ -247,7 +275,7 @@ export async function collectAliasEntries(srcDir: string, basePath: string): Pro
   for (const [rawAlias, rawTarget] of Object.entries(STATIC_REDIRECTS)) {
     const normalizedAlias = normalizeUrlPath(rawAlias)
     const aliasKey = normalizedAlias.toLowerCase()
-    const targetPath = normalizeTargetUrl(rawTarget, basePath)
+    const targetPath = normalizeTargetUrl(routes.get(normalizeUrlPath(rawTarget)) ?? rawTarget, basePath)
 
     if (canonicalRoutes.has(aliasKey)) {
       warnings.push(`Skipping static redirect "${normalizedAlias}" because it matches an existing page route.`)
@@ -262,12 +290,21 @@ export async function collectAliasEntries(srcDir: string, basePath: string): Pro
   return { redirects, warnings }
 }
 
-// `301!` forces the redirect even though a static <alias>/index.html fallback exists in dist/.
-export function buildNetlifyRedirects(redirects: AliasEntry[], basePath = '/'): string {
+// Emit plain 301 status codes by default: Cloudflare Workers cannot parse
+// Netlify's forced-redirect suffix ("301!") and rejects the whole file.
+// The static meta-refresh fallback pages that exist at every alias path
+// keep aliases working on platforms that prefer the file over the rule.
+// Set DOCS_REDIRECTS_FORCE=true to emit "301!" for Netlify-style force.
+export function buildNetlifyRedirects(
+  redirects: AliasEntry[],
+  basePath = '/',
+  force = process.env.DOCS_REDIRECTS_FORCE === 'true',
+): string {
+  const status = force ? '301!' : '301'
   const lines: string[] = ['# Auto-generated by .vitepress/plugins/alias-redirects.ts']
 
   for (const { aliasPath, targetPath } of redirects) {
-    lines.push(`${normalizeUrlPath(joinBasePath(basePath, aliasPath))} ${targetPath} 301!`)
+    lines.push(`${normalizeUrlPath(joinBasePath(basePath, aliasPath))} ${targetPath} ${status}`)
   }
 
   for (const rule of PREFIX_REDIRECTS) {
@@ -275,7 +312,7 @@ export function buildNetlifyRedirects(redirects: AliasEntry[], basePath = '/'): 
     const to = rule.to.includes(':splat')
       ? `${normalizeTargetUrl(rule.to.replace(':splat', ''), basePath)}:splat`
       : normalizeTargetUrl(rule.to, basePath)
-    lines.push(`${from} ${to} 301!`)
+    lines.push(`${from} ${to} ${status}`)
   }
 
   lines.push('')
@@ -299,7 +336,7 @@ export async function generateAliasRedirects(siteConfig: SiteConfig): Promise<vo
     }
 
     await fs.mkdir(path.dirname(redirectFilePath), { recursive: true })
-    await fs.writeFile(redirectFilePath, createRedirectHtml(redirect.targetPath), 'utf8')
+    await fs.writeFile(redirectFilePath, createRedirectHtml(redirect.targetPath, process.env.DOCS_NOINDEX === 'true'), 'utf8')
     writtenAliases.push({ aliasPath, redirect })
   }
 
@@ -410,6 +447,11 @@ export function createAliasRedirectDevPlugin(srcDir: string, basePath: string) {
 
         void (async () => {
           const requestUrl = new URL(req.url, 'http://localhost')
+          if (requestUrl.pathname.toLowerCase().endsWith('.md')) {
+            next()
+            return
+          }
+
           const pathWithoutBase = stripBasePath(requestUrl.pathname, basePath)
           if (!pathWithoutBase) {
             next()

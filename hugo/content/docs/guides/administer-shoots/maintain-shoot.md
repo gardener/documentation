@@ -63,7 +63,7 @@ For more information, see [Semantic Versioning](http://semver.org/).
 
 Gardener allows to classify versions in the `CloudProfile` as `preview`, `supported`, `deprecated`, or `expired`. During maintenance operations, `preview` versions are excluded from updates, because they’re often recently released versions that haven’t yet undergone thorough testing and may contain bugs or security issues.
 
-For more information, see [Version Classifications](/docs/gardener/shoot-operations/shoot_versions/#version-classifications).
+For more information, see [Version Classifications](/docs/capabilities/shoot-operations/shoot_versions/#version-classifications).
 
 ## Let Gardener Manage Your Updates
 
@@ -120,7 +120,7 @@ Manual updates are required if you would like to do a minor update of the Kubern
 Manual updates are either executed immediately (default) or can be confined to the maintenance time window.  
 Choosing the latter option causes changes to the cluster (for example, node pool rolling-updates) and the subsequent reconciliation to only predictably happen during a defined time window (available since [Gardener version 1.4](https://github.com/gardener/gardener/releases/tag/v1.4.0)).
 
-For more information, see [Confine Specification Changes/Update Roll Out](/docs/gardener/shoot/shoot_maintenance/#confine-specification-changesupdates-roll-out).
+For more information, see [Confine Specification Changes/Update Roll Out](/docs/capabilities/shoots/shoot_maintenance/#confine-specification-changesupdates-roll-out).
 
 > [!WARNING]
 > Before applying such an update on minor or major releases, operators should check for all the breaking changes introduced in the target Kubernetes release changelog.
