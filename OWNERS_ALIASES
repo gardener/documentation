@@ -2,9 +2,8 @@
 aliases:
   documentation-approvers:
   - BoHristova
-  - klocke-io
-  - marc1404
   - VelmiraS
+  - klocke-io
   documentation-reviewers:
   - BoHristova
   - dimitar-kostadinov
