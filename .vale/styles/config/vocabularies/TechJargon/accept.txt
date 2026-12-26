@@ -31,6 +31,7 @@
 (?i)antispyware
 (?i)apac
 (?i)api
+(?i)apiserver
 (?i)apk
 (?i)appender
 (?i)appenders
@@ -1093,6 +1094,7 @@ PoC
 (?i)suid
 (?i)superset
 (?i)supertest
+(?i)testgrid
 (?i)supervisorctl
 (?i)svg
 (?i)sw
@@ -1280,6 +1282,7 @@ PoC
 (?i)vsphere
 (?i)waf
 (?i)walkthrough
+(?i)walkthroughs
 (?i)walreceiver
 (?i)walsender
 (?i)walwriter

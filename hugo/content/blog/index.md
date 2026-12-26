@@ -23,6 +23,10 @@ title: Blog
 -->
 
 
+# Blog
+
+Release notes, technical deep dives, and community updates from the Gardener project.
+
 <script setup>
 import BlogIndex from '@components/BlogIndex.vue'
 </script>
