@@ -117,7 +117,7 @@ jobs:
       contents: read    # checkout
     steps:
       - name: Federated GitHub token
-        uses: gardener/cc-utils/.github/actions/github-auth@00522ef3e8504bc7be46394a239a390f112336f6 # 1.2883.0
+        uses: gardener/cc-utils/.github/actions/github-auth@d7531218c93c14a778ca42047ef31a43b0ff80da # 1.2900.0
         id: app-token
         with:
           token-server: ${{ vars.FEDERATED_GITHUB_ACCESS_TOKEN_SERVER }}
@@ -184,7 +184,7 @@ jobs:
       - name: Commit content (signed)
         id: signed
         if: needs.build.outputs.build-outcome == 'success'
-        uses: gardener/cc-utils/.github/actions/signed-commit@00522ef3e8504bc7be46394a239a390f112336f6 # 1.2883.0
+        uses: gardener/cc-utils/.github/actions/signed-commit@d7531218c93c14a778ca42047ef31a43b0ff80da # 1.2900.0
         with:
           token: ${{ steps.app-token.outputs.token }}
           branch: bot/content-aggregation
